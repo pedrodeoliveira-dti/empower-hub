@@ -4,7 +4,7 @@ Per-journey behavior on Android and iOS, as evidenced by each repo's own screens
 
 | Flow | Android | iOS | Notes on divergence |
 |---|---|---|---|
-| Login / Onboarding | Yes — MSAL/Azure AD B2C | Yes — MSAL/Azure AD B2C | Same auth provider both sides. |
+| Login / Onboarding | Yes — MSAL/Azure AD B2C | Yes — MSAL/Azure AD B2C | Same auth provider both sides. Android adds a native "Trouble Logging In?" help screen between Get Started and the B2C account-recovery flow (PBI 403668, `ui/troubleloggingin/`); iOS gets the same screen under PBI 403861. Until 403861 ships, the two platforms diverge at this entry point. |
 | Connections (add/status/recovery) | Yes | Yes | — |
 | Visits / visitor check-in-out | Yes (`ui/visits`, `v1/visits/*`) | Yes (`v1/visits/*` in `Endpoint.swift`) | — |
 | **ISN ID Wallet** | Yes — **Google Wallet** (`wallets/google-passes/isn-id-cards`) | Yes — **Apple Wallet/PassKit** (`v2/wallets/apple-passes/isn-id-cards`) | Different endpoint paths by platform, as expected for native wallet integrations — but note `Mockoon`'s `empower.json` only mocks the `apple-passes` route (see `docs/api-contracts.md`); no `google-passes` mock route was found, a gap for Android local dev. |
