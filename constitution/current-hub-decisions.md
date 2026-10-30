@@ -39,7 +39,7 @@ See [`constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates`](../../cons
 - One session edits only one of `MyIsn.Android` / `MyIsn.iOS`
   (enforced by a `PreToolUse` hook); parallel platforms use parallel
   sessions.
-- Branches: `feature/<task-id>-<slug>`, `bugfix/<task-id>-<slug>`.
+- Branches: `feature/ADO-<task-id>-<slug>`, `fix/ADO-<task-id>-<slug>`, created with the same name in the hub and the stack repo by `/speckit-specify` (never pushed).
 
 See [`.claude/hooks/enforce-one-repo-per-session.sh`](../../.claude/hooks/enforce-one-repo-per-session.sh)
 and [`README.md`](../../README.md#implementing-android-and-ios-in-parallel).
@@ -56,7 +56,7 @@ See [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-
 
 - MCP is optional, opt-in tooling; no `speckit.*` command silently depends on it.
 - Work items are fetched with the `az boards` CLI and PRs created with `az repos pr create` (after explicit confirmation), not through an MCP server.
-- Azure DevOps MCP, where a product repo registers one, is for ad hoc manual queries unless the user asks for a specific run. Skills that already use it (`technical-refinement`, `po-*`, `pull-sprint-pbis`) do so only when the user invokes them.
+- Azure DevOps MCP, where a product repo registers one, is for ad hoc manual queries unless the user asks for a specific run. Skills that already use it (`technical-refinement`, `po-*`, `pull-sprint-pbis`) do so only when the user invokes them. `/speckit-specify` requires it explicitly (hub `.mcp.json`, server `azure-devops`) and is user-invoked only.
 
 See [`constitution/EMPOWER-HUB-CONSTITUTION.md#8-mcp-and-external-tooling-boundaries`](../../constitution/EMPOWER-HUB-CONSTITUTION.md#8-mcp-and-external-tooling-boundaries).
 

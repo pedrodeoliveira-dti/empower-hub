@@ -35,10 +35,6 @@ symbols:
     kind: command
     path: .claude/commands/speckit.review.md
     description: "Three-stage review gate (mechanical, code review, spec checklist) for implementation, before PR."
-  - name: "speckit.specify"
-    kind: command
-    path: .claude/commands/speckit.specify.md
-    description: "Create or update a cross-platform spec (PBI, Feature, or Bug)."
   - name: "speckit.tasks"
     kind: command
     path: .claude/commands/speckit.tasks.md
@@ -169,6 +165,10 @@ symbols:
     kind: skill
     path: .claude/skills/security-review/SKILL.md
     description: "Manual mobile security lens for specs, plans, and reviews in the Empower hub — token and session storage, biometrics, Jumio/KYC and ISN ID wallet data, geolocat"
+  - name: "speckit-specify"
+    kind: skill
+    path: .claude/skills/speckit-specify/SKILL.md
+    description: "Start the Spec Kit flow for ONE Azure DevOps work item of ONE stack (iOS, Android or Mockoon) — fetch it through the Azure DevOps MCP, create the same branch in t"
   - name: "technical-refinement"
     kind: skill
     path: .claude/skills/technical-refinement/SKILL.md

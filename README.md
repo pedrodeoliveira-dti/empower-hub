@@ -38,7 +38,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
         ↓
 /orchestrate-feature                 impact analysis, read-only   ─┐ or the fast path:
         ↓                                                           │ /orchestrate-pbi <id>
-/speckit.specify                     spec.md                        │ runs specify → clarify → plan → tasks,
+/speckit-specify #<id>               branches + pbi.md + spec.md    │ runs specify → clarify → plan → tasks,
         ↓                                                           │ pausing at the gates, stopping
 /speckit.clarify                     only if questions remain      ─┘ before implementation
         ↓
@@ -75,7 +75,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 | Take a work item from ID to a reviewed PR | `/orchestrate-pbi` → then the Spec Kit flow |
 | Find PBIs in a sprint by keyword/tag | `/pull-sprint-pbis` |
 | Know what a change touches before editing anything | `/orchestrate-feature` |
-| Write or update a spec | `/speckit.specify` |
+| Start a spec from one work item | `/speckit-specify #<id>` |
 | Remove ambiguity from a spec | `/speckit.clarify` |
 | Plan the technical work per repo | `/speckit.plan` |
 | Prove a risky flow works (login, wallet, geolocation…) | `/speckit.validation-plan` |
@@ -147,7 +147,7 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 
 | Command | Does | Writes |
 |---|---|---|
-| `/speckit.specify` | Asks work item type and ID (never invents one), determines scope (which repos), writes the spec (Summary, Story/Problem, Acceptance Criteria, Third-Party Contract Impact, Cross-Platform Notes, Out of Scope, Open Questions) | `specs/pbis/<platform>/<id>-<slug>/spec.md`, `specs/features/<id>-<slug>/spec.md`, or `specs/bugs/<id>-<slug>.md` |
+| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`fix` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, sourced assumptions, Open Questions) and a quality checklist | `docs/pbis/<stack>/ADO-<id>-<slug>/description/{pbi,spec}.md`, `…/refinement/checklists/requirements.md` |
 | `/speckit.clarify` | Scans for ambiguity, asks a few targeted questions, folds answers back into the spec | the spec |
 | `/speckit.plan` | Per-repo technical plan: cross-platform summary, per-repo plan, contract changes, observability plan, order, risks. Starts `Approval Status: Pending` | `plan.md` next to the spec |
 | `/speckit.validation-plan` | *Optional.* Only for high-risk flows (login/Jumio, ISN ID wallet, geolocation, certificates, worker forms, contract changes): how the change will be proven per repo | `validation-plan.md` next to `plan.md` |

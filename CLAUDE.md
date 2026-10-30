@@ -30,12 +30,12 @@ Read `constitution/EMPOWER-HUB-CONSTITUTION.md` and
 
 ## Feature Workflow
 
-For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names: `feature/<task-id>-<slug>`, `bugfix/<task-id>-<slug>`:
+For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names in the hub and in the stack repo: `feature/ADO-<task-id>-<slug>`, `fix/ADO-<task-id>-<slug>` (created by `/speckit-specify`):
 
 **Fast path:** `/orchestrate-pbi <id>` automates steps 2–5, pausing for the plan- and tasks-approval gates along the way, and stopping before implementation. Use the manual steps below when there's no ID yet, or for more control.
 
 1. `/orchestrate-feature` — cross-platform impact analysis (read-only)
-2. `/speckit.specify` — write/update spec in `specs/`
+2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `docs/pbis/<stack>/ADO-<id>-<slug>/`
 3. `/speckit.clarify` — resolve ambiguity
 4. `/speckit.plan` — technical plan per repo
         ⏸ human gate — approve `plan.md` before `/speckit.tasks`

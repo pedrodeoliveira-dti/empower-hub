@@ -1,0 +1,224 @@
+---
+name: speckit-specify
+description: Start the Spec Kit flow for ONE Azure DevOps work item of ONE stack (iOS, Android or Mockoon) — fetch it through the Azure DevOps MCP, create the same branch in the hub and in the stack repo, archive a verbatim copy of the work item, and write spec.md. User-invoked only; run from the hub root on its default branch.
+argument-hint: "#<work-item-id>"
+disable-model-invocation: true
+---
+
+# speckit-specify
+
+Ported from the skill of the same name in `MyIsn.iOS` (spec-kit 0.5.0, local and untracked there). That skill is left unchanged. What changed and why is listed under [Differences from the iOS skill](#differences-from-the-ios-skill).
+
+## Input
+
+Exactly one argument: `#<digits>`, e.g. `/speckit-specify #405696`. A bare number is accepted too. Refuse anything else: no argument, several IDs, or free text. Ask for one ID and stop. This skill never asks for the matching work item on another stack: one run = one work item = one stack.
+
+## Paths — never hardcode them
+
+Read `workspace.config.json` at the hub root:
+
+| Key | Meaning |
+|---|---|
+| `artifacts.pbiRoot` | Root for work item folders (e.g. `docs/pbis`) |
+| `artifacts.descriptionDir` | Subfolder for `pbi.md` + `spec.md` |
+| `artifacts.refinementDir` | Subfolder for every other Spec Kit artifact |
+| `repos.<name>.path` | Repo path; confirm presence with `ls` |
+| `repos.<name>.stack` | Stack id, which is also the folder name under `pbiRoot` |
+
+Below, `<pbiRoot>`, `<descriptionDir>`, `<refinementDir>` and `<stack>` mean these resolved values.
+
+### Folder contract (shared with the later Spec Kit skills)
+
+```
+<pbiRoot>/<stack>/ADO-<id>-<slug>/
+├── <descriptionDir>/pbi.md      verbatim copy of the work item
+├── <descriptionDir>/spec.md     the specification
+└── <refinementDir>/             every other Spec Kit artifact for this work item only
+    └── checklists/requirements.md
+```
+
+The hub branch is `<type>/ADO-<id>-<slug>`. A later skill finds the folder by reading `<id>` from the current hub branch and globbing `<pbiRoot>/*/ADO-<id>-*/`. There is no "active feature" state file.
+
+## Step 1 — Preflight the hub (nothing is fetched or created yet)
+
+1. Resolve the hub's default branch: `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`). Today that is `main`.
+2. The current branch must be that default branch, and `git status --porcelain --untracked-files=no` must be empty. Otherwise stop and tell the user. List untracked files as a warning only, since they follow the user onto the new branch.
+
+## Step 2 — Fetch the work item (Azure DevOps MCP, read-only)
+
+Use the `wit_work_item` tool of the hub's `azure-devops` MCP server (`.mcp.json`, pinned to `@azure-devops/mcp@2.11.0`; tool names change between package versions). If the server isn't connected, stop and tell the user to enable it with `/mcp`. Do not fall back to another channel.
+
+| Call | Purpose |
+|---|---|
+| `action: "get"`, `id`, `project: "ISN"`, `expand: "All"` | All fields and relations |
+| `action: "list_comments"`, `workItemId`, `project: "ISN"`, `top: 200` | Comments. Repeat with `continuationToken` until none is returned |
+| `action: "list_revisions"`, `workItemId`, `project: "ISN"`, `top: 50`, `skip` | History. Page with `skip` += 50 until a page returns fewer than 50 |
+| `action: "get_batch"`, `ids`, `project: "ISN"`, `fields: ["System.Title","System.WorkItemType","System.State","System.Tags"]` | Title, type and state of every related item (parent, children, related, duplicates) |
+
+If any call fails, report the error and stop. Never fill a gap from memory or assumption.
+
+## Step 3 — Classify type and stack
+
+**Type → branch prefix**
+
+| `System.WorkItemType` | Prefix |
+|---|---|
+| `Bug` | `fix` |
+| `Product Backlog Item`, `User Story`, `Spike`, `Task`, `Mobile Task` | `feature` |
+| `Feature`, `Epic` | Refuse: too large for one spec. Ask the user to run `/speckit-specify` on a child work item instead |
+| Anything else | Ask the user |
+
+**Stack.** Stop at the first rule that gives exactly one stack. Matching ignores case.
+
+1. **Title prefix**: `iOS:` / `[iOS]`, `Android:` / `[Android]`, `Mockoon:` / `[Mockoon]`. Real work items use the `Android:` / `iOS:` form, e.g. 406736 and 406739.
+2. **Tags** (`System.Tags`): `iOS`, `Android`, `Mockoon`.
+3. **Child tasks** (from the `get_batch` call): a `Mobile Task` whose title or tags name iOS or Android, or a `Task` tagged or prefixed `Mockoon`. Use this rule only if every platform child points to the same stack.
+4. Otherwise, or if two stacks match, ask the user which **one** stack this run is for.
+
+Do not use `System.AreaPath`: in ISN it names a team (e.g. `ISN\Ninja Storm`), not a platform.
+
+Map the stack to the repo whose `stack` value matches in `workspace.config.json`. Confirm the repo with `ls`.
+
+## Step 4 — Preflight the stack repo, then derive the names
+
+1. **Stack repo**: resolve its default branch the same way as in Step 1. It must be checked out, with no tracked changes. Otherwise stop. Never stash on the user's behalf.
+2. **Fetch**: run `git -C <repo> fetch origin` for both the hub and the stack repo. This only updates remote-tracking refs. If the local default branch is ahead of `origin/<default>` in either repo, stop and ask, because those commits would not be on the new branch.
+3. **Slug**: build it from the title with the platform prefix removed. Lowercase it, transliterate accents, and turn every run of non-alphanumerics into `-`. Drop `a`, `an`, `the`, `of`, `for`, `to`, `in`, `on`, `and`, `with`. Keep at most 40 characters, cutting at a word boundary. The slug must stay descriptive: `fix-course-closing-on-connection-loss`, not `fix-bug`.
+4. **Names**:
+   - Branch: `<prefix>/ADO-<id>-<slug>`, identical in both repos.
+   - Folder: `<pbiRoot>/<stack>/ADO-<id>-<slug>/`.
+5. **Collisions**: stop and ask if the branch exists locally (`git rev-parse --verify --quiet refs/heads/<branch>`) or remotely (`refs/remotes/origin/<branch>`) in either repo. Do the same if any folder `<pbiRoot>/*/ADO-<id>-*/` already exists.
+
+## Step 5 — Pause point (mandatory)
+
+Show this summary before creating anything:
+
+```
+## ADO-<id> fetched
+Title: <title>                     Type: <type> → <prefix>/
+State: <state>                     Stack: <stack> (from <title prefix | tags | child tasks | user>)
+Comments: <n>   Revisions: <n>   Related items: <n>
+Branch (hub + <repo>): <branch>
+Folder: <pbiRoot>/<stack>/ADO-<id>-<slug>/
+```
+
+Offer three options: **Continue**, **Review data** (show every fetched field, then ask again), **Cancel** (nothing has been created). A different slug from the user counts as Continue with that slug; re-run the collision check first.
+
+## Step 6 — Create the branches (before any file)
+
+Run the git commands for each repo separately, hub first:
+
+```bash
+git -C <hub root> switch --no-track -c <branch> origin/<hub default>
+git -C <stack repo> switch --no-track -c <branch> origin/<stack default>
+```
+
+`--no-track` keeps the new branch from tracking the default branch. If the second command fails, report it and leave the first branch alone. Offer to delete it (`git branch -d <branch>` after switching back), but only with approval. Never push, commit or stage.
+
+## Step 7 — Write `<descriptionDir>/pbi.md` (verbatim copy)
+
+A faithful copy of the work item. It is the only hub artifact that keeps the source language, so do not translate it. Convert the work item's HTML to Markdown, keeping headings, lists, tables and links. Keep text exactly as written, including typos.
+
+```markdown
+# ADO-<id>: <System.Title>
+
+> Verbatim copy of Azure DevOps work item <id>, fetched <ISO timestamp> by `/speckit-specify`.
+> Source language preserved. Email addresses omitted; secrets redacted as `[REDACTED: <kind>]`.
+
+| Field | Value |
+|---|---|
+| Link | https://dev.azure.com/isnsoftware/ISN/_workitems/edit/<id> |
+| Type / State / Reason | … |
+| Area / Iteration | … |
+| Priority / Effort / Value Area | … (only fields that have a value) |
+| Tags | … or — |
+| Assigned To / Created By / Changed By | display names only |
+| Created / Changed | … |
+
+## Description
+## Acceptance Criteria
+## Repro Steps / System Info   (Bug only, when present)
+## Other Fields                (every remaining non-empty field: name | value)
+## Relations                   (parent, children, related, duplicates: id, type, title, state; hyperlinks; Git/PR links)
+## Attachments                 (name + URL; never downloaded)
+## Comments                    (oldest first: ### <author> — <date>, then the text)
+## History                     (one row per revision: Rev | Date | Changed By | Changed fields as old → new)
+```
+
+- Use a section only when the work item has data for it.
+- Images and attachments stay as links. Azure DevOps URLs need a login to open.
+- History: skip bookkeeping fields (`System.Rev`, `System.Watermark`, `System.AuthorizedDate`, `System.RevisedDate`, `System.PersonId`, `System.AuthorizedAs`). Show scalar changes inline as `old → new`. For a rich-text field (Description, Acceptance Criteria, Repro Steps, comment text in `System.History`), write `changed`. Then add the full new value in a `<details><summary>Rev <n> — <field></summary>` block under the table.
+- Redact passwords, tokens, keys, OTP codes and Authorization headers wherever they appear (constitution §7), and say how many were redacted.
+
+## Step 8 — Write `<descriptionDir>/spec.md`
+
+Start from [`templates/spec-template.md`](templates/spec-template.md) and fill it from `pbi.md`. Do not fetch again. Keep section order. Remove optional sections that don't apply instead of writing "N/A". Write in English, even when the work item isn't.
+
+- **WHAT and WHY only.** No languages, frameworks, APIs or code structure. Write for a non-technical stakeholder.
+- **User stories**: prioritize them (P1 first). Each must be independently testable, with Given/When/Then acceptance scenarios (see the `bdd-specification` skill).
+- **Requirements** (`FR-###`): each must be testable. **Success criteria** (`SC-###`): measurable and technology-agnostic, e.g. "workers resume a course within 3 seconds", not "API responds in 200 ms".
+- **Never guess** (constitution §5). An assumption is allowed only with a source: `[Source: ADO-<id> — <field | comment by <name>, <date> | Rev <n>>]`. Everything unsourced becomes either:
+  - `[NEEDS CLARIFICATION: …]`, at most 3, and only where the answer changes scope, security/privacy or UX, in that priority; or
+  - an entry under **Open Questions**.
+- **Third-Party Contract Impact**: fill it only when the work item touches an API or Mockoon route. Name the consumers and say whether the change is additive or breaking (constitution §9).
+
+## Step 9 — Quality check: `<refinementDir>/checklists/requirements.md`
+
+Write the checklist below, then check the spec against each item:
+
+```markdown
+# Specification Quality Checklist: ADO-<id> <title>
+**Created**: <date> · **Spec**: ../../<descriptionDir>/spec.md
+
+## Content Quality
+- [ ] No implementation details (languages, frameworks, APIs)
+- [ ] Focused on user value and business needs; readable by non-technical stakeholders
+- [ ] All mandatory sections completed
+## Requirement Completeness
+- [ ] No [NEEDS CLARIFICATION] markers remain
+- [ ] Requirements are testable and unambiguous
+- [ ] Success criteria are measurable and technology-agnostic
+- [ ] All acceptance scenarios are defined; edge cases identified
+- [ ] Scope is clearly bounded; every assumption cites its source
+## Feature Readiness
+- [ ] Every functional requirement maps to at least one acceptance scenario
+- [ ] User stories cover the primary flows
+## Notes
+```
+
+- **An item fails** (other than open clarifications): fix the spec, then re-check, up to 3 rounds. If items still fail after 3 rounds, list them under Notes and warn the user.
+- **`[NEEDS CLARIFICATION]` markers remain**:
+  - Ask about all of them together.
+  - Use `AskUserQuestion` when the answer is a bounded choice, with up to 3 suggested answers and their implications.
+  - Replace each marker with the answer and re-check.
+  - If the user can't answer one, move it to Open Questions.
+- Tick the checklist to match the final state.
+
+## Step 10 — Report
+
+- Branch created in both repos.
+- The three file paths.
+- Checklist result.
+- Counts copied into `pbi.md` (comments, revisions, redactions).
+- Next step: `/speckit.clarify` if Open Questions remain, otherwise `/speckit.plan`. Note that until those skills are migrated, they still target the old `specs/` layout.
+
+## Rules
+
+- Never commit, push, stage or open a PR. In the stack repo, this skill only creates the branch; it writes no files there.
+- Create nothing before **Continue** at the pause point, and create the branches before any folder or file.
+- Never invent a work item field, stack, ID or answer. A gap is an Open Question.
+- One work item, one stack, one run.
+
+## Differences from the iOS skill
+
+| iOS `speckit-specify` | Here | Why |
+|---|---|---|
+| Free text or a PBI reference | Exactly one `#<id>` | Every run is tied to a work item |
+| `.specify/scripts/bash/create-new-feature.sh`, `common.sh`, `.specify/feature.json` | No scripts and no state file; paths come from `workspace.config.json`; the folder is found from the branch's `ADO-<id>` | The hub has no `.specify/`, and the old scripts hardcoded `.specs/` |
+| `.specs/<short-name>/` (gitignored, no ID) | `<pbiRoot>/<stack>/ADO-<id>-<slug>/`, with `description/` and `refinement/` split | Versioned; spec next to its source |
+| Never creates branches (`AGENTS.md` does) | Creates `feature/` or `fix/ADO-<id>-<slug>` in the hub and the stack repo | Requested workflow |
+| MCP `ado_with_filtered_domains` from the iOS `.mcp.json`; get + comments | Hub `azure-devops` MCP, pinned; get + comments + revisions + related items | Hub needs its own server; history required |
+| Fetched data only cited in the spec | Archived verbatim in `pbi.md` | Requested workflow |
+| "Change Model" option at the pause | Removed | A skill can't switch models; use `/model` |
+| "Make informed guesses" | Only sourced assumptions; the rest goes to Open Questions | Constitution §5 |
+| Extension hooks (`.specify/extensions.yml`) | Removed | No extension system in the hub |

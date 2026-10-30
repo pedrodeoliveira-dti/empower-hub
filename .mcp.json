@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "azure-devops": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@2.11.0",
+        "isnsoftware",
+        "-d",
+        "core",
+        "work",
+        "work-items"
+      ]
+    }
+  }
+}
