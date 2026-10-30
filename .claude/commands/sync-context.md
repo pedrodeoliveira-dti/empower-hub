@@ -39,7 +39,7 @@ If an argument is given, audit only that area.
 | Check | Finding if... |
 |---|---|
 | `docs/architecture.md`, `cross-platform-flows.md`, `docs/features/*` | they describe modules, screens, or flows that the product repos no longer have — or omit ones they now have |
-| `docs/api-contracts.md` | an endpoint or mock contract differs from `Mockoon/mockoon-configs` or the app clients |
+| `docs/api-contracts.md` | an endpoint or mock contract differs from `repos/Mockoon/mockoon-configs` or the app clients |
 | `docs/style-guide.md` | tokens differ from the Android/iOS design-token files |
 | `specs/technical-refinement/*/current-state.md` | older than the repo's recent commits (`git -C <path> log -1 --format=%cd`) |
 

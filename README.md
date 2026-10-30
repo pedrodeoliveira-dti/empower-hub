@@ -2,13 +2,14 @@
 
 Cross-platform orchestration hub for the Empower product (ISN). It holds **no application code** — it gives Claude (and whoever reads it) a single view of the whole product, and turns a work item (PBI, Feature, or Bug) into a spec, a per-repo plan, tasks, an implementation, evidence, a review, and a pull request.
 
-The real code lives in three independent repositories, cloned as **children inside** this folder (each has its own git remote on Azure DevOps and is `.gitignore`d here):
+The real code lives in three independent repositories, cloned as **children inside** this folder's `repos/` directory (each has its own git remote on Azure DevOps; `repos/` is `.gitignore`d here):
 
 ```
-empower/                # you are here (the hub)
-├── Mockoon/            # mock backend (environments, routes)
-├── MyIsn.Android/      # Android app (Kotlin / Jetpack Compose)
-└── MyIsn.iOS/          # iOS app (Swift / SwiftUI)
+empower/                    # you are here (the hub)
+└── repos/
+    ├── Mockoon/            # mock backend (environments, routes)
+    ├── MyIsn.Android/      # Android app (Kotlin / Jetpack Compose)
+    └── MyIsn.iOS/          # iOS app (Swift / SwiftUI)
 ```
 
 This README is the practical guide: what exists, when to use it, and how. The rules live in [`CLAUDE.md`](CLAUDE.md) and [`constitution/`](constitution/).
@@ -246,8 +247,8 @@ Configured in `.claude/settings.json`; scripts in `.claude/hooks/`.
 `/speckit.implement` touches one repo per run — a reviewability rule, not a requirement to build sequentially. For a PBI that needs both, run **two Claude Code sessions side by side**, each scoped to one platform, both reading the same approved `tasks.md`:
 
 ```
-Session A:  cd MyIsn.Android  →  /speckit.implement MyIsn.Android
-Session B:  cd MyIsn.iOS      →  /speckit.implement MyIsn.iOS
+Session A:  cd repos/MyIsn.Android  →  /speckit.implement MyIsn.Android
+Session B:  cd repos/MyIsn.iOS      →  /speckit.implement MyIsn.iOS
 ```
 
 Plan and tasks are written and approved once; each session ticks off its own repo's section. `validate`, `review`, and `pull-request` then run independently per repo. The one-repo hook keeps each session out of the other's repo.
@@ -297,7 +298,7 @@ empower/
 │   └── settings.json             permissions + hooks (settings.local.json is yours, uncommitted)
 ├── .ai/                          LLM navigation index (repo.yaml, symbols.yaml)
 ├── .github/                      copilot-instructions.md, instructions/mermaid.instructions.md
-├── Mockoon/  MyIsn.Android/  MyIsn.iOS/     child repos (not tracked here)
+└── repos/                        Mockoon/, MyIsn.Android/, MyIsn.iOS/ — child repos (not tracked here)
 ```
 
 ## docs/ — when to read each one
@@ -342,14 +343,14 @@ specs/
 | Added a command, agent, skill, or ADR | Add the `docs/release-notes.md` row; add it to `.claude/agents/agents.md` if an agent; extend `.ai/symbols.yaml` |
 | Changed a governance rule | Edit the **owning** file only, then keep `current-hub-decisions.md` consistent |
 | Code exploration in a child repo | If `<repo>/graphify-out/graph.json` exists, run `graphify query "<question>"` (or `path` / `explain`) from inside that repo before grepping. A hub session doesn't inherit a child repo's own hooks, so the hub `CLAUDE.md` asks for this explicitly |
-| Mock backend | `Mockoon/` has its own README; environments are merged from `mockoon-configs/` (`scripts/merge-configs.js`) |
+| Mock backend | `repos/Mockoon/` has its own README; environments are merged from `mockoon-configs/` (`scripts/merge-configs.js`) |
 
 ---
 
 ## Frequently asked questions
 
 **Which repos are cloned here?**
-`Mockoon`, `MyIsn.Android`, `MyIsn.iOS`, as folders inside this hub. Every command confirms a repo is present with `ls <path>` (resolved from `workspace.config.json`) before touching it.
+`Mockoon`, `MyIsn.Android`, `MyIsn.iOS`, as folders under this hub's `repos/` directory. Every command confirms a repo is present with `ls <path>` (resolved from `workspace.config.json`) before touching it.
 
 **Why do specs, plans, and tasks live here instead of in the app repos?**
 A cross-platform PBI has one view even when the implementation happens in two repos.

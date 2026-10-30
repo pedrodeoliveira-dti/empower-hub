@@ -19,7 +19,7 @@ Everything below the POC's token-fetch step (the actual scan UI, camera flow, an
 
 - Jumio's public integration docs and the [`Jumio/mobile-sdk-android`](https://github.com/Jumio/mobile-sdk-android) sample app (`docs/integration_guide.md`, `README_Android`).
 - The actual compiled SDK classes (decompiled from the resolved AAR in this sandbox — see "How this was verified" below), since the docs alone didn't fully specify method/property names.
-- This app's existing patterns for devOptions, Koin DI, Retrofit/`IsnApi` layering, and feature flags (`MyIsn.Android/CLAUDE.md` and `.claude/rules/*`).
+- This app's existing patterns for devOptions, Koin DI, Retrofit/`IsnApi` layering, and feature flags (`repos/MyIsn.Android/CLAUDE.md` and `.claude/rules/*`).
 - The Figma reference linked from the work item (`ID Verification`) — reviewed on 2026-10-01 (second pass, Figma connector now available); see "Flow from Figma" below. Reviewed at overview level (frame names, copy, screenshot); pixel-level specs were not extracted.
 
 ## Flow from Figma (added 2026-10-01)
@@ -54,7 +54,7 @@ DevOptions "Launch Jumio POC"
           → controller.onFinished(JumioResult) / .onError(JumioError)
 ```
 
-This mirrors the exact layering `MyIsn.Android/.claude/rules/networking.md` already prescribes (`IsnService` → `IsnApi` → mapper → Repository) — Jumio integration adds one endpoint to that pipeline, not a parallel system.
+This mirrors the exact layering `repos/MyIsn.Android/.claude/rules/networking.md` already prescribes (`IsnService` → `IsnApi` → mapper → Repository) — Jumio integration adds one endpoint to that pipeline, not a parallel system.
 
 ## What was built (POC scaffold)
 
@@ -94,7 +94,7 @@ This also means the Gradle dependency coordinates, the `repo.mobile.jumio.ai` Ma
 
 Beyond the static checks above, the POC was actually installed and driven on a running emulator (`Pixel_8` AVD) to see the real request go out and come back:
 
-1. Added a mock route to the hub's Mockoon config (`Mockoon/mockoon-configs/empower/empower.json`) for `POST v1/identity-verification/jumio/sdk-token`, returning a fabricated (clearly non-real) token payload matching the DTO shape above.
+1. Added a mock route to the hub's Mockoon config (`repos/Mockoon/mockoon-configs/empower/empower.json`) for `POST v1/identity-verification/jumio/sdk-token`, returning a fabricated (clearly non-real) token payload matching the DTO shape above.
 2. Started a real Mockoon server from that exact config via `npx @mockoon/cli` (the Mockoon desktop app itself hit a first-run Gatekeeper prompt in this environment that needed a manual click — the CLI serves the identical config file, so this is a faithful substitute, not a shortcut).
 3. Launched Charles Proxy — this machine already had `SSL Proxying` + a `Map Remote` (`https://*apim.isnetworld.com` → `http://localhost:3000`) configured from prior use, confirmed working with a direct `curl` through Charles before touching the emulator at all.
 4. Pointed the emulator at Charles via `adb shell settings put global http_proxy 10.0.2.2:8888` (no Wi-Fi UI needed).

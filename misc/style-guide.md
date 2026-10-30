@@ -80,7 +80,7 @@ Same token names, **different values from `small` up** — Android's scale has t
 | Banner | `banners/` | — (not confirmed) |
 | Toast | `toasts/` | — (not confirmed) |
 
-iOS has a dedicated `ds-migration` skill (`.github/skills/ds-migration`) specifically for rolling `StyleKit` components out to replace legacy call-sites — implying the StyleKit rollout is an **active, ongoing effort**, not yet complete app-wide. Android's `:compose` design system (`designsystem/components/`) is likewise the new system and takes priority over legacy `composables/`; adoption state app-wide is not tracked here. Android has an internal **`figma-to-compose`** skill (`MyIsn.Android/.claude/skills/figma-to-compose`) for implementing Figma designs with these tokens and a component registry — use it for Android UI work from Figma.
+iOS has a dedicated `ds-migration` skill (`.github/skills/ds-migration`) specifically for rolling `StyleKit` components out to replace legacy call-sites — implying the StyleKit rollout is an **active, ongoing effort**, not yet complete app-wide. Android's `:compose` design system (`designsystem/components/`) is likewise the new system and takes priority over legacy `composables/`; adoption state app-wide is not tracked here. Android has an internal **`figma-to-compose`** skill (`repos/MyIsn.Android/.claude/skills/figma-to-compose`) for implementing Figma designs with these tokens and a component registry — use it for Android UI work from Figma.
 
 ## Known gaps
 

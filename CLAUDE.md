@@ -1,12 +1,13 @@
 # CLAUDE.md — Empower Workspace Hub
 
-This repo is the cross-platform orchestration hub for the Empower product. It gives orchestration, specs and a product-wide view across repositories that are cloned as **children inside** this hub folder
+This repo is the cross-platform orchestration hub for the Empower product. It gives orchestration, specs and a product-wide view across repositories that are cloned as **children inside** this hub's `repos/` folder
 
 ```
 empower/
-├── Mockoon/
-├── MyIsn.Android/
-└── MyIsn.iOS/
+└── repos/
+    ├── Mockoon/
+    ├── MyIsn.Android/
+    └── MyIsn.iOS/
 ```
 
 **`workspace.config.json`** is the authoritative source for every repo's real path — every command/agent here resolves paths from it instead of hardcoding `../<repo>`. Whether a repo is actually cloned is checked live with `ls <path>` — never invent output for a repo that isn't present on disk.
@@ -65,7 +66,7 @@ Before any non-trivial analysis or change, read what's relevant:
 
 ## Code Exploration in Product Repos
 
-Before grepping/reading through `MyIsn.Android/` or `MyIsn.iOS/` source to answer a question or ground an implementation, check whether that repo already has a graphify knowledge graph: `ls <repo>/graphify-out/graph.json`. If it exists, run (from inside that repo) `graphify query "<question>"` — or `graphify path "<A>" "<B>"` for a relationship, `graphify explain "<concept>"` for one node — before falling back to grep/Read. It returns a scoped subgraph instead of a full grep/read pass, at a fraction of the tokens. Grep/Read are still fine once graphify has oriented you, or for line-level edits.
+Before grepping/reading through `repos/MyIsn.Android/` or `repos/MyIsn.iOS/` source to answer a question or ground an implementation, check whether that repo already has a graphify knowledge graph: `ls <repo>/graphify-out/graph.json`. If it exists, run (from inside that repo) `graphify query "<question>"` — or `graphify path "<A>" "<B>"` for a relationship, `graphify explain "<concept>"` for one node — before falling back to grep/Read. It returns a scoped subgraph instead of a full grep/read pass, at a fraction of the tokens. Grep/Read are still fine once graphify has oriented you, or for line-level edits.
 
 This matters here specifically because a hub-rooted session does **not** inherit a product repo's own `.claude/settings.json` hooks or `CLAUDE.md` instructions just because it reads files under that path — only skills are path-scoped that way. So even though each repo with a graph already reminds itself to use graphify (via `graphify claude install`), that reminder never fires from this hub session — this instruction is what makes it happen from here instead.
 

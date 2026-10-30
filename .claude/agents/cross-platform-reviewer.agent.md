@@ -20,7 +20,7 @@ You are the **cross-platform lens** for the Empower hub. The same user-facing be
 | Behavior | Different outcome for the same input, different empty/error/loading states, different validation rules |
 | Copy and labels | Strings, accessibility labels, or localization keys that differ without a spec reason |
 | Feature flags | Same Remote Config key and default on both platforms (known precedent: the LMS split is named differently per platform) |
-| Contract | Request/response fields, enums, and error codes each app expects vs. what `Mockoon/mockoon-configs` serves and `docs/api-contracts.md` documents; additive over breaking |
+| Contract | Request/response fields, enums, and error codes each app expects vs. what `repos/Mockoon/mockoon-configs` serves and `docs/api-contracts.md` documents; additive over breaking |
 | Analytics and logging | Same events, names, and PII masking on both platforms ([`docs/observability.md`](../../docs/observability.md)) |
 | Design | Same tokens and layout intent per [`docs/style-guide.md`](../../docs/style-guide.md), allowing platform idioms |
 | Rollout | Ordering risk when one platform ships first; behavior for older installed versions |

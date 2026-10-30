@@ -18,7 +18,7 @@ No web client exists in this workspace.
 
 ## Core domains / user journeys
 
-Found as a distinct feature area in **both** apps (folder names in `MyIsn.Android/app/src/main/java/com/isn/empower/ui/` and `MyIsn.iOS/Empower/Screens/`), backed by matching API domains in `Mockoon`:
+Found as a distinct feature area in **both** apps (folder names in `repos/MyIsn.Android/app/src/main/java/com/isn/empower/ui/` and `repos/MyIsn.iOS/Empower/Screens/`), backed by matching API domains in `Mockoon`:
 
 - **Onboarding & Login** — Azure AD B2C sign-in (MSAL on both platforms), email verification, profile match, biometric unlock.
 - **Connections** — connecting to a company via an ISN ID, connection status/removal, ISN ID recovery.
@@ -43,4 +43,4 @@ Each domain above has its own functional doc — purpose, real user journey, bus
 ## Known gaps
 
 - No confirmed business/product documentation exists in either app repo or this hub — everything above is derived from code structure (folder names, endpoint paths, screen names), not from a PRD or design spec.
-- `Mockoon/mockoon-configs/mobile/isn-mobile.json` mocks a distinct route set (`v1/sso/connections`, `v1/accounts`, `v1/permissions`, `v1/quarterly-verification`, plus duplicated `hazard-assistant`/`toolbox-talks` routes) that **no consumer was found for** in either `MyIsn.Android` or `MyIsn.iOS` as currently analyzed — see `docs/api-contracts.md`. This may be a legacy/other consumer, or functionality not yet wired up client-side.
+- `repos/Mockoon/mockoon-configs/mobile/isn-mobile.json` mocks a distinct route set (`v1/sso/connections`, `v1/accounts`, `v1/permissions`, `v1/quarterly-verification`, plus duplicated `hazard-assistant`/`toolbox-talks` routes) that **no consumer was found for** in either `MyIsn.Android` or `MyIsn.iOS` as currently analyzed — see `docs/api-contracts.md`. This may be a legacy/other consumer, or functionality not yet wired up client-side.

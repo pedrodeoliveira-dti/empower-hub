@@ -5,7 +5,7 @@ description: Use when analyzing, planning, implementing, or reviewing work that 
 
 # iOS Expert
 
-A routing layer for hub sessions. `MyIsn.iOS/` holds the facts; this skill says what to read first and which repo skill to hand work to. A hub session does **not** inherit the repo's `CLAUDE.md`, `AGENTS.md` or hooks just by reading files under that path (see `CLAUDE.md` > "Code Exploration in Product Repos"), so read them explicitly. Resolve the path from `workspace.config.json` and confirm it with `ls`.
+A routing layer for hub sessions. `repos/MyIsn.iOS/` holds the facts; this skill says what to read first and which repo skill to hand work to. A hub session does **not** inherit the repo's `CLAUDE.md`, `AGENTS.md` or hooks just by reading files under that path (see `CLAUDE.md` > "Code Exploration in Product Repos"), so read them explicitly. Resolve the path from `workspace.config.json` and confirm it with `ls`.
 
 ## When to use
 
@@ -15,12 +15,12 @@ A routing layer for hub sessions. `MyIsn.iOS/` holds the facts; this skill says 
 
 ## Read before you act
 
-1. `MyIsn.iOS/CLAUDE.md` - it imports `AGENTS.md` and adds Claude-specific rules (invoke `figma-implement-ios` before writing view code for a Figma spec; ask before generating tests after ViewModel changes).
-2. `MyIsn.iOS/AGENTS.md` - the single source of truth: pre-work protocol (branch hygiene, `.ai-logs/`, default branch `master`), MVVM screen file layout, navigation registration (`AppRoute` + `AppRouteViewBuilder`), Swift Testing rules, SwiftLint, secrets handling.
-3. `MyIsn.iOS/README.md` - onboarding and build prerequisites. The repo has no `docs/` folder.
-4. Design system, only for UI work: `MyIsn.iOS/StyleKit/` (`StyleKit/Components`, `Resources/Colors.xcassets`, `Resources/Fonts`, `ShadowStyles`, `ButtonStyles`, `StyleKit.docc/StyleKit.md`), plus the hub's `docs/style-guide.md` (mandatory before UI changes).
-5. Graphify: `ls MyIsn.iOS/graphify-out/graph.json`. If present, run `graphify query "<question>"` from inside the repo before grepping. If absent (true at the time of writing), explore normally.
-6. Repo skill catalog: `MyIsn.iOS/.claude/skills/` (mirrored in `.github/skills/`). Re-list it, since it changes.
+1. `repos/MyIsn.iOS/CLAUDE.md` - it imports `AGENTS.md` and adds Claude-specific rules (invoke `figma-implement-ios` before writing view code for a Figma spec; ask before generating tests after ViewModel changes).
+2. `repos/MyIsn.iOS/AGENTS.md` - the single source of truth: pre-work protocol (branch hygiene, `.ai-logs/`, default branch `master`), MVVM screen file layout, navigation registration (`AppRoute` + `AppRouteViewBuilder`), Swift Testing rules, SwiftLint, secrets handling.
+3. `repos/MyIsn.iOS/README.md` - onboarding and build prerequisites. The repo has no `docs/` folder.
+4. Design system, only for UI work: `repos/MyIsn.iOS/StyleKit/` (`StyleKit/Components`, `Resources/Colors.xcassets`, `Resources/Fonts`, `ShadowStyles`, `ButtonStyles`, `StyleKit.docc/StyleKit.md`), plus the hub's `docs/style-guide.md` (mandatory before UI changes).
+5. Graphify: `ls repos/MyIsn.iOS/graphify-out/graph.json`. If present, run `graphify query "<question>"` from inside the repo before grepping. If absent (true at the time of writing), explore normally.
+6. Repo skill catalog: `repos/MyIsn.iOS/.claude/skills/` (mirrored in `.github/skills/`). Re-list it, since it changes.
 
 ## Delegate to the repo skill
 
@@ -44,7 +44,7 @@ With no matching skill, implement by hand.
 
 ## Commands
 
-Use only commands documented in `MyIsn.iOS/AGENTS.md` and `README.md`. The hub's mechanical gate (SwiftLint, `xcodebuild test`) lives in [`speckit.review.md`](../../commands/speckit.review.md) Stage 1; link to it rather than restating it in plans. Tests depend on the English (US) simulator language, per `AGENTS.md`.
+Use only commands documented in `repos/MyIsn.iOS/AGENTS.md` and `README.md`. The hub's mechanical gate (SwiftLint, `xcodebuild test`) lives in [`speckit.review.md`](../../commands/speckit.review.md) Stage 1; link to it rather than restating it in plans. Tests depend on the English (US) simulator language, per `AGENTS.md`.
 
 ## Rules for hub artifacts
 

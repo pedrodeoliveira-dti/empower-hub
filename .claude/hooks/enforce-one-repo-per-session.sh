@@ -10,7 +10,8 @@
 # tasks.md) never see each other's lock — each session gets its own.
 #
 # A hub-level file (docs/, specs/, .claude/, etc.) is never gated — this only
-# fires once a write targets something inside MyIsn.Android/ or MyIsn.iOS/.
+# fires once a write targets something inside repos/MyIsn.Android/ or
+# repos/MyIsn.iOS/ (paths per workspace.config.json).
 set -euo pipefail
 
 input="$(cat)"
@@ -23,8 +24,8 @@ fi
 
 repo=""
 case "$file_path" in
-  */MyIsn.Android/*) repo="MyIsn.Android" ;;
-  */MyIsn.iOS/*) repo="MyIsn.iOS" ;;
+  */repos/MyIsn.Android/*|repos/MyIsn.Android/*) repo="MyIsn.Android" ;;
+  */repos/MyIsn.iOS/*|repos/MyIsn.iOS/*) repo="MyIsn.iOS" ;;
   *) exit 0 ;;
 esac
 

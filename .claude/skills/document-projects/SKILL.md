@@ -5,13 +5,13 @@ description: Analyze every repo actually cloned in this hub (today: MyIsn.Androi
 
 # document-projects
 
-Answers "look at what's actually in this folder and give me the fullest possible context in `docs/` and `specs/`." This is a **read-only investigation of the child repos** followed by writes only inside the hub's own `docs/` and `specs/` — it never edits code, config, or anything inside `MyIsn.Android/`, `MyIsn.iOS/`, or `Mockoon/`.
+Answers "look at what's actually in this folder and give me the fullest possible context in `docs/` and `specs/`." This is a **read-only investigation of the child repos** followed by writes only inside the hub's own `docs/` and `specs/` — it never edits code, config, or anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/`.
 
 It is meant to be re-run over time (a new screen shipped, a new mock endpoint added, a new SDK integrated) — each run regenerates the docs listed in Step 3 from a fresh read of the code, it doesn't just append to stale ones. Since this hub isn't a git repo, there's no diff/undo for that — if the user wants to compare before/after, tell them to copy `docs/` and `specs/` aside (or `git init` the hub) before a re-run; don't do it yourself unless asked.
 
 ## Step 0 — Discover what's actually here
 
-Read `workspace.config.json` for the repo list (`repos.<name>.path`). For each entry, confirm it's actually on disk with `ls <path>` — never write documentation for a repo that isn't present, and never silently skip one that is. If a folder exists at the hub root that looks like a product repo (has its own `.git`, `README.md`, or `CLAUDE.md`) but isn't listed in `workspace.config.json`, flag it to the user before continuing — `workspace.config.json` may be stale.
+Read `workspace.config.json` for the repo list (`repos.<name>.path`). For each entry, confirm it's actually on disk with `ls <path>` — never write documentation for a repo that isn't present, and never silently skip one that is. If a folder exists under `repos/` (or at the hub root) that looks like a product repo (has its own `.git`, `README.md`, or `CLAUDE.md`) but isn't listed in `workspace.config.json`, flag it to the user before continuing — `workspace.config.json` may be stale.
 
 Report back to the user, in one line per repo, which ones will actually be analyzed this run.
 
@@ -97,7 +97,7 @@ Show the user a short summary: which repos were analyzed vs. skipped (and why), 
 
 ## Rules
 
-- Never modify anything inside `MyIsn.Android/`, `MyIsn.iOS/`, or `Mockoon/` — read-only there, always.
+- Never modify anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/` — read-only there, always.
 - Never fabricate a library, endpoint, color value, or architecture claim that Step 1 didn't actually find in a real file — write "not found"/`TBD` instead.
 - Never silently skip a repo that's present, and never write content for one that isn't (`ls` said so in Step 0).
 - Don't touch `docs/release-notes.md` or `docs/lean-artifact-policy.md` — out of scope for this skill.

@@ -12,11 +12,11 @@ project:
   root_doc: CLAUDE.md
   repo_paths_from: workspace.config.json
   child_repos:
-    - path: MyIsn.Android
+    - path: repos/MyIsn.Android
       platform: android
-    - path: MyIsn.iOS
+    - path: repos/MyIsn.iOS
       platform: ios
-    - path: Mockoon
+    - path: repos/Mockoon
       platform: mock-backend
 
 governance:
