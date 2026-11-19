@@ -109,6 +109,10 @@ symbols:
     kind: skill
     path: .claude/skills/cross-platform-impact/SKILL.md
     description: "Reusable method for assessing how a change affects MyIsn.Android, MyIsn.iOS, and Mockoon — classifying impact level per repo, additive vs. breaking contract cha"
+  - name: "cross-platform-translation"
+    kind: skill
+    path: .claude/skills/cross-platform-translation/SKILL.md
+    description: "Translate, add, review, or audit user-facing strings for MyIsn.Android and MyIsn.iOS so both apps say the same thing, correctly, in every supported language"
   - name: "document-projects"
     kind: skill
     path: .claude/skills/document-projects/SKILL.md
