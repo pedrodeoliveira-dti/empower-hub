@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-constitution
 
-Ported from the `speckit-constitution` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). There it amends the iOS repo's own constitution. Here it amends the **hub's** governance and the stack profiles that every `speckit-*` skill reads. Product repos own their rules (the iOS constitution and `AGENTS.md`, Android's `.claude/rules`…); this skill never edits them.
+Ported from the `speckit-constitution` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). There it amends the iOS repo's own constitution. Here it amends the **hub's** governance and the stack profiles that every `speckit-*` skill reads. Product repos own their rules (the iOS constitution and `AGENTS.md`, Android's `.claude/rules`…); this skill never edits them.
 
 Changes to governing documents are deliberate and visible, never silent edits in passing (constitution §12). Until an owner is defined, an amendment needs explicit sign-off from whoever owns the hub initiative (§12 Open Question).
 
@@ -81,6 +81,7 @@ Then ask for explicit sign-off: who approves, and "Apply this amendment? (yes/no
 - Never edits product repos, CI/CD, secrets or release configuration.
 - Never applies without the explicit sign-off of a named approver.
 - Never leaves dependent files silently out of date: each one is updated or listed as pending.
+- **Scope guard.** Does only governance work. Any other request in the input (a feature, code, a refactor, a build) is left undone and listed under **Next Actions** in the report, with the skill that handles it (e.g. `/speckit-specify`). Ask when it's unclear whether something is governance.
 
 ## Differences from the iOS skill
 
@@ -90,3 +91,4 @@ Then ask for explicit sign-off: who approves, and "Apply this amendment? (yes/no
 | Fills an unratified template | Amendments only; adds a version line on first use | The hub constitution already exists |
 | Dependent list = iOS speckit skills, `AGENTS.md`, `README.md` | Hub skills, agents, hook, ledger, README, `CLAUDE.md`, the profile format | Hub-wide consistency |
 | Applies directly | Explicit sign-off with a named approver | Constitution §12 |
+| No scope guard | Non-governance requests go to Next Actions | Adopted from upstream Spec Kit 1.4.5 |

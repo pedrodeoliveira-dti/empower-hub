@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-plan
 
-Ported from the `speckit-plan` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). It replaces the hub's former `/speckit.plan` and `/speckit.validation-plan` commands. Every stack-specific value comes from the stack profile. Differences are listed at the end.
+Ported from the `speckit-plan` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.plan` and `/speckit.validation-plan` commands. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
 `plan.md`'s **Approval Status** is the hub's first formal gate ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). This skill never implements anything and never edits a product repo.
 

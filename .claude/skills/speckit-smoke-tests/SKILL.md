@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-smoke-tests
 
-Ported from the `speckit-smoke-tests` skill in `MyIsn.iOS` (manual mode; left unchanged there). It replaces the hub's former `/speckit.validate` command: real evidence now lives in `smoke-tests.md`, which `/speckit-finish` consumes. Every stack-specific value comes from the stack profile's `## Smoke-test recipes`. Differences are listed at the end.
+Ported from the `speckit-smoke-tests` skill in `MyIsn.iOS` (manual mode; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.validate` command: real evidence now lives in `smoke-tests.md`, which `/speckit-finish` consumes. Every stack-specific value comes from the stack profile's `## Smoke-test recipes`. Differences are listed at the end.
 
 ## Arguments
 

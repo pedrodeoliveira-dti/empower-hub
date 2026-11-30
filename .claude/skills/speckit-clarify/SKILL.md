@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-clarify
 
-Ported from the `speckit-clarify` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). It replaces the hub's former `/speckit.clarify` command and the `pbi-clarification` method skill, so the steps and the method now live in one place. Differences are listed at the end.
+Ported from the `speckit-clarify` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.clarify` command and the `pbi-clarification` method skill, so the steps and the method now live in one place. Differences are listed at the end.
 
 Clarification adds no approval step. The formal gates stay those in [constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates). Unknowns are recorded, never guessed (constitution §5).
 
@@ -65,6 +65,7 @@ Never ask the user a fact the code or the work item already answers.
 
 ## Step 5 — Ask, one question at a time
 
+- **Write a real question.** It's a full sentence ending in `?` that makes sense on its own, in plain words; an FR id may follow in parentheses. Never use a topic label, a section heading or a requirement id as the question: "Offline behavior (FR-007)" is invalid. Follow it with one plain sentence on **why it matters** for acceptance or shipping.
 - Use `AskUserQuestion`. Put your recommended option first with "(Recommended)", plus a one-line reason grounded in the spec, the code or the work item. For a short-answer question, give a suggested answer the user can accept.
 - "Yes" or "recommended" accepts the recommendation. That counts as the user's decision; never accept one on their behalf.
 - If an answer is ambiguous, ask a follow-up. The follow-up doesn't count as a new question.
@@ -103,11 +104,15 @@ Never edit `pbi.md` and never write to Azure DevOps. If an answer contradicts th
 - Exactly one log line per accepted answer, and no more than 5 in this session.
 - No leftover placeholder or contradiction that an answer was meant to resolve.
 - The same canonical term is used throughout.
-- Re-tick `<refinementDir>/checklists/requirements.md` to match the spec as it now stands.
+- Re-check `<refinementDir>/checklists/requirements.md` against the spec as it now stands:
+  - Snapshot every box first.
+  - Flip only the boxes whose state changed: `[ ]` → `[x]` when an item now passes, `[x]` → `[ ]` when it now fails.
+  - Leave everything else in the file byte for byte, including the case of unchanged markers.
 
 ## Step 8 — Report
 
 - Number of questions asked and answered, the spec path, and the sections touched.
+- **Requirements checklist:** before/after counts (e.g. "12/16 → 15/16 passing"), the items newly passing, any **regressions** (checked → unchecked), and the items still unchecked.
 - **Coverage table**, one row per category:
   - **Resolved**: was Partial or Missing, now answered.
   - **Clear**: was already sufficient.
@@ -152,3 +157,4 @@ On **Yes**:
 | Answer → generic sections | Also Third-Party Contract Impact, Out of Scope, sourced Assumptions; checklist re-ticked | Hub spec template |
 | No link back to the source | Reports contradictions with the Azure DevOps work item | `pbi.md` is a verbatim copy and must not drift silently |
 | Ends at the report | Offers `/grill-me` for depth | Requested workflow |
+| 0.5.0 question and checklist rules | Full-sentence questions with "why it matters"; checklist flips only changed boxes and reports regressions | Adopted from upstream Spec Kit 1.4.5 |

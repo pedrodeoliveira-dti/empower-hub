@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-tasks
 
-Ported from the `speckit-tasks` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). It replaces the hub's former `/speckit.tasks` command. Every stack-specific value comes from the stack profile. Differences are listed at the end.
+Ported from the `speckit-tasks` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.tasks` command. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
 `tasks.md`'s **Approval Status** is the hub's second formal gate ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)).
 
@@ -73,9 +73,13 @@ Use [`templates/tasks-template.md`](templates/tasks-template.md). Tasks must be 
    - localization for every new string, in the profile's locales.
 
    Manual-smoke rows are left to `/speckit-smoke-tests`; list them in a note.
-8. **Hub updates:** `[HUB]` tasks to update `misc/api-contracts.md` or `misc/cross-platform-flows.md`, only when the plan changes a contract or flow they document.
-9. **Cross-stack dependencies** from the plan are not tasks here. List them in the Dependencies section with their work item.
-10. **Closing sections:** dependencies and execution order, parallel opportunities, MVP and incremental strategy.
+8. **Field constraints.** When `data-model.md` defines constrained fields (length, required, allowed values, validation, or a constraint carried by the field's type), cite each one in at least one implementing task as `data-model.md` `Entity.field`.
+   - `data-model.md` is the source of truth. Cite it; don't copy the constraint into the task.
+   - State a constraint in the task only when the task narrows or adds to it, and never contradict it.
+   - Before saving, check that every constrained field has a citation, and add the missing ones.
+9. **Hub updates:** `[HUB]` tasks to update `misc/api-contracts.md` or `misc/cross-platform-flows.md`, only when the plan changes a contract or flow they document.
+10. **Cross-stack dependencies** from the plan are not tasks here. List them in the Dependencies section with their work item.
+11. **Closing sections:** dependencies and execution order, parallel opportunities, MVP and incremental strategy.
 
 ## Step 4 — Report
 
@@ -84,7 +88,8 @@ Use [`templates/tasks-template.md`](templates/tasks-template.md). Tasks must be 
   - every task has a checkbox, an ID and a file path;
   - every code task has a snippet;
   - the Skills & Gates block is present;
-  - the test policy is applied per story.
+  - the test policy is applied per story;
+  - every constrained field in `data-model.md` is cited by a task.
 - Unchecked checklist items, if any.
 - Next steps:
   1. `/speckit-analyze` to check spec, plan and tasks consistency.
@@ -109,3 +114,4 @@ Use [`templates/tasks-template.md`](templates/tasks-template.md). Tasks must be 
 | Validation implicit | Polish phase with the profile's commands and the Evidence Matrix | Absorbs the hub's validation tasks |
 | Calls `study-topics list` | Not yet (optional later phase) | Deferred by decision |
 | Extension hooks | Removed | No extension system in the hub |
+| Field constraints not tracked | Each constrained field in `data-model.md` cited by a task as `Entity.field` | Adopted from upstream Spec Kit 1.4.5 |

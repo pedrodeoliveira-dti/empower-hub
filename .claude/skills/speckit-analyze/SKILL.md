@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-analyze
 
-Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). Differences are listed at the end.
+Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). Differences are listed at the end.
 
 **Strictly read-only:** it writes no file. It may offer remediation edits, but applies none without the user's explicit approval. Changing a rule is never done here: use `/speckit-constitution` (hub rules and profiles) or the repo's own process.
 
@@ -20,6 +20,7 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unc
    - **plan:** Technical Context, Rules Check, Implementation Sequence, contract changes, Cross-Stack Dependencies, Risks.
    - **tasks:** IDs, phases, `[P]`, file paths, the Skills & Gates block.
    - **quickstart.md:** its Evidence Matrix, when present.
+   - **data-model.md:** entities and constrained fields, when present.
    - **profile:** `## Quality gates`, `## Repo skills`, `## Test policy`.
    - **hub rules:** constitution §4, §7, §9, §10.
 
@@ -41,13 +42,14 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unc
 | E. Coverage gaps | Requirements with no task, tasks with no requirement, buildable SCs not reflected in tasks |
 | F. Inconsistency | Terminology drift, entities in the plan but not the spec, ordering contradictions (e.g. a UI task before the endpoint it needs), a contract change with no Mockoon dependency listed |
 | G. Evidence coverage | High-risk acceptance scenarios with no Evidence Matrix row, automated rows with no validation task, manual rows not left for smoke tests |
+| H. Field constraints | Only when `data-model.md` exists. Constrained fields (length, required, allowed values, validation, type-carried) with no task citing `data-model.md` `Entity.field`; citations to a field that doesn't exist; task text that contradicts the field's definition |
 
 ## Step 4 — Severity
 
 | Severity | When |
 |---|---|
 | **CRITICAL** | Breaks a profile quality gate or a hub constitution rule; a core artifact is missing; a requirement with zero coverage blocks baseline functionality |
-| **HIGH** | Duplicate or conflicting requirement; ambiguous security or performance attribute; untestable acceptance criterion; high-risk scenario with no evidence |
+| **HIGH** | Duplicate or conflicting requirement; ambiguous security or performance attribute; untestable acceptance criterion; high-risk scenario with no evidence; a constrained field with no citation, an unresolved citation, or task text that contradicts `data-model.md` |
 | **MEDIUM** | Terminology drift; missing non-functional task coverage; underspecified edge case |
 | **LOW** | Wording or style; minor redundancy |
 
@@ -62,6 +64,7 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unc
 **Coverage**: | Requirement | Has task? | Task IDs | Notes |
 **Rule alignment issues**: …
 **Unmapped tasks**: …
+**Field coverage** (only with `data-model.md`): | Entity.field | Constraint | Citing tasks |
 **Metrics**: requirements, tasks, coverage %, ambiguities, duplications, critical issues
 ```
 
@@ -89,4 +92,5 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unc
 | `check-prerequisites.sh` | Folder contract | No `.specify/` in the hub |
 | Constitution alignment against the iOS constitution | Rule alignment against the profile's quality gates + hub rules, including repo-skill use and test policy | Works for every stack |
 | Six passes | Plus G. Evidence coverage (Evidence Matrix ↔ tasks) | Absorbs the hub's validation planning |
+| — | Plus H. Field constraints (`data-model.md` ↔ task citations) | Adopted from upstream Spec Kit 1.4.5 |
 | Generic inconsistency examples | Also contract changes without a Mockoon dependency | Constitution §9 |

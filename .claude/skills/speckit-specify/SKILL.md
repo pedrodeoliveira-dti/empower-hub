@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-specify
 
-Ported from the skill of the same name in `MyIsn.iOS` (spec-kit 0.5.0, local and untracked there). That skill is left unchanged. What changed and why is listed under [Differences from the iOS skill](#differences-from-the-ios-skill).
+Ported from the skill of the same name in `MyIsn.iOS` (spec-kit 0.5.0, a local, untracked copy there that no longer exists). What changed and why is listed under [Differences from the iOS skill](#differences-from-the-ios-skill).
 
 ## Input
 

@@ -7,13 +7,15 @@ disable-model-invocation: true
 
 # speckit-checklist
 
-Ported from the `speckit-checklist` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). Differences are listed at the end.
+Ported from the `speckit-checklist` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). Differences are listed at the end.
 
 **A checklist tests the requirements, not the implementation.**
 - Wrong: "Verify the retry button works".
 - Right: "Is the retry behavior after a failed load specified, including how many attempts? [Completeness, Spec §FR-007]".
 
 If the spec is code written in English, the checklist is its unit-test suite.
+
+**The reviewer owns the boxes.** `[x]` means a reviewer judged that the requirement meets the criterion. It never means the work is done. This skill writes every item unchecked and never ticks one. An agent evaluates items only when the reviewer asks it to.
 
 ## Step 1 — Locate and load
 
@@ -47,6 +49,7 @@ Name the file after the focus, e.g. `security.md`, `offline.md`, `accessibility.
 
 **Purpose**: <what this checklist validates> · **Created**: <date> · **Spec**: ../../<descriptionDir>/spec.md
 **Depth**: <…> · **Audience**: <…>
+**Ownership**: reviewer-owned. `[x]` = the reviewer judged the requirement good enough, not "work done". `/speckit-implement` only reads the boxes.
 
 ## <Category>
 - [ ] CHK001 <question about the requirement> [<Dimension>, Spec §<FR/SC/section>]
@@ -89,6 +92,7 @@ Name the file after the focus, e.g. `security.md`, `offline.md`, `accessibility.
 ## Rules
 
 - Writes only under `<refinementDir>/checklists/`. Never edits the spec, plan or code.
+- Every generated item is `[ ]`. Never ticks a box, unless the reviewer explicitly asks for help evaluating items.
 - Never invents requirements; an item points at what is or isn't written. Artifacts in English.
 
 ## Differences from the iOS skill
@@ -99,3 +103,4 @@ Name the file after the focus, e.g. `security.md`, `offline.md`, `accessibility.
 | Questions as markdown tables in chat | `AskUserQuestion`, recommended option first | Hub convention |
 | Web examples (hover states, desktop) | Mobile examples (states, older app versions, screen reader, locales, permissions) | Fits the apps |
 | `.specify/templates/checklist-template.md` | Inline format | One file fewer |
+| Silent on who ticks boxes | Reviewer owns the boxes; items always generated unchecked | Adopted from upstream Spec Kit 1.4.5 |

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-addition
 
-Ported from the `speckit-addition` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). It is the light loop after `/speckit-implement`: fix, adjust and polish until the work item behaves as specified, without re-running plan and tasks. Every stack-specific value comes from the stack profile. Differences are listed at the end.
+Ported from the `speckit-addition` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It is the light loop after `/speckit-implement`: fix, adjust and polish until the work item behaves as specified, without re-running plan and tasks. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
 ## Step 1 — Locate and check
 
