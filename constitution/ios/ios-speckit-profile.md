@@ -1,7 +1,7 @@
 # Spec Kit profile — MyIsn.iOS
 
 Read by every `speckit-*` skill for work items whose stack is `ios`. Format: [`speckit-specify` → Stack profile](../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
-Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27; iOS constitution adopted 2026-11-30; moved to `constitution/ios/` on 2026-11-30. The repo's own documentation wins on conflict (hub constitution §4).
+Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27; iOS constitution adopted 2026-11-30; moved to `constitution/ios/` on 2026-11-30; precedence updated 2026-11-30 (the iOS constitution wins over the repo's docs, decided by Wagner Duarte in chat). The repo's own documentation wins over this profile on conflict, and the iOS constitution wins over the repo's documentation (hub constitution §4).
 
 ## Identity
 
@@ -22,7 +22,7 @@ Read in this order before planning, implementing or reviewing:
 1. `CLAUDE.md` — imports `AGENTS.md`; invoke `figma-implement-ios` before writing any view body that has a Figma spec; ask before generating tests after a ViewModel change.
 2. `AGENTS.md` — single source of truth: pre-work protocol, MVVM screen layout, navigation registration, Swift Testing rules, SwiftLint, secrets, commit messages.
 3. `README.md` — build prerequisites (SwiftLint, Mockoon), simulator setup.
-4. [`ios-constitution.md`](ios-constitution.md) (in the hub, next to this profile) — the iOS team's constitution: principles I–X and the Hard Constraints that the `speckit-*` skills check. Where it disagrees with `AGENTS.md`, `AGENTS.md` wins until the constitution is amended (see Open questions). The repo's own `.specify/memory/constitution.md`, if a machine still has one, is superseded.
+4. [`ios-constitution.md`](ios-constitution.md) (in the hub, next to this profile) — the iOS team's constitution: principles I–X and the Hard Constraints that the `speckit-*` skills check. **It has the higher priority when building iOS code:** where it disagrees with `AGENTS.md`, the constitution wins, except the known exception listed under Open questions (SSL pinning). The repo's own `.specify/memory/constitution.md`, if a machine still has one, is superseded.
 5. UI work only: `StyleKit/` and the hub's [`docs/engineering/style-guide.md`](../../docs/engineering/style-guide.md).
 
 ## Quality gates
@@ -37,7 +37,7 @@ Read in this order before planning, implementing or reviewing:
 8. Work covered by a repo skill goes through that skill (see Repo skills).
 9. User-facing text uses localization keys; colors, fonts and components come from StyleKit — nothing hardcoded.
 10. No secrets: `secrets.txt` and `Empower/Keys.swift` never staged.
-11. No SSL/TLS certificate pinning (`AGENTS.md`, security decision MOB-I-01).
+11. No SSL/TLS certificate pinning (`AGENTS.md`, security decision MOB-I-01). Known exception to iOS constitution principle VIII (see Open questions).
 12. Fixtures are guarded by `#if !APPSTORE`.
 13. Network schemas conform to `DTO` (`SendableCodable & Hashable`), not `SendableCodable` alone (iOS constitution III).
 14. Every Hard Constraint in the iOS constitution holds; gates 1–13 summarize most of them.
@@ -125,6 +125,6 @@ From `AGENTS.md`: `<type>: <description>`; types `feat`, `fix`, `chore`, `docs`,
 
 ## Open questions
 
-- Constitution v2.0.0 principle VIII still requires SSL pinning on isnetworld.com; `AGENTS.md` forbids pinning (MOB-I-01). `AGENTS.md` wins until the iOS lead amends VIII.
+- **Known exception (SSL pinning).** Constitution v2.0.1 principle VIII still requires SSL pinning on isnetworld.com; `AGENTS.md` forbids pinning (security decision MOB-I-01) and the code has none. Although the constitution otherwise wins, this one rule follows `AGENTS.md` (quality gate 11) until the iOS tech lead amends VIII. Decided by Wagner Duarte in chat, 2026-11-30.
 - The repo's `commit-description` skill uses `<type>(<scope>): <subject>` without `perf`/`ci`; `AGENTS.md` uses `<type>: <description>`. `AGENTS.md` wins.
 - The `xcodebuild test` command above comes from the hub's former review command and has not been confirmed by the iOS team.

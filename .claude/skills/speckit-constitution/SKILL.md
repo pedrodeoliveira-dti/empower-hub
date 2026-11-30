@@ -18,6 +18,7 @@ Changes to governing documents are deliberate and visible, never silent edits in
 | Hub constitution | `constitution/hub/hub-constitution.md` | Yes (semver) |
 | Engineering principles | `constitution/hub/hub-engineering-principles.md` | Yes (semver) |
 | Decisions ledger | `constitution/hub/hub-current-decisions.md` | No; it's an index and must match the documents above |
+| Lean artifact policy, ADR process | `constitution/hub/hub-lean-artifact-policy.md`, `constitution/hub/adr/hub-adr-process.md` | No; keep the ledger consistent (ADRs themselves are superseded, never amended) |
 | Stack profile | `constitution/<stack>/<stack>-speckit-profile.md` | No; update its "Facts read … on <date>" line |
 | Stack constitution | `constitution/<stack>/<stack>-constitution.md` | Yes (semver per its own Governance section) |
 
@@ -76,7 +77,7 @@ Then ask for explicit sign-off: who approves, and "Apply this amendment? (yes/no
    - For a versioned document, update the version and dates and prepend the Sync Impact Report as an HTML comment, including the approver and date.
    - Keep the ledger consistent in the same pass (§12).
 2. Update the dependent files marked **update**. Follow the lean policy: above 5 files, ask whether to continue or split into phases.
-3. Report what changed and suggest a commit message, e.g. `docs: amend constitution to v1.1.0 (temporary smoke-test edits)`. The user commits.
+3. Report what changed and print a commit message with the `commit-message` skill for the hub, e.g. `docs: Amend hub constitution to v1.1.0 (temporary smoke-test edits)`. The user commits.
 
 ## Rules
 

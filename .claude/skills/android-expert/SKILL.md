@@ -34,8 +34,8 @@ Mapping owned by the stack profile, [`constitution/android/android-speckit-profi
 | Feature flag (Android only) | `feature-flag`; for both apps use `/add-cross-platform-feature-flag` |
 | Implement from a Figma spec | `figma-to-compose` |
 | Unit tests for changed code | `add-tests` |
-| PBI validation and task templates | `technical-refinement` |
-| PR description | `pr-summary-creator` |
+| PBI validation and task templates (Android only) | the repo's `technical-refinement`; the hub's `/technical-refinement` covers iOS, Android and Mockoon together |
+| PR description (outside the Spec Kit flow; inside it `/speckit-finish` writes it) | `pr-summary` |
 
 The repo also ships agents in `repos/MyIsn.Android/.claude/agents/` (for example `Android-PR-Reviewer`, `Android-Security-Review`) that can inform a review. With no matching skill, implement by hand.
 

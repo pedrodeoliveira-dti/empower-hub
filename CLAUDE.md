@@ -32,7 +32,7 @@ Read `constitution/hub/hub-constitution.md` and
 
 For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names in the hub and in the stack repo: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>`, and `spike/ADO-<task-id>-<slug>` for an iOS Spike (created by `/speckit-specify`; Android's pre-commit hook rejects any other prefix, so Android spikes use `feature/`):
 
-**Fast path:** `/orchestrate-pbi <id>` automates steps 2–5, pausing for the plan- and tasks-approval gates along the way, and stopping before implementation. Use the manual steps below when there's no ID yet, or for more control.
+**Fast path:** `/orchestrate-pbi #<id>` automates steps 2–5, pausing for the plan- and tasks-approval gates along the way, and asks for explicit confirmation before handing off to implementation. Use the manual steps below for more control. With no work item yet, draft one with `/po-functional-documentation` and create it with `po-work-item-publish` first.
 
 1. `/orchestrate-feature` — cross-platform impact analysis (read-only)
 2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`)
@@ -90,6 +90,7 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 | `docs/product/` | What the product is and does: `README.md` (users, platforms, every feature with its Android/iOS parity) and `features/<feature>.md` |
 | `docs/engineering/` | How it's built and run: architecture, API contracts, observability, style guide, and one generated `<stack>-current-state.md` baseline per repo |
 | `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
+| `docs/po/` | PO drafts before a work item exists (`<feature-slug>/`), created on first use of `/po-functional-documentation` |
 | `CHANGELOG.md` | Hub release notes (see Hub Release Notes above) |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |
 | `.claude/agents/` | Specialized sub-agents |

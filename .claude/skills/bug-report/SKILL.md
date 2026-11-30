@@ -1,7 +1,7 @@
 ---
 name: bug-report
 description: Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as docs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps.
-argument-hint: [optional short title or slug]
+argument-hint: "[optional short title or slug]"
 allowed-tools: Read, Glob, Grep, Write, Bash(ls:*)
 ---
 

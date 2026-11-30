@@ -1,7 +1,7 @@
 # Spec Kit profile — Mockoon
 
 Read by every `speckit-*` skill for work items whose stack is `mockoon`. Format: [`speckit-specify` → Stack profile](../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
-Facts read from `repos/Mockoon` at `master` on 2026-11-27. The repo's own documentation wins on conflict (hub constitution §4).
+Facts read from `repos/Mockoon` at `master` on 2026-11-27; open questions rechecked on 2026-11-30. The repo's own documentation wins on conflict (hub constitution §4).
 
 ## Identity
 
@@ -89,4 +89,3 @@ Nothing documented. Hub rules apply.
 - `empower.json` (the main mobile mock) has no lever document; scenarios there need temporary edits.
 - No commit-message convention is documented.
 - No app consumer of `isn-mobile.json` has been confirmed.
-- There is an uncommitted change on `master` in `mockoon-configs/empower/empower.json` (profile `isEmailVerified`); smoke tests must not mistake it for a baseline.

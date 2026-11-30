@@ -2,6 +2,7 @@
 name: orchestrate-pbi
 description: Fast path for one Azure DevOps work item of one stack — runs the Spec Kit skills in order (specify → clarify → plan → tasks → analyze), stopping at every pause and formal gate, then hands off implementation only after explicit confirmation.
 argument-hint: "#<work-item-id>"
+disable-model-invocation: true
 ---
 
 # orchestrate-pbi

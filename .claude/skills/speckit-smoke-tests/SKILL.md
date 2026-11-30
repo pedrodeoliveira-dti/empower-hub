@@ -34,7 +34,7 @@ Ported from the `speckit-smoke-tests` skill in `MyIsn.iOS` (manual mode; a local
 - **Resume safety.** On every start, before anything else:
   1. In the stack repo, run `git -C <repo> status --porcelain` and the profile's marker check (e.g. `rg -n "SMOKE-TEST-SETUP" <source roots>`).
   2. In Mockoon, run `git -C <mockoon> status --porcelain`.
-  3. Tell the user about any leftover and revert it with approval. An uncommitted change that predates this session (the Mockoon profile lists one) is not yours: ask before touching it.
+  3. Tell the user about any leftover and revert it with approval. An uncommitted change that predates this session and carries no marker is not yours: ask before touching it.
 - **Log** per the profile's `## Agent protocol`.
 
 ## Phase 1 — Source and output

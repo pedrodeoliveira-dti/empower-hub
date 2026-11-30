@@ -68,6 +68,13 @@
 - **Change**: [Additive | Breaking]: [before → after, in behavior terms]
 - **Mockoon**: [Route that must mirror the contract, or "not affected"]
 
+## Security & Privacy Considerations *(include only if the work item touches login/session, Jumio/identity verification, the ISN ID wallet, geolocation, documents/certificates, worker forms, or personal data)*
+
+<!-- Behavior terms only: what must never be shown, stored, logged or sent, and to whom.
+     Verified manually in /speckit-finish (security-review skill); never by a scanner. -->
+
+- [What must be protected, and the observable rule, e.g. "The ISN ID QR code is never shown on a locked screen"] [Source: …]
+
 ## Assumptions
 
 <!-- Only assumptions with a source. Anything unsourced goes to Open Questions. -->

@@ -1,6 +1,20 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version: 1.0.1 → 1.1.0 (MINOR — guidance expanded; no principle added,
+    removed or redefined)
+  Approved by: Wagner Duarte, in chat, 2026-11-30
+  Modified: Principle 2 names the two narrow exceptions that write product
+    code without a spec (/quick-fix, add-cross-platform-feature-flag),
+    matching constitution 1.1.0 §4. Principle 6 says a stack constitution
+    is the stack team's own rules, not a hub snapshot, so it wins over the
+    repository's other docs (constitution §4); the principle itself
+    (repository conventions over hub assumptions) is unchanged.
+  Deferred TODOs: RATIFICATION_DATE
+-->
+<!--
+  SYNC IMPACT REPORT (1.0.1)
+  ==================
   Version: 1.0.0 → 1.0.1 (PATCH — paths only)
   Approved by: Wagner Duarte, in chat, 2026-11-30
   Modified: Principles 1 and 6 name docs/product/ and docs/engineering/
@@ -61,7 +75,12 @@ product code; `/speckit-smoke-tests` edits are temporary and reverted).
 **How to apply:** `/speckit-implement` requires `tasks.md` to exist with
 `Approval Status: Approved` (Principle 4), which requires `plan.md`
 `Approved` (Principle 3), which requires `spec.md` to exist. There is no
-path from an idea to product code that skips `spec.md`.
+path from an idea to product code that skips `spec.md`, except the two
+narrow exceptions in [constitution §4](hub-constitution.md#4-repository-boundary):
+`/quick-fix` (a fix small enough to need no acceptance criteria, refused
+otherwise) and `add-cross-platform-feature-flag` (a flag wired by each
+app's own skill). Both need the user's approval of the change, and
+neither satisfies a gate.
 
 ## Principle 3: Plans must be approved before tasks
 
@@ -115,8 +134,13 @@ evidence in `finish.md`; every task in `tasks.md` is marked done; any
 ## Principle 6: Repository conventions override hub assumptions
 
 Anything this hub says about a repository (its `CLAUDE.md`, `docs/engineering/`,
-`constitution/<stack>/`, `.claude/agents/product-orchestrator.agent.md`) is a snapshot — useful as a
+the stack profiles in `constitution/<stack>/`, `.claude/agents/product-orchestrator.agent.md`) is a snapshot — useful as a
 starting point, dangerous as a substitute for reading the real thing.
+A stack constitution (`constitution/<stack>/<stack>-constitution.md`) is
+different: it is the stack team's own rule set, approved by its tech lead,
+kept in the hub. For code in that stack it wins over the repository's other
+docs, except a known exception its profile lists
+([constitution §4](hub-constitution.md#4-repository-boundary)).
 
 **Command application:** `/speckit-plan`, `/speckit-tasks`,
 `/speckit-implement`, `/speckit-finish`, `/orchestrate-feature`,
@@ -125,7 +149,8 @@ starting point, dangerous as a substitute for reading the real thing.
 **How to apply:** before a repository-specific recommendation or code
 change, read that repository's own `CLAUDE.md` this session — don't rely
 on what a hub doc said about it last time. When the two disagree, the
-repository's own documentation wins.
+repository's own documentation wins — or the stack constitution, where the
+stack has one.
 
 ## Principle 7: Decisions and context must be persisted
 
@@ -164,7 +189,7 @@ before touching more than 5.
 | Principle | Enforced By | Main Artifacts |
 |---|---|---|
 | 1. Unknowns are recorded, not guessed | every `speckit-*` skill | Open Questions / Risks sections |
-| 2. Specification before implementation | `/speckit-specify`, `/speckit-implement` | `spec.md`, `tasks.md` |
+| 2. Specification before implementation | `/speckit-specify`, `/speckit-implement` (exceptions: `/quick-fix`, `add-cross-platform-feature-flag`) | `spec.md`, `tasks.md` |
 | 3. Plans must be approved before tasks | `/speckit-plan`, `/speckit-tasks` | `plan.md` |
 | 4. Tasks must be approved before implementation | `/speckit-tasks`, `/speckit-implement` | `tasks.md` |
 | 5. Review is against artifacts, not preference | `/speckit-finish` | `finish.md` |
@@ -172,4 +197,4 @@ before touching more than 5.
 | 7. Decisions and context must be persisted | every `speckit-*` skill | `spec.md`, `plan.md`, `finish.md` |
 | 8. Prefer reviewable artifacts over exhaustive artifacts | every `speckit-*` skill | `constitution/hub/hub-lean-artifact-policy.md` |
 
-**Version**: 1.0.1 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30

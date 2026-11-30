@@ -46,11 +46,11 @@ Avoid class names, endpoints paths, view IDs, database fields, or framework term
 
 ## 6. Cover what usually gets missed
 
-For each feature, ask whether it needs a scenario for: no network / timeout, expired session, empty list, permission denied (camera, location, notifications), first launch vs. returning user, older installed app version against a changed contract, and per-brand or per-user-type differences (see `docs/product/README.md`).
+For each feature, ask whether it needs a scenario for: no network / timeout, expired session, empty list, permission denied (camera, location, notifications), first launch vs. returning user, older installed app version against a changed contract, per-user-type differences (worker/contractor vs. a company or staff perspective, see `docs/product/README.md`), and new copy in every app locale.
 
 ## 7. Cross-platform wording
 
-Write scenarios platform-neutral. Add a platform tag (`@android`, `@ios`, `@mockoon`) only when behavior genuinely differs, and explain why in *Cross-Platform Consistency Notes*.
+A spec covers one stack, but write its scenarios platform-neutral so the sibling work item on the other app can reuse them. When behavior must match the other platform, say so in the scenario (the parity table in [`docs/product/README.md`](../../../docs/product/README.md#features-and-platform-parity) is the reference); when it deliberately differs, record why under the spec's Assumptions (with its source) or Open Questions.
 
 ## 8. Map scenarios to validation
 

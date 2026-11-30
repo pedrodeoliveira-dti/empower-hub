@@ -42,9 +42,9 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 
 ## Step 3 — Stage 2: code review
 
-- **Code review:**
-  - Run the `code-review` skill on the diff, with the `code-reviewer` agent's lens. Give it the work item folder, the profile and the stack constitution when there is one.
-  - Effort: `medium` by default; `high` when the plan has a third-party contract change or a Cross-Stack Dependency.
+- **Code review**, two passes on the same diff range (`origin/<default>...HEAD` from Step 1.4), findings merged and deduplicated:
+  - **`code-reviewer` agent** (the hub's lens: artifacts, repo standards, style guide, observability, contracts, hub boundary). Give it the work item folder, the repo path, the diff range, the profile and the stack constitution when there is one.
+  - **The built-in `code-review` skill** on the stack repo for correctness bugs. Effort: `medium` by default; `high` when the plan has a third-party contract change or a Cross-Stack Dependency.
 - **Quality gates:** check every item of the profile's `## Quality gates`, as PASS or FAIL with `file:line` evidence.
 - **Stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): check every Hard Constraint the same way. A broken Hard Constraint or NON-NEGOTIABLE principle is a 🔴 Must Fix.
 - **Repo skills:** check that tasks listed in the Skills & Gates block went through their repo skill.
@@ -53,11 +53,12 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 
 ## Step 4 — Stage 3: QA and spec
 
-- **`qa-reviewer` agent:** give it the work item folder.
+- **`qa-reviewer` agent:** give it the work item folder, the repo path and the diff range.
   - Trace every acceptance scenario and buildable SC to real evidence: automated tests (Stage 1) or smoke results (`smoke-tests.md`).
   - Check every Evidence Matrix row.
   - Verify the security considerations, and flag undocumented drift from the spec.
-- **`cross-platform-reviewer` agent:** only when the plan's Cross-Stack Dependencies name a sibling work item whose folder exists. Pass both folders.
+- **`cross-platform-reviewer` agent:** only when the plan's Cross-Stack Dependencies name a sibling work item whose folder exists. Pass both folders, and each repo's path and diff range (`origin/<default>...<work item branch>`).
+- **Security & Privacy Considerations** in the spec: each item verified with the `security-review` lens, as part of the `qa-reviewer` output.
 - **Coverage gaps:** a scenario with no evidence is a gap. It blocks unless the user explicitly accepts the risk; record the acceptance.
 
 ## Step 5 — Verdict

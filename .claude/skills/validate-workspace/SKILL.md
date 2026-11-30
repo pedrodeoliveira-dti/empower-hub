@@ -19,12 +19,14 @@ For each entry, run these (against the resolved path):
 | Check | How | Result |
 |---|---|---|
 | Present | `ls <path>` and `test -d <path>/.git` | `OK` / `MISSING` (not cloned) / `NOT A GIT REPO` |
-| Branch | `git -C <path> rev-parse --abbrev-ref HEAD` | name; flag `PROTECTED` if `master`, `main`, or `develop` |
+| Branch | `git -C <path> rev-parse --abbrev-ref HEAD` | name; flag `PROTECTED` if `main`, `master`, `develop` or `dev` (constitution §4) |
 | Working tree | `git -C <path> status --short` | `CLEAN` / `DIRTY (<n> files)` |
 | Behind upstream | `git -C <path> rev-list --count HEAD..@{u}` (skip if no upstream) | `<n> behind` / `up to date` / `no upstream` |
 | Graph | `ls <path>/graphify-out/graph.json` | `present` / `absent` (informational) |
 
 Never invent output for a repo that is not on disk — report it `MISSING`.
+
+**The hub itself** (one extra row, `git -C .`): its branch and working tree. `/speckit-specify` needs the hub on its default branch (`git -C . rev-parse --abbrev-ref origin/HEAD`) with no tracked changes and no untracked work item folder; anything else is a warning, since other skills run on a work item branch.
 
 ## Step 3 — Report
 
@@ -44,7 +46,7 @@ READY / READY WITH WARNINGS / NOT READY
 Verdict rules:
 
 - **NOT READY** — a repo needed for the work is `MISSING` or `NOT A GIT REPO`.
-- **READY WITH WARNINGS** — a repo is `DIRTY`, behind upstream, or on a `PROTECTED` branch (the last matters only before `/speckit-implement`, which refuses to modify a protected branch).
+- **READY WITH WARNINGS** — a repo is `DIRTY`, behind upstream, or on a `PROTECTED` branch (the last matters only before `/speckit-implement`, which refuses to modify a protected branch); or the hub isn't ready for `/speckit-specify` (see the hub row).
 - **READY** — everything present and clean.
 
 ## Rules

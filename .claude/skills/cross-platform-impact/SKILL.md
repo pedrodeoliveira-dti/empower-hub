@@ -45,4 +45,10 @@ Order by dependency: confirm the contract, then Mockoon, then clients; a client 
 
 ## 7. Record
 
-Output a per-repo table (impact level, reason, evidence, additive/breaking, older-version risk, Mockoon change, order) plus Risks and Open Questions into the spec or `plan.md`'s Cross-Platform Summary section. No separate file ([`constitution/hub/hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md)).
+Output a per-repo table (impact level, reason, evidence, additive/breaking, older-version risk, Mockoon change, order) plus Risks and Open Questions. Where it lands:
+
+- `/orchestrate-feature`: the orchestration report's Impact Matrix (chat only).
+- `spec.md`: Third-Party Contract Impact, and unresolved `Possible` rows as Open Questions.
+- `plan.md`: Third-Party Contract Changes, Cross-Stack Dependencies (work another repo needs, each with its own work item) and Risks.
+
+No separate file ([`constitution/hub/hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md)).

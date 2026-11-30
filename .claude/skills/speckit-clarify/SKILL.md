@@ -89,6 +89,7 @@ After **each** accepted answer, edit `spec.md` and save it, so nothing is lost i
 | Non-functional target | Success Criteria: replace a vague adjective with a measurable outcome |
 | Edge case / failure | Edge Cases |
 | API or Mockoon route | Third-Party Contract Impact (consumers, additive vs. breaking, Mockoon) |
+| Security or privacy | Security & Privacy Considerations, in behavior terms (create the section if the spec lacks it) |
 | Something excluded | Out of Scope |
 | A fact the user confirmed | Assumptions, sourced as `[Source: Clarification <date>]` |
 | Terminology | Normalize the term across the spec. Note `(formerly "X")` once |
@@ -96,7 +97,7 @@ After **each** accepted answer, edit `spec.md` and save it, so nothing is lost i
 3. **Clean up.**
    - Remove the resolved item from Open Questions and replace any `[NEEDS CLARIFICATION]` marker it answers.
    - Replace any statement the answer invalidates, so no contradiction remains.
-   - Don't reorder unrelated sections. The only new headings allowed are `## Clarifications` and `### Session …`.
+   - Don't reorder unrelated sections. The only new headings allowed are `## Clarifications`, `### Session …`, and a template section the answer needs (e.g. Security & Privacy Considerations), placed in template order.
 
 Never edit `pbi.md` and never write to Azure DevOps. If an answer contradicts the work item, note it for the report.
 

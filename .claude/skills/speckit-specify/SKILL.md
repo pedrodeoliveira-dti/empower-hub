@@ -64,7 +64,7 @@ Spec Kit skills stay stack-agnostic: every stack-specific rule, command, skill n
 | `## Out-of-code checklist` | Changed paths that need an action outside the code |
 | `## Open questions` | Contradictions and unconfirmed facts; never resolve them by guessing |
 
-**Stack constitution.** A stack may also have a versioned constitution next to its profile, `constitution/<stack>/<stack>-constitution.md` (iOS today; Android planned; none for Mockoon), named in the profile's `## Rule sources`. When it exists, every skill that checks rules (plan, tasks, analyze, implement, converge, addition, finish) checks the constitution's principles and Hard Constraints alongside the profile's `## Quality gates`, and cites them as `<stack> constitution <principle | HC n>`. Breaking a Hard Constraint or a NON-NEGOTIABLE principle is as serious as breaking a quality gate. A conflict between the constitution and the repo's own docs is listed in the profile's `## Open questions`; until the constitution is amended (`/speckit-constitution`), the repo's docs win.
+**Stack constitution.** A stack may also have a versioned constitution next to its profile, `constitution/<stack>/<stack>-constitution.md` (iOS today; Android planned; none for Mockoon), named in the profile's `## Rule sources`. When it exists, every skill that checks rules (plan, tasks, analyze, implement, converge, addition, finish) checks the constitution's principles and Hard Constraints alongside the profile's `## Quality gates`, and cites them as `<stack> constitution <principle | HC n>`. Breaking a Hard Constraint or a NON-NEGOTIABLE principle is as serious as breaking a quality gate. **On conflict with the repo's own docs, the stack constitution wins** for code in that stack (hub constitution §4). The only exceptions are the ones the profile's `## Open questions` records as a **known exception** (e.g. iOS SSL pinning): those follow the repo's docs until the stack's tech lead amends the constitution (`/speckit-constitution`).
 
 The repo's own documentation wins over the profile on conflict (constitution §4). A profile that looks stale is reported, not silently corrected.
 
@@ -195,6 +195,7 @@ Start from [`templates/spec-template.md`](templates/spec-template.md) and fill i
   - an entry under **Open Questions**.
 - **Bug Details** (`Bug` only; remove the section otherwise): current and expected behavior, repro steps and environment, from `pbi.md`'s Repro Steps / System Info. A missing piece (e.g. no repro steps) goes to Open Questions.
 - **Third-Party Contract Impact**: fill it only when the work item touches an API or Mockoon route. Name the consumers and say whether the change is additive or breaking (constitution §9).
+- **Security & Privacy Considerations**: fill it only when the work item touches a sensitive flow (login/session, Jumio, the ISN ID wallet, geolocation, documents/certificates, worker forms, personal data). State in behavior terms what must never be shown, stored, logged or sent (constitution §10, `security-review` skill). `/speckit-finish` verifies each item.
 
 ## Step 9 — Quality check: `<refinementDir>/checklists/requirements.md`
 
@@ -234,7 +235,7 @@ Write the checklist below, then check the spec against each item:
 - The three file paths.
 - Checklist result.
 - Counts copied into `pbi.md` (comments, revisions, redactions).
-- Next step: `/speckit-clarify` if Open Questions remain, otherwise `/speckit-plan`.
+- Next step: `/speckit-clarify`, always. Its scan covers risk areas this skill doesn't ask about (offline and error states, parity, flags, contracts, sensitive flows), and it ends in a few lines when nothing is worth asking.
 
 ## Rules
 

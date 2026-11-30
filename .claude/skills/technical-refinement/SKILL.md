@@ -25,10 +25,10 @@ This is the "validate" step the user asked for — don't skip straight to templa
 - If the PBI clearly spans something this skill doesn't cover (e.g. backend/infra with no iOS/Android/Mockoon ask), tell the user and confirm one of the three platforms is still in scope before continuing.
 - Frame what's being fixed around its **root cause, not just the reported symptom** — if the PBI describes a symptom (e.g. "X row shows up when it shouldn't"), Step 4's grounding should surface the actual condition/flag causing it; if that's still unclear after grounding, say so rather than templating around the symptom alone.
 - Note anything genuinely ambiguous about what changes, but don't block on minor gaps — this template is meant to be a light starting direction, not a finished spec.
-- **Decide the PBI's own platform scope from its title**, the same `[iOS]`/`[Android]`/`[Mockoon]` prefix convention used everywhere in this hub:
-  - Title starts with `[iOS]` → the PBI is **iOS-only**.
-  - Title starts with `[Android]` → the PBI is **Android-only**.
-  - Title starts with `[Mockoon]` → the PBI is **Mockoon-only** (a new/changed mock endpoint with no app-side ask yet).
+- **Decide the PBI's own platform scope from its title**, with the same title-prefix convention `/speckit-specify` uses (Step 3), in either form, ignoring case: `iOS:` / `[iOS]`, `Android:` / `[Android]`, `Mockoon:` / `[Mockoon]`. Real work items mostly use the `Android:` / `iOS:` form.
+  - Title starts with an iOS prefix → the PBI is **iOS-only**.
+  - Title starts with an Android prefix → the PBI is **Android-only**.
+  - Title starts with a Mockoon prefix → the PBI is **Mockoon-only** (a new/changed mock endpoint with no app-side ask yet).
   - Title has **none** of these prefixes → the PBI is **general** — it's potentially in scope for any of the three; let Step 3 discover which platforms actually have a child task rather than assuming all three.
 
   This sets the expectation for Step 3: a platform-specific PBI should have exactly one child task (that platform); a general PBI's platform set is whatever child tasks actually exist — don't force it to be all three.
@@ -41,11 +41,11 @@ Decide each child's own platform **from the child itself**, not by copying the p
 2. Call `mcp__azure-devops__wit_work_item` with `action: "get_batch"`, `project: "ISN"`, `ids: [<those IDs>]`, `fields: ["System.Title", "System.WorkItemType", "System.Tags", "System.Description"]`.
 3. Filter to children matching either:
    - `System.WorkItemType == "Mobile Task"` → candidate for iOS or Android.
-   - `System.WorkItemType == "Task"` **and** (`System.Tags` contains `Mockoon` or title starts with `[Mockoon]`) → candidate for Mockoon. A generic `Task` with no Mockoon signal is out of scope for this skill — leave it alone.
-4. For each candidate, decide its platform the same way as `/pull-sprint-pbis`/`/orchestrate-pbi`:
-   - `System.Tags` contains `Android`, or title starts with `[Android]` → **Android**
-   - `System.Tags` contains `iOS`, or title starts with `[iOS]` → **iOS**
-   - `System.Tags` contains `Mockoon`, or title starts with `[Mockoon]` → **Mockoon**
+   - `System.WorkItemType == "Task"` **and** (`System.Tags` contains `Mockoon` or the title has a Mockoon prefix) → candidate for Mockoon. A generic `Task` with no Mockoon signal is out of scope for this skill — leave it alone.
+4. For each candidate, decide its platform the same way as `/speckit-specify` (Step 3: title prefix, then tags), accepting both prefix forms:
+   - `System.Tags` contains `Android`, or title starts with `Android:` / `[Android]` → **Android**
+   - `System.Tags` contains `iOS`, or title starts with `iOS:` / `[iOS]` → **iOS**
+   - `System.Tags` contains `Mockoon`, or title starts with `Mockoon:` / `[Mockoon]` → **Mockoon**
    - None of the three → if the Step 2 PBI scope is platform-specific, inherit that platform (a child task under an `[iOS]`-only PBI is iOS by inheritance, even if the child's own title doesn't repeat the tag). If the PBI scope is general, ask the user which platform that specific child task is for — don't guess.
 
 This gives a set of **(platform, child task id)** pairs. Each pair is refined independently through the rest of this skill; nothing below assumes there's only one or that all three platforms are present.
@@ -75,7 +75,7 @@ Fill in each heading, only as far as the PBI's description/acceptance criteria p
 
 - **Task Description** — one sentence, derived from what the PBI asks for on this platform. If Step 4 grounding surfaced a genuine hard constraint (a shared file that must not be touched, a build/CI file that's out of scope), append one more sentence naming it and why — e.g. "Do not modify `<file>` — it's shared by `<other consumer>`." Don't add this sentence speculatively; only when grounding actually found the constraint.
 - **Subtasks** — for iOS/Android, under each existing module heading, replace the generic `Create/Update X` bullets with the specific thing that needs to change, naming the real file/class/component found in Step 4 where possible (file/component/function-level, not implementation detail); delete a module subsection entirely if Step 4 found no evidence for it. For **Mockoon**, there's no fixed heading list — create one heading per environment file Step 4 actually found needing a change (e.g. `mockoon-configs/mobile/`), naming the real route method + path.
-- **Mapped Risks / External Dependencies (Libs) / External Tools / Unit Tests / Documentation / Additional Notes** — fill only if the PBI actually mentions something relevant (e.g. a specific third-party SDK named in `docs/engineering/api-contracts.md` is touched → name it under External Tools). Otherwise **delete the whole heading and its line** from what you write — an empty section that doesn't apply shouldn't appear in the final task at all. For **Mockoon Unit Tests**, there's no automated suite — note manual validation of the environment JSON instead (see `/speckit.review`'s Mockoon stage) or delete the heading.
+- **Mapped Risks / External Dependencies (Libs) / External Tools / Unit Tests / Documentation / Additional Notes** — fill only if the PBI actually mentions something relevant (e.g. a specific third-party SDK named in `docs/engineering/api-contracts.md` is touched → name it under External Tools). Otherwise **delete the whole heading and its line** from what you write — an empty section that doesn't apply shouldn't appear in the final task at all. For **Mockoon Unit Tests**, there's no automated suite — note manual validation of the environment JSON instead (the Mockoon profile's `## Build, lint and test` checks, which `/speckit-finish` Stage 1 runs) or delete the heading.
 - **Code Examples for Implementation** — leave empty; it's for whoever picks up the task.
 
 Keep it terse. This is a direction to start the task, not the finished implementation plan — that's what `/speckit-plan` and `/speckit-tasks` are for once real spec work begins.
@@ -295,7 +295,7 @@ For each (platform, child task id) pair just written, create `<pbiRoot>/<platfor
 <the exact English body written in Step 7, verbatim>
 ```
 
-- If this file already exists (the same child task was refined before), keep the existing header as-is and append a new dated section at the bottom rather than overwriting the prior record — this folder's value is the history, same principle as `pbi.md`'s Pull History table in `/pull-sprint-pbis`.
+- If this file already exists (the same child task was refined before), keep the existing header as-is and append a new dated section at the bottom rather than overwriting the prior record — this folder's value is the history, same principle as the append-only archive `/pull-sprint-pbis` keeps under `_sprint-pulls/`.
 - Never invent "today's date" — use the current date given in your session context.
 - This step always runs after a real write in Step 7. It never runs on its own without a corresponding ADO update, and it's not a substitute for the Step 6 confirmation.
 

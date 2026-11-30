@@ -1,6 +1,34 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version: 1.0.2 → 1.1.0 (MINOR — rules added; none removed)
+  Approved by: Wagner Duarte, in chat, 2026-11-30
+  Modified:
+    - §4: + /quick-fix and add-cross-platform-feature-flag as the only
+      two exceptions that write product code outside the Spec Kit flow
+      (one repo per run, change approved by the user, no gate
+      satisfied); + a stack constitution wins over the repository's
+      other documentation for code in that stack, except a known
+      exception its profile lists (iOS: SSL pinning, principle VIII)
+    - §3: + docs/po/ (PO drafts before a work item exists)
+    - §7: third-party SDKs are documented in api-contracts.md and the
+      docs/engineering/<stack>-current-state.md baselines
+    - §11: the two exceptions are one repo per run / one app per session
+    - §12: precedence names the stack constitution
+    - Title typo; §1 "sibling" → child repositories under repos/
+  Bump rationale: stack-constitution precedence was never stated in this
+    document (only in the ledger and speckit-specify), so it is an added
+    rule here, not a redefinition.
+  Dependent files:
+    ✅ constitution/hub/hub-engineering-principles.md — 1.1.0
+    ✅ constitution/hub/hub-current-decisions.md — repo scope, stack profiles
+    ✅ constitution/ios/ios-speckit-profile.md, ios-expert, speckit-specify
+    ✅ .claude/skills/quick-fix, add-cross-platform-feature-flag
+  Deferred TODOs: RATIFICATION_DATE
+-->
+<!--
+  SYNC IMPACT REPORT (1.0.2)
+  ==================
   Version: 1.0.1 → 1.0.2 (PATCH — paths only, no rule change)
   Approved by: Wagner Duarte, in chat, 2026-11-30
   Modified: §3 and §4 name docs/product/ and docs/engineering/ (misc/ is
@@ -43,7 +71,7 @@
   Deferred TODOs: RATIFICATION_DATE
 -->
 
-# Empower' Hub Constitution
+# Empower Hub Constitution
 
 ## 1. Purpose
 
@@ -51,8 +79,8 @@
 Empower product surface (ISN).
 It holds **no product source code**. It turns an Azure DevOps work item
 into a spec, a cross-platform plan, tasks, an implementation, a reviewed
-result, and a draft PR — coordinating three sibling repositories rather
-than replacing any of them.
+result, and a draft PR — coordinating three child repositories (cloned
+under `repos/`) rather than replacing any of them.
 
 Nothing here is generic engineering advice — every rule exists to make a
 specific `speckit-*` skill, agent, or artifact enforceable, not just
@@ -73,7 +101,8 @@ never write speculative analysis about a repo that isn't present.
 ## 3. What the Hub Owns
 
 - workflow orchestration (`.claude/skills/`, which holds every slash command)
-- durable artifacts (`docs/pbis/`, `docs/bugs/`: one folder per work item)
+- durable artifacts (`docs/pbis/`, `docs/bugs/`: one folder per work item;
+  `docs/po/`: PO drafts before a work item exists)
 - product and engineering documentation (`docs/product/`, `docs/engineering/`)
 - governance: this constitution, `hub-engineering-principles.md`, the
   decisions ledger, the lean artifact policy and the ADRs (`adr/`) in
@@ -92,6 +121,13 @@ tasks; it does not replace a repository's own review conventions.
   approved `tasks.md` (see [Section 6](#6-formal-human-gates)).
   `/speckit-addition` may do the same for a small follow-up change, after
   the user approves its `spec.md` and `tasks.md` edits.
+- Exactly two skills may write product code outside the Spec Kit flow,
+  each in one product repo per run and only after the user approves the
+  change: `/quick-fix` (a broken test, build error or narrow bug within
+  its eligibility limits — no contract, auth, UI-style, CI or PII-logging
+  change) and `add-cross-platform-feature-flag` (delegates to each app's
+  own `feature-flag` skill, one app per session). Neither satisfies or
+  replaces a formal gate.
 - `/speckit-smoke-tests` may make **temporary** edits in the work item's
   stack repo (and Mockoon environment files) to reach a test state: each
   batch approved by the user first, every app-code line marked with the
@@ -101,6 +137,12 @@ tasks; it does not replace a repository's own review conventions.
 - A repository's own `CLAUDE.md` and documentation **override hub-level
   assumptions** — read it before a repository-specific recommendation or
   change; when the two disagree, follow the repository.
+- A **stack constitution** (`constitution/<stack>/<stack>-constitution.md`,
+  approved by that stack's tech lead) is the stack team's own rule set,
+  not a hub assumption: for code in that stack it wins over the
+  repository's other documentation. A known exception is listed in the
+  stack's profile (`## Open questions`) and follows the repository until
+  the stack constitution is amended.
 - The Hub must not copy product source code into hub artifacts beyond a
   short contextual excerpt needed to explain a finding — never whole files.
 - **Product code never references the hub.** No comment, string, test name,
@@ -172,10 +214,12 @@ Third-party contract shape and cross-platform consistency rules live in
 [`docs/engineering/api-contracts.md`](../../docs/engineering/api-contracts.md) and
 the parity table in
 [`docs/product/README.md`](../../docs/product/README.md#features-and-platform-parity) — not
-restated here, and never fabricated here either: the concrete providers
-this product integrates with are whatever `docs/engineering/api-contracts.md` actually
-documents (see the `/document-projects` skill, which derives it from the
-real code and from Mockoon's mocked routes). `/speckit-plan` and
+restated here, and never fabricated here either: the concrete APIs and
+providers this product integrates with are whatever
+`docs/engineering/api-contracts.md` (routes) and the
+`docs/engineering/<stack>-current-state.md` baselines (third-party SDKs)
+actually document (see the `/document-projects` skill, which derives them
+from the real code and from Mockoon's mocked routes). `/speckit-plan` and
 `/speckit-finish` must treat a breaking third-party contract change as
 materially different from an additive one, and must flag it explicitly
 rather than leaving it implied.
@@ -257,6 +301,8 @@ Every implementation belongs to a repo: `MyIsn.Android`, `MyIsn.iOS`, or
   the work item's stack repo only (smoke tests may also make temporary
   Mockoon environment edits, per [Section 4](#4-repository-boundary)); a
   multi-repo change runs them once per repo, one work item per stack.
+  `/quick-fix` is one repo per run; `add-cross-platform-feature-flag` does
+  one app per session and hands the other app to a second session.
 - **Cross-platform consistency is checked, not assumed** — by
   `/speckit-finish` with the `cross-platform-reviewer` agent.
 - **A repo ships ahead of another only when compatibility is addressed**,
@@ -274,7 +320,8 @@ silent edits made in passing during unrelated work.
 - **Product repository documentation wins for implementation details
   inside that repository.** This constitution governs the hub's process;
   it does not override a product repository's own engineering standards or
-  review requirements.
+  review requirements. Where a stack has a constitution, it wins over that
+  repository's other documentation ([Section 4](#4-repository-boundary)).
 - **Hard rules are not waivable by convenience.** A command does not bypass
   a refusal condition in [Section 5](#5-operational-invariants) because
   the user is in a hurry. An explicit override of a human gate
@@ -293,4 +340,4 @@ fact, only superseded.
 > change to governing documents as requiring explicit sign-off from whoever
 > owns the Empower hub initiative.
 
-**Version**: 1.0.2 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30

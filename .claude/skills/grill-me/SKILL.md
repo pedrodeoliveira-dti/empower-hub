@@ -42,7 +42,7 @@ These rules add to the method above; they do not replace it.
 - **Subject.** When `/speckit-clarify` hands over (or the hub is on a work item branch `<type>/ADO-<id>-<slug>`), the subject is that work item's `description/spec.md`, located as in [`speckit-specify`](../speckit-specify/SKILL.md#folder-contract-shared-with-the-later-spec-kit-skills). Start the tree from the spec's Open Questions, remaining `[NEEDS CLARIFICATION]` markers, and the categories `/speckit-clarify` reported as Deferred or Outstanding. Otherwise the subject is whatever the user names.
 - **Facts.** Look things up before asking, in this order:
   1. `description/pbi.md`, including its comments and history.
-  2. The hub's `docs/product/features/` and `constitution/<stack>/`.
+  2. The hub's `docs/product/features/`, `docs/engineering/<stack>-current-state.md` and `constitution/<stack>/`.
   3. The stack repo's code. Run `graphify query` from inside the repo first when `graphify-out/graph.json` exists, per `CLAUDE.md`.
 
   Sub-agents for this are read-only (`Explore`). Never edit code, `pbi.md` or Azure DevOps during a session.
@@ -51,7 +51,7 @@ These rules add to the method above; they do not replace it.
 - **Closing the loop** applies only to a spec subject, and only after the user confirms shared understanding:
   1. List the spec edits you intend to make, then apply them once the user agrees.
   2. Log every settled decision under `## Clarifications` → `### Session <YYYY-MM-DD> (grill-me)` as `- Q: … → A: …`.
-  3. Fold each decision into the section it changes. Same mapping as `/speckit-clarify` step 7; acceptance criteria are rewritten as Given/When/Then.
+  3. Fold each decision into the section it changes. Same mapping as `/speckit-clarify` Step 6; acceptance criteria are rewritten as Given/When/Then.
   4. Leave anything still unsettled in Open Questions.
   5. The spec stays in English even if the session ran in another language.
 - **Scope.** A decision that adds work in another stack is not folded into this spec. Recommend running `/speckit-specify` on that stack's work item. Never commit, push or write to Azure DevOps.

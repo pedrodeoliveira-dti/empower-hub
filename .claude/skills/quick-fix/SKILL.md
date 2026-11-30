@@ -3,11 +3,12 @@ name: quick-fix
 description: Short path for a broken test, simple build error, or narrow bug in ONE child repo, without the full spec flow. Refuses and redirects anything larger.
 argument-hint: <repo> "<short description of the problem>"
 allowed-tools: Read, Glob, Grep, Edit, Bash(ls:*), Bash(git -C * branch:*), Bash(git -C * status:*), Bash(git -C * diff:*)
+disable-model-invocation: true
 ---
 
 # quick-fix
 
-A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny, well-understood fixes, so none of the three formal gates in [`constitution/hub/hub-constitution.md`](../../../constitution/hub/hub-constitution.md#6-formal-human-gates) are touched or satisfied by it. The hub holds no product code: edits happen only inside the one child repo.
+A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny, well-understood fixes, so none of the three formal gates in [`constitution/hub/hub-constitution.md`](../../../constitution/hub/hub-constitution.md#6-formal-human-gates) are touched or satisfied by it. It is one of the two narrow exceptions that may write product code outside the Spec Kit flow ([constitution §4](../../../constitution/hub/hub-constitution.md#4-repository-boundary)), and only within the eligibility limits below, after the user approves the diff. The hub holds no product code: edits happen only inside the one child repo.
 
 ## Step 1 — Resolve repo and branch
 
@@ -47,7 +48,12 @@ Show: root cause, the smallest change, files touched, and the narrow validation 
 
 ## Step 5 — Validate narrowly
 
-Run only the affected test or build target (e.g. one Gradle test class or one `xcodebuild -only-testing`), not the full suite. Report pass/fail plainly; if it fails, stop and report instead of widening the change.
+Validate only the affected test or build target (e.g. one Gradle test class, one `xcodebuild -only-testing` target, or one Mockoon environment), not the full suite. Who runs it follows the stack profile's `## Build, lint and test`:
+
+- **The agent runs it** (Android, Mockoon): run the narrowed command and quote the real result.
+- **The user runs it** (iOS): give the exact target to run and record the result they report. Lint the changed files yourself when the profile allows it.
+
+Report pass/fail plainly, `NOT RUN` if no result exists (constitution §5); if it fails, stop and report instead of widening the change.
 
 ## Output
 

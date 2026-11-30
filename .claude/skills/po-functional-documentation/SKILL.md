@@ -27,9 +27,10 @@ item — see Boundaries.
   Azure DevOps (isnsoftware org, ISN project) themselves, optionally
   split by platform.
 
-**Not for:** current-code analysis (there is no Hub command for that yet —
-answer from the relevant repo's own code instead), a PBI ready for
-`/speckit-plan` (hand approved drafts to `/speckit-specify` instead),
+**Not for:** current-code analysis (use the `current-state-analyzer` agent
+or `/orchestrate-feature`), a work item that already exists in Azure DevOps
+(run `/speckit-specify #<id>` on it; approved drafts must first be created
+with `po-work-item-publish`),
 implementation tasks (`/speckit-tasks`/`/speckit-implement`, well
 downstream), or creating/updating a work item in Azure DevOps — never,
 under any circumstance.
@@ -37,9 +38,9 @@ under any circumstance.
 ## Boundaries
 
 - Never create, update, comment on, or link an Azure DevOps work item, and
-  never call the Azure DevOps MCP server (`mcp__Azure_DevOps__*`) to do so
-  — even though it's available project-wide, this skill never invokes a
-  write tool. A drafted item is only ever pasted into Azure DevOps by the
+  never call the hub's Azure DevOps MCP server (`azure-devops` in
+  `.mcp.json`, tools `mcp__azure-devops__*`) to do so — even though it's
+  available project-wide, this skill never invokes a write tool. A drafted item is only ever pasted into Azure DevOps by the
   PO themselves.
 - Never inspect Figma unless content is provided or an approved
   integration exists — a Figma link alone is a reference, not inspectable
@@ -48,7 +49,7 @@ under any circumstance.
   story points, estimates, or platform-specific behavior. Missing
   information becomes `[TBD]` and an Open Question — never a guess.
 - Never continue past an approval gate without explicit user approval.
-- Update only files under `specs/po/`. Do not modify
+- Update only files under `docs/po/`. Do not modify
   `MyIsn.Android`/`MyIsn.iOS`/`Mockoon`, run build/test/deploy/
   commit/push commands, or touch CI/CD, signing, secrets, or release
   configuration.
@@ -91,9 +92,9 @@ their own pace.
    Figma link alone is a reference, not inspectable design content** —
    record the link, ask for screenshots/notes, never invent UI behavior
    from a link alone. Classify as `Figma Input`.
-4. **Existing documentation** — markdown, wiki export (e.g.
-   `docs/wiki/App/`), prior functional notes. Classify as `Existing
-   Documentation`.
+4. **Existing documentation** — markdown, wiki export, prior functional
+   notes, or the hub's own `docs/product/features/<feature>.md`. Classify
+   as `Existing Documentation`.
 5. **Azure DevOps reference** — work item ID, query result, or existing
    story/acceptance-criteria text. Never call Azure DevOps MCP
    automatically for this — only if the user explicitly asks for it in
@@ -103,7 +104,7 @@ their own pace.
 ## Artifact Location
 
 ```
-specs/po/<feature-slug>/
+docs/po/<feature-slug>/
 ├── README.md                     (landing page — links only, no duplicated content)
 ├── source-material.md            (captured input log)
 ├── functional-documentation.md   (Stage 1)
@@ -116,7 +117,8 @@ specs/po/<feature-slug>/
 
 `<feature-slug>` is a short kebab-case version of the feature name. If the
 feature name isn't known yet, ask "What is the feature name?" before
-creating the folder — don't guess a slug and rename later.
+creating the folder — don't guess a slug and rename later. Create
+`docs/po/` itself on first use.
 
 This is the pre-work-item stage that comes before `docs/pbis/` and
 `docs/bugs/`: once drafts are approved and published to Azure DevOps,
@@ -160,7 +162,7 @@ advance a stage without it.
 
 ## Stage 1 — Functional Documentation
 
-**Output:** `specs/po/<feature-slug>/functional-documentation.md`, plus
+**Output:** `docs/po/<feature-slug>/functional-documentation.md`, plus
 `README.md` if this is a brand-new feature folder.
 
 Use this exact structure:
@@ -206,8 +208,8 @@ as a fourth platform row — Mockoon isn't a user-facing platform.
 
 ## User Journeys
 
-Group journeys by user-facing flow (e.g. one per payment method, one per
-interaction type) — never by mechanically mirroring a source work item
+Group journeys by user-facing flow (e.g. one per user type, one per
+entry point such as QR scan vs. manual search) — never by mechanically mirroring a source work item
 1:1.
 
 ### Journey: <Name>
@@ -240,8 +242,10 @@ if none.
 
 ## Security Considerations
 
-Mandatory when the feature touches authentication, payments, or any
-PII-carrying field. "Not applicable" if genuinely none.
+Mandatory when the feature touches login/session, Jumio/identity
+verification, the ISN ID wallet, geolocation, documents/certificates,
+worker forms, or any PII-carrying field (see the `security-review` skill).
+"Not applicable" if genuinely none.
 
 ## Analytics and Measurement
 
@@ -295,7 +299,8 @@ Decide the tier before drafting anything:
 
 **Tier 1 — inline (default for simple features).** Use when all of these
 hold: 1–3 simple work items, no dependency between them, no multi-platform
-coordination, not high-risk (auth/sign-in, payments, PII), and the PO
+coordination, not high-risk (login/Jumio, ISN ID wallet, geolocation,
+certificates, worker forms, PII), and the PO
 didn't ask for per-item files. Present inline, no separate file:
 
 ```
@@ -361,7 +366,7 @@ this gate, or via Tier 1's inline confirmation above.
 ## Stage 3 — Work Item Drafts
 
 **Output:** one file per work item under
-`specs/po/<feature-slug>/work-items/NNN-<work-item-slug>.md`. Update
+`docs/po/<feature-slug>/work-items/NNN-<work-item-slug>.md`. Update
 `README.md`'s Related Work Items table with each drafted item (Status:
 `Draft`, link to its file) — never invent a real Azure DevOps ID for a
 draft that doesn't exist there yet.
@@ -557,7 +562,7 @@ Stage 3 ends by waiting for PO review — never auto-advances.
 ## Rules
 
 - Keep all generated content 100% in English.
-- Update only `specs/po/<feature-slug>/`.
+- Update only `docs/po/<feature-slug>/`.
 - Do not modify `MyIsn.Android`, `MyIsn.iOS`, or `Mockoon`.
 - Do not create or update an Azure DevOps work item, ever — not even via
   the Azure DevOps MCP server's write tools.
@@ -587,5 +592,6 @@ Stage 3 ends by waiting for PO review — never auto-advances.
   port adds on top of the original potbelly-hub model).
 - `docs/product/README.md` — platform/third-party model this skill's
   Platforms Covered section relies on.
-- `specs/README.md` — where `specs/po/` sits alongside `specs/pbis/`,
-  `specs/features/`, and `specs/bugs/`.
+- `docs/po/` sits beside `docs/pbis/` and `docs/bugs/`: PO drafts before
+  a work item exists, then one work item folder per published item (see
+  the README's "docs/pbis and docs/bugs" section).

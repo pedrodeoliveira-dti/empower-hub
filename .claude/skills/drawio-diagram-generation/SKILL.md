@@ -5,7 +5,7 @@ description: Generate diagrams.net / draw.io compatible mxGraphModel XML for arc
 
 # Draw.io Diagram Generation
 
-Generates draw.io XML for hub documentation. Default to Mermaid (see `architecture-diagrams`) when the diagram lives inside a spec, plan or `pr-evidence.md`; use draw.io when the user asks for a `.drawio` file or the map is too large for Mermaid. Flow and integration only: no product code structure.
+Generates draw.io XML for hub documentation. Default to Mermaid (see `architecture-diagrams`) when the diagram lives inside a spec, plan or `finish.md`; use draw.io when the user asks for a `.drawio` file or the map is too large for Mermaid. Flow and integration only: no product code structure.
 
 ## Before generating
 

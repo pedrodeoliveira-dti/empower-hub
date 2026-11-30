@@ -1,7 +1,7 @@
 ---
 name: sync-context
 description: Audit the hub for drift — docs vs. real code, and hub files vs. each other and the governance ledger — then apply only the fixes the user approves.
-argument-hint: [optional focus, e.g. "governance", "docs/engineering/api-contracts.md", "Mockoon"]
+argument-hint: "[optional focus, e.g. governance, docs/engineering/api-contracts.md, Mockoon]"
 allowed-tools: Read, Glob, Grep, Edit, Bash(ls:*), Bash(find:*), Bash(git -C * log:*), Bash(git -C * status:*)
 ---
 
@@ -15,7 +15,7 @@ Drift-control command. **Audit first: every run produces a drift report and stop
 - `constitution/**/*.md` (hub and per-stack), `CLAUDE.md`, `README.md`
 - `docs/product/` (`README.md`, `features/*`) and `docs/engineering/` (`architecture`, `api-contracts`, `observability`, `style-guide`, `<stack>-current-state`)
 - `.claude/agents/` (+ `agents.md`), `.claude/skills/*/SKILL.md`, `.claude/hooks/`
-- `workspace.config.json`
+- `workspace.config.json`, `.ai/repo.yaml`, `.ai/symbols.yaml`, `CHANGELOG.md`
 - Product repos (read-only, paths from `workspace.config.json`; use `graphify query` first when `<repo>/graphify-out/graph.json` exists) — only to verify `docs/` claims
 
 If an argument is given, audit only that area.
@@ -27,11 +27,11 @@ If an argument is given, audit only that area.
 | Check | Finding if... |
 |---|---|
 | Broken links / referenced files | a path in `CLAUDE.md`, `README.md`, or a doc does not exist |
-| Catalog vs. disk | an agent, skill, or command exists but is missing from `agents.md` / `README.md` / `CLAUDE.md` — or listed but absent |
+| Catalog vs. disk | an agent or skill exists but is missing from `agents.md` / `README.md` / `.ai/symbols.yaml` — or listed but absent; a `symbols.yaml` description that no longer matches the file's frontmatter |
 | Release notes | a command/agent/skill/hook exists with no `CHANGELOG.md` entry |
 | Ledger vs. rules | a rule in the ledger contradicts the constitution, a command, or a hook |
 | Duplicated rules | the same governance rule is restated in full in more than one file (the owning file per [`hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md) keeps it; others should link) |
-| Workflow consistency | `CLAUDE.md` workflow steps, gate names, or branch convention differ from the `speckit.*` command files |
+| Workflow consistency | `CLAUDE.md` / `README.md` workflow steps, gate names, or branch convention differ from the `speckit-*` skills; a skill names a section, path or skill that no longer exists |
 | Language | a hub artifact is not in English |
 
 **B. Hub-vs-reality drift**

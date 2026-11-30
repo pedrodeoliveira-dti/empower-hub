@@ -24,7 +24,7 @@ This README is the practical guide: what exists, when to use it, and how. The ru
 1. **Open this folder (`empower`) in Claude Code.** Commands, agents, skills, and hooks below are only available from here.
 2. **Check [`workspace.config.json`](workspace.config.json).** It says where each repo lives on disk (paths relative to this hub). Every command reads paths from it and never hardcodes `../<repo>`. If you move a repo, edit its `path`. Whether a repo is actually cloned is checked live with `ls <path>`, never stored.
 3. **Run `/validate-workspace`.** Confirms the three repos are present, on a sane branch, clean, and not behind upstream.
-4. **Authenticate to Azure DevOps** if you will fetch work items: `az login` (org `isnsoftware`, project `ISN`). Skills that use the Azure DevOps MCP (`technical-refinement`, `po-*`) need that MCP server connected instead.
+4. **Connect Azure DevOps.** Work items are fetched and written through the hub's `azure-devops` MCP server (`.mcp.json`; used by `/speckit-specify`, `/orchestrate-pbi`, `technical-refinement`, `po-*`): enable it with `/mcp`. `az login` (org `isnsoftware`, project `ISN`) is needed only for `/pull-sprint-pbis` and for Mockoon PRs (`az repos pr create`).
 5. **Start work** with `/orchestrate-pbi` (you have a work item ID) or `/orchestrate-feature` (you have a free-text idea).
 
 First time with empty `docs/` or after cloning a repo? Run `/document-projects` (see [Maintenance](#maintenance)).
@@ -96,7 +96,8 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 | Fix a broken test / tiny bug without the whole flow | `/quick-fix <repo> "<problem>"` |
 | Draft a Bug for Azure DevOps from pasted context | `/bug-report` |
 | Check logging, analytics, and PII masking | `/observability-review` |
-| Add the same feature flag to Android *and* iOS | `/add-cross-platform-feature-flag` |
+| Add the same feature flag to Android *and* iOS | `/add-cross-platform-feature-flag` (one app per session) |
+| Amend the hub constitution, principles, ledger, a stack profile or stack constitution | `/speckit-constitution "<the change and why>"` |
 | Seed a starting direction on a PBI's platform tasks | `/technical-refinement` |
 | Turn a PO brief into functional docs + work-item drafts | `/po-functional-documentation` |
 | Create approved drafts in Azure DevOps | `/po-work-item-publish` |
@@ -164,6 +165,7 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 | `/speckit-addition` *(skill)* | Small follow-up change: brief spec-impact check, exact spec/tasks edits for approval, focused implementation | `spec.md`, `tasks.md`, code |
 | `/speckit-finish` *(skill)* | Gate 3. Stage 1 mechanical (profile commands; real results only), Stage 2 code review (`code-reviewer`, profile quality gates), Stage 3 QA (`qa-reviewer`, smoke results, Evidence Matrix). Writes the verdict, an out-of-code checklist and the PR description; fixes become `/speckit-addition` prompts | `refinement/finish.md` |
 | `/speckit-pull-request` *(skill)* | Requires the `Ready for PR` verdict in `finish.md` (warns and records an override otherwise); **shows the draft and asks before** creating it with `gh` (iOS, Android) or `az` (Mockoon). Never pushes or marks it ready. Ends with a ready-to-paste commit for the hub's work item files | the draft PR |
+| `/speckit-constitution` *(skill)* | Not a flow stage: proposes an amendment to the hub's governance (constitution, principles, ledger, a stack profile or stack constitution) with a semver bump and a Sync Impact Report, and applies it only after sign-off from a named approver | the governance file(s) and their dependents |
 
 To proceed past a gate without approval, say so explicitly; the override is recorded in the artifact's Approval Notes, never applied silently.
 
@@ -190,15 +192,15 @@ Skills are either invoked as `/<name>` or loaded automatically when relevant. Th
 | `orchestrate-pbi`, `pull-sprint-pbis`, `orchestrate-feature` | `/…` | Documented under [Commands](#commands) |
 | `technical-refinement` | `/technical-refinement` (give a PBI id) | Validates the PBI, finds its platform child tasks (`Mobile Task` iOS/Android, `[Mockoon]` Task), grounds each in the real code, and writes a light starting-direction template onto **each** child task. Each platform filled independently from its own code. Uses the Azure DevOps MCP |
 | `document-projects` | `/document-projects` | See [Maintenance](#maintenance) |
-| `add-cross-platform-feature-flag` | `/add-cross-platform-feature-flag` | Adds one feature flag to both apps by delegating to each repo's own `feature-flag` skill, keeping the Remote Config key **identical**. Single-platform flag? Use that repo's skill directly |
+| `add-cross-platform-feature-flag` | `/add-cross-platform-feature-flag` | Adds one feature flag to both apps by delegating to each repo's own `feature-flag` skill, keeping the Remote Config key **identical**. One app per session: it agrees the key, does the first app, and prints the command for a second session. Single-platform flag? Use that repo's skill directly |
 
 ### Product Owner flow (before a work item exists)
 
 | Skill | Use |
 |---|---|
-| `po-functional-documentation` | Interactive, approval-driven: turns a feature brief, PO notes, Figma context, or existing docs into functional documentation and Azure DevOps-ready work-item drafts under `specs/po/<feature-slug>/`. Never implements, never touches Azure DevOps |
-| `po-work-item-publish` | **Create-only** publish of approved drafts from `specs/po/<feature-slug>/work-items/` into Azure DevOps (org `isnsoftware`, project `ISN`). Per-item approval; never updates, deletes, or links |
-| `po-pbi-sync` | For work items that **already exist**: reads their real history, reconciles `specs/po/<feature-slug>/`, and writes back only if you explicitly ask |
+| `po-functional-documentation` | Interactive, approval-driven: turns a feature brief, PO notes, Figma context, or existing docs into functional documentation and Azure DevOps-ready work-item drafts under `docs/po/<feature-slug>/`. Never implements, never touches Azure DevOps |
+| `po-work-item-publish` | **Create-only** publish of approved drafts from `docs/po/<feature-slug>/work-items/`, or a `/bug-report` draft from `docs/bugs/<stack>/drafts/`, into Azure DevOps (org `isnsoftware`, project `ISN`). Per-item approval; never updates, deletes, or links |
+| `po-pbi-sync` | For work items that **already exist**: reads their real history, reconciles `docs/po/<feature-slug>/`, and writes back only if you explicitly ask |
 
 PO path: `po-functional-documentation` → review → `po-work-item-publish` → (later changes) `po-pbi-sync`. Bugs found along the way: `/bug-report` → `po-work-item-publish`.
 
@@ -206,7 +208,7 @@ PO path: `po-functional-documentation` → review → `po-work-item-publish` →
 
 | Skill | Purpose |
 |---|---|
-| `product-context` | Cross-platform checklist (repos, third-party contracts, observability, per-brand scope) |
+| `product-context` | Cross-platform checklist (repos, ISN API and Mockoon contract, third-party SDKs, sensitive flows, observability, user types and locales, flag parity) |
 | `cross-platform-impact` | Classify impact per repo, additive vs. breaking contract, older-installed-version risk, Mockoon mirroring, sequencing |
 | `bdd-specification` | Write observable Given/When/Then acceptance criteria |
 | `grill-me` | Relentless interview in rounds (numbered questions + recommended answers) until shared understanding; on a work item branch it writes settled decisions back to the spec. From mattpocock/skills (MIT) |
@@ -248,7 +250,7 @@ Configured in `.claude/settings.json`; scripts in `.claude/hooks/`.
 | `check-upstream-updates.sh` | `SessionStart` | `git fetch origin master` in each present child repo; reports how many commits each is behind and asks whether to pull. Never pulls. Checks only `master`, not your current branch |
 | `token-log-start.sh` / `token-log-stop.sh` | `UserPromptSubmit` / `Stop` | Logs per-turn token usage and a local daily budget to `.claude/token-usage/<user>.csv` (gitignored — it holds prompt snippets). Budget: `CLAUDE_TOKEN_DAILY_LIMIT` in `settings.json` (default 1,000,000). Local tracking, not Anthropic's real rate limit |
 
-**Permissions:** `settings.json` allows read-only `ls`/`find`/`grep`/`rg` and **denies** `git -C … push|commit|reset --hard|clean`, `rm -rf`, AWS deploys, `fastlane`, and `xcrun altool|notarytool`. `settings.local.json` is your personal override and is never committed.
+**Permissions:** `settings.json` allows read-only `ls`/`find`/`grep`/`rg` and **denies** `git -C … push|commit|reset --hard|clean`, `rm -rf`, `fastlane`, and `xcrun altool|notarytool`. Hook commands are resolved from `$CLAUDE_PROJECT_DIR`, so they keep working when a session's working directory moves into a child repo. `settings.local.json` is your personal override and is never committed.
 
 ### Implementing Android and iOS in parallel
 
@@ -299,9 +301,9 @@ empower/
 ├── docs/
 │   ├── product/                  README.md (product, features, parity) + features/<feature>.md
 │   ├── engineering/              architecture, api-contracts, observability, style-guide, <stack>-current-state.md
-│   └── pbis/, bugs/              one folder per work item (see below)
+│   ├── pbis/, bugs/              one folder per work item (see below)
+│   └── po/                       PO drafts (<feature-slug>/), created on first use of /po-functional-documentation
 ├── CHANGELOG.md                  hub release notes
-├── specs/                        PO drafts (po/<feature-slug>/), created on first use of /po-functional-documentation
 ├── .claude/
 │   ├── agents/                   *.agent.md + agents.md catalog
 │   ├── skills/                   <name>/SKILL.md — every slash command and method skill
@@ -338,7 +340,7 @@ docs/bugs/<android|ios|mockoon>/ADO-<id>-<slug>/     Bug work items
 docs/pbis/<stack>/technical-refinement/              /technical-refinement archives
 docs/pbis/_sprint-pulls/                             /pull-sprint-pbis history
 docs/bugs/<stack>/drafts/                            /bug-report drafts (no ADO id yet)
-specs/po/<feature-slug>/                             PO flow drafts (before a work item exists)
+docs/po/<feature-slug>/                              PO flow drafts (before a work item exists)
 ```
 
 `<id>` is the real Azure DevOps number — never invented. `<slug>` is a short kebab-case description of the title. Paths come from `workspace.config.json` (`artifacts`).
@@ -376,7 +378,7 @@ Refusals are intentional and name what's missing: a required artifact (e.g. no `
 For a tiny, well-understood fix in one repo use `/quick-fix`. Anything needing acceptance criteria, a contract change, or UI-style change goes through the flow.
 
 **Does the hub write product code?**
-Never. Code is written only in the child repo, via `/speckit-implement`, `/speckit-addition` or `/quick-fix` (plus temporary, always-reverted setups during `/speckit-smoke-tests`), on a `feature/` or `bugfix/` branch. Product code must also never reference the hub.
+Never. Code is written only in the child repo: inside the Spec Kit flow via `/speckit-implement` or `/speckit-addition` (plus temporary, always-reverted setups during `/speckit-smoke-tests`); outside it only via the two narrow exceptions, `/quick-fix` and `/add-cross-platform-feature-flag` ([constitution §4](constitution/hub/hub-constitution.md#4-repository-boundary)). Always on a `feature/`, `bugfix/` or (iOS) `spike/` branch, never a protected one. Product code must also never reference the hub.
 
 **What if `/pull-sprint-pbis` finds nothing?**
 It loosens the filter (e.g. drops a keyword) before reporting zero results, and says it did.

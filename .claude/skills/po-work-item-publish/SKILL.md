@@ -1,15 +1,22 @@
 ---
 name: po-work-item-publish
-description: Use this skill when a Product Owner wants to actually create in Azure DevOps (isnsoftware org, ISN project) a work item that was already drafted and approved under specs/po/<feature-slug>/work-items/ by the po-functional-documentation skill, and does not have a real Azure DevOps ID yet. Create-only — never updates, deletes, or links an existing work item; see po-pbi-sync for that.
+description: Use this skill when a Product Owner wants to actually create in Azure DevOps (isnsoftware org, ISN project) a work item that was already drafted and approved — under docs/po/<feature-slug>/work-items/ by the po-functional-documentation skill, or a Bug draft under docs/bugs/<stack>/drafts/ by /bug-report — and does not have a real Azure DevOps ID yet. Create-only — never updates, deletes, or links an existing work item; see po-pbi-sync for that.
 ---
 
 # PO Work Item Publish
 
-Takes an approved local draft under
-`specs/po/<feature-slug>/work-items/NNN-<slug>.md` (produced by the
-`po-functional-documentation` skill) and **create-only** publishes it into
+Takes an approved local draft and **create-only** publishes it into
 Azure DevOps (org `isnsoftware`, project `ISN`) — one new work item per
-approved draft, never touching an item that already has a real ID.
+approved draft, never touching an item that already has a real ID. Two
+draft sources:
+
+| Source | Path | Produced by |
+|---|---|---|
+| PO work item | `docs/po/<feature-slug>/work-items/NNN-<slug>.md` | `po-functional-documentation` |
+| Bug draft | `docs/bugs/<stack>/drafts/<slug>.md` (`artifacts.bugRoot` in `workspace.config.json`) | `/bug-report` |
+
+Both end with the same `## Azure DevOps Fields` table, so the stages below
+apply to both; the differences are noted where they matter.
 
 **If the item already exists in Azure DevOps and you want to change it**,
 this is the wrong skill — use `po-pbi-sync` instead. This skill only ever
@@ -17,8 +24,10 @@ creates a work item that doesn't exist yet.
 
 ## When to Use
 
-- A PO has one or more approved drafts in `specs/po/<feature-slug>/work-items/`
+- A PO has one or more approved drafts in `docs/po/<feature-slug>/work-items/`
   and wants them actually created in Azure DevOps, not just pasted manually.
+- A `/bug-report` draft in `docs/bugs/<stack>/drafts/` is complete enough to
+  file as a Bug.
 - The draft's `## Azure DevOps Fields` table still has `TBD`/`[TBD]` values
   that need to be resolved with the PO before it's publish-ready.
 
@@ -112,21 +121,34 @@ On receiving that exact phrase, for each approved item, call
 | Tags | `System.Tags` (semicolon-separated, as given) |
 | State | `System.State` (defaults to `New`) |
 
+**Bug draft** (`/bug-report`) — same table, except:
+
+| Draft section | Azure DevOps field |
+|---|---|
+| Summary, Impact & Severity, Suspected Area | `System.Description` (Markdown format) |
+| Steps to Reproduce, Expected Result, Actual Result, Evidence | `Microsoft.VSTS.TCM.ReproSteps` (Markdown format) |
+| Environment | `Microsoft.VSTS.TCM.SystemInfo` |
+| Severity / Priority | `Microsoft.VSTS.Common.Severity` / `Microsoft.VSTS.Common.Priority`, only when the PO gave the exact value |
+
 After each successful create, update:
 
 - The draft file's header: `Status: Published`, `Azure DevOps ID: <id>`,
   `Azure DevOps URL: <url>`.
-- The feature's `README.md` Related Work Items table: `Status: Published`,
-  `Link: <url>`.
-- `ado-sync.md` (see Tracking below).
+- **PO work item:** the feature's `README.md` Related Work Items table
+  (`Status: Published`, `Link: <url>`) and `ado-sync.md` (see Tracking
+  below).
+- **Bug draft:** nothing else — there is no feature folder. Tell the user
+  the next step is `/speckit-specify #<id>`, which creates the Bug's real
+  folder; the draft can be deleted after that.
 
 If a create call fails, report the exact error, mark that item `Failed` in
 `ado-sync.md`, and do not retry silently — ask the PO how to proceed.
 
 ## Tracking — `ado-sync.md`
 
-`specs/po/<feature-slug>/ado-sync.md` is the source of truth for what's
-been published, shared with `po-pbi-sync`:
+`docs/po/<feature-slug>/ado-sync.md` is the source of truth for what's
+been published from a PO feature folder, shared with `po-pbi-sync` (a Bug
+draft is tracked in its own header instead):
 
 ```markdown
 # Azure DevOps Sync: <Feature Name>
@@ -175,6 +197,7 @@ rows on every subsequent run rather than rewriting history.
   never publishes them itself.
 - `po-pbi-sync` — the companion skill for updating a work item that
   already has an ID; this skill never updates, only creates.
+- `/bug-report` — produces the Bug drafts this skill also consumes.
 - Ported from `dti-potbelly-ai-hub`'s `/pb-ado-publish-work-items`
   command + `azure-devops-work-item-publisher` agent, scoped down to
   create-only (no metadata `--prepare-metadata`/`--live-discovery` modes,

@@ -1,6 +1,6 @@
 ---
 name: quality-gates
-description: Reference for what evidence each workflow stage needs (spec, plan, tasks, implement, validate, review), which flows are high-risk enough to warrant a validation plan, and an evidence checklist. Adds NO new formal gate. Use when judging readiness at any stage or deciding whether to run validation planning.
+description: Reference for what evidence each workflow stage needs (spec, plan, tasks, implement, validate, review), which flows are high-risk enough to warrant an Evidence Matrix in /speckit-plan, and an evidence checklist. Adds NO new formal gate. Use when judging readiness at any stage or deciding whether a work item needs an Evidence Matrix.
 ---
 
 # Quality Gates (evidence guide)
@@ -11,7 +11,7 @@ description: Reference for what evidence each workflow stage needs (spec, plan, 
 
 | Stage | Ready when |
 |---|---|
-| Spec | Scope per repo, observable Given/When/Then criteria ([`bdd-specification`](../bdd-specification/SKILL.md)), explicit non-goals, security considerations, Open Questions visible |
+| Spec | Scope per repo, observable Given/When/Then criteria ([`bdd-specification`](../bdd-specification/SKILL.md)), explicit non-goals, Security & Privacy Considerations for sensitive flows, Open Questions visible |
 | Plan | Per-repo approach, additive-vs-breaking contract call, older-app-version strategy ([`cross-platform-impact`](../cross-platform-impact/SKILL.md)), test approach mapped to criteria, risks |
 | Tasks | Each task traces to a plan item and one repo, includes its test, small enough to verify alone |
 | Implement | Changes match tasks, repo's own build/lint/test commands run and their real output kept, no work outside the task list |

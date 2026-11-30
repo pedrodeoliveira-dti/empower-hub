@@ -11,9 +11,9 @@ Answers the recurring question: "what are the `<keyword>` work items in `<sprint
 
 Ask the user (if not already given) for:
 1. **Sprint / iteration** — e.g. `Sprint 24`, or "current sprint" (resolve to the actual iteration path — see Step 2).
-2. **Area Path** — only if the team uses one to split work (this hub has no confirmed Area Path convention for the ISN project yet — ask rather than guessing `WEB`/`APP`-style values).
 2. **Filter** — a keyword matched against title/description and/or a tag (e.g. `Android`, `migration`, `iOS`, `Mockoon`).
-3. Work item type(s) — default to `Product Backlog Item` unless the user also wants `Bug`/`Improvement`.
+3. **Work item type(s)** — default to `Product Backlog Item` unless the user also wants `Bug`/`Task`.
+4. **Area Path** — optional, only if the user wants it. In ISN it names a team (e.g. `ISN\Ninja Storm`), not a platform; when given, add `AND [System.AreaPath] UNDER '<value>'` to the query. Never guess one.
 
 ## Step 1 — Check prerequisites
 
@@ -60,11 +60,9 @@ If this returns nothing, don't assume the feature doesn't exist — loosen the f
 | 123456 | ... | PBI | Active | Android, Migration |
 ```
 
-Ask the user which of these (if any) they want turned into a hub spec.
-
 ## Step 5 — Archive the pull as research history
 
-Run it for every query, right after presenting the table, before asking anything else. One file per pull, not one folder per work item: the work item's own folder and its verbatim `pbi.md` are created later by `/speckit-specify`, and a second per-item archive would drift from it.
+Run it for every query, right after presenting the table, before asking anything else (Step 6 asks which items to take forward). One file per pull, not one folder per work item: the work item's own folder and its verbatim `pbi.md` are created later by `/speckit-specify`, and a second per-item archive would drift from it.
 
 1. **Detect each item's stack** (informational only):
    - title prefix `Android:` / `[Android]`, `iOS:` / `[iOS]`, `Mockoon:` / `[Mockoon]`;
@@ -91,12 +89,12 @@ Run it for every query, right after presenting the table, before asking anything
 
 ## Step 6 — Optional: start the Spec Kit flow
 
-For each work item the user selects, tell them to run `/speckit-specify #<id>`, once per work item (one stack each). That skill fetches the full item, creates the branches and writes `pbi.md` + `spec.md`. Don't scaffold stub specs here.
+Ask the user which of these (if any) they want to take into the Spec Kit flow. For each one selected, tell them to run `/orchestrate-pbi #<id>` (or `/speckit-specify #<id>` for manual control), once per work item (one stack each). That skill fetches the full item, creates the branches and writes `pbi.md` + `spec.md`. Don't scaffold stub specs here.
 
 ## Rules
 
 - Read-only against Azure DevOps — this command never edits or closes a work item.
 - Don't fabricate iteration names, tag names, or work item results. If the query fails or returns nothing, say so plainly.
-- If `az` isn't authenticated and the user doesn't want to `az login` right now, offer the alternative.
+- If `az` isn't authenticated and the user doesn't want to `az login` right now, give them the WIQL query to paste into Azure DevOps (Boards → Queries → New query → Edit WIQL) and archive the results they paste back.
 - Step 5 (archiving) always runs, even if the user doesn't end up selecting anything for Step 6.
 - Never overwrite an earlier pull — always append. The archive's value is in showing how items' states changed across pulls over time.
