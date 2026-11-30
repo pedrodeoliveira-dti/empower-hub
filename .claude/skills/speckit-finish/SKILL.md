@@ -1,0 +1,138 @@
+---
+name: speckit-finish
+description: Close one work item and set the hub's third gate — mechanical checks from the stack profile, code review, QA traceability against the spec and smoke tests, then write refinement/finish.md with the Ready for PR / Not Ready verdict, an out-of-code changes checklist and the PR description. Fixes are recommended as /speckit-addition prompts, never applied here. User-invoked; run on the work item's branch after /speckit-smoke-tests.
+argument-hint: "[optional: narrow the scope, e.g. 'skip code review']"
+disable-model-invocation: true
+---
+
+# speckit-finish
+
+Ported from the `speckit-finish` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). It replaces the hub's former `/speckit.review` command. Its verdict is the hub's third formal gate ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)), now recorded in `finish.md` instead of living only in chat. Every stack-specific value comes from the stack profile. Differences are listed at the end.
+
+**This skill never edits product code.** Fixes go through `/speckit-addition`.
+
+## Step 1 — Context
+
+1. Locate the work item, stack, repo and profile as in the [`speckit-specify` folder contract](../speckit-specify/SKILL.md#folder-contract-shared-with-the-later-spec-kit-skills).
+2. Require `spec.md`, `plan.md` and `tasks.md`. Note any open tasks (not `[X]` and not explicitly deferred): each one is a blocking finding.
+3. Read the rest:
+   - `quickstart.md` (Evidence Matrix);
+   - `checklists/` (open items are findings);
+   - `smoke-tests.md`:
+     - open failures are blocking;
+     - if the file is missing, that's a blocking finding unless the user explicitly accepts the risk, and you recommend `/speckit-smoke-tests`.
+4. **The real changes:**
+   - `git -C <repo> fetch origin <default>` (read-only; say so if offline);
+   - `git -C <repo> diff origin/<default>...HEAD --stat`, `git -C <repo> log origin/<default>..HEAD --oneline`, and `git -C <repo> rev-parse HEAD`.
+
+   Everything below is grounded in this diff. Never report a change that isn't there.
+5. **Hub boundary:** any comment, string, test name or doc in the diff that cites the hub (`.claude`, `docs/pbis`, `docs/bugs`, specs, tasks) is a 🔴 Must Fix (constitution §4).
+
+The user's argument may narrow the scope, e.g. "skip the code review". Honor it, and record the reduced scope in the verdict.
+
+## Step 2 — Stage 1: mechanical checks
+
+Use the profile's `## Build, lint and test`:
+
+- **The agent runs them:** run the profile's pre-PR gate and unit tests. For Mockoon, the JSON, merge and CLI checks plus the route `curl`s. Quote the trimmed real output with the command that produced it.
+- **The user runs them:** run the lint you're allowed to run, then ask with `AskUserQuestion` whether a clean build and the full unit-test run passed, on the profile's device and locale. Record the answer as given. "No" or "not yet" is a blocking finding, never a pass.
+
+Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen (constitution §5). A Stage 1 failure makes the verdict **Not Ready for PR**. Still finish the file so the findings are recorded.
+
+## Step 3 — Stage 2: code review
+
+- **Code review:**
+  - Run the `code-review` skill on the diff, with the `code-reviewer` agent's lens. Give it the work item folder and the profile.
+  - Effort: `medium` by default; `high` when the plan has a third-party contract change or a Cross-Stack Dependency.
+- **Quality gates:** check every item of the profile's `## Quality gates`, as PASS or FAIL with `file:line` evidence.
+- **Repo skills:** check that tasks listed in the Skills & Gates block went through their repo skill.
+- **UI changes:** check them against the hub's `misc/style-guide.md`. A value the guide doesn't document is an open question, not a failure.
+- **Sort the findings:** 🔴 Must Fix · 🟡 Should Fix · 🟢 Looks Good.
+
+## Step 4 — Stage 3: QA and spec
+
+- **`qa-reviewer` agent:** give it the work item folder.
+  - Trace every acceptance scenario and buildable SC to real evidence: automated tests (Stage 1) or smoke results (`smoke-tests.md`).
+  - Check every Evidence Matrix row.
+  - Verify the security considerations, and flag undocumented drift from the spec.
+- **`cross-platform-reviewer` agent:** only when the plan's Cross-Stack Dependencies name a sibling work item whose folder exists. Pass both folders.
+- **Coverage gaps:** a scenario with no evidence is a gap. It blocks unless the user explicitly accepts the risk; record the acceptance.
+
+## Step 5 — Verdict
+
+**Ready for PR** only when all of these hold:
+- Stage 1 passed, with real results;
+- no 🔴 Must Fix;
+- every acceptance scenario has evidence or a recorded risk acceptance;
+- no open smoke-test failure;
+- every task is done or explicitly deferred;
+- checklists are complete, or the user proceeded past them on record.
+
+Otherwise the verdict is **Not Ready for PR — <reasons>**.
+
+## Step 6 — Write `<refinementDir>/finish.md`
+
+Rewrite the file on every run, keeping a one-line history of earlier verdicts.
+
+```markdown
+# Finish: ADO-<id> <title>
+
+**Verdict**: Ready for PR | Not Ready for PR — <reasons>
+**Date**: <date> · **Repo**: <repo> · **Branch**: <branch> · **Head**: <short sha>
+**Scope**: full | <what the user narrowed>
+**Previous verdicts**: <date — verdict>, …
+
+## Stage 1 — Mechanical
+| Check | Command | Run by | Result |
+### Key output
+## Stage 2 — Code review
+🔴 Must Fix · 🟡 Should Fix · 🟢 Looks Good
+| Quality gate | Status | Evidence |
+## Stage 3 — QA traceability
+| Scenario / SC / Evidence row | Evidence | Status |
+## Risk acceptances and overrides
+## A. Out-of-code changes
+## B. Pull request description
+```
+
+**A. Out-of-code changes.**
+- Match the diff against the profile's `## Out-of-code checklist`.
+- List only the categories the diff actually touches, as `- [ ]` items naming the specific flag, file or endpoint.
+- Add the plan's Cross-Stack Dependencies (e.g. the Mockoon work item a new endpoint needs).
+- If nothing applies, write "No out-of-code changes detected". Note that this list is pasted into the PR or work item by hand.
+
+**B. Pull request description.**
+- Fill the PR template named in the profile's `## Identity`. Keep it brief, a few sentences per section.
+- **Title:** `ADO-<id>: <title>`. Take the ID from the branch, never guessed; the title comes from the spec.
+- **Work item:** `AB#<id>` (a bare `#<id>` links a GitHub issue).
+- **Description:** 2–4 sentences from the spec's summary and the actual diff.
+- **Root Cause / Solution:** only for bugs, from the spec and `research.md`.
+- **Links:** the work-item URL. A Figma URL only if one appears in the artifacts.
+- **Testing Steps:** from the acceptance scenarios, grouped by story.
+- **Screenshots:** `- [ ]` items from `smoke-tests-screenshots/`.
+- **Commit messages:** from `git log`.
+- **Repo checklist items** (e.g. coverage, scans): tick them only when the evidence above shows they're done.
+- **No template** (Mockoon): Description, Testing Steps and Work Item only.
+
+## Step 7 — Fixes and wrap-up
+
+- For each 🔴 and 🟡 finding, give a ready-to-paste `/speckit-addition "<what to change and where>"` prompt. Recommend only; don't invoke it.
+- **Ready for PR:** say exactly "All stages passed. You can now run `/speckit-pull-request`."
+- **Not Ready:** list the blockers and stop. Re-run `/speckit-finish` after the fixes.
+- Remind the user to work through section A.
+
+## Rules
+
+- Writes only `<refinementDir>/finish.md`. Never edits code, never commits or pushes, never opens the PR.
+- Never fabricates a result, an ID, a link or a commit. One repo per run.
+
+## Differences from the iOS skill
+
+| iOS `speckit-finish` | Here | Why |
+|---|---|---|
+| Constitution + quality gates of the iOS repo, hard-coded | The profile's quality gates + hub rules | Works for every stack |
+| Asks the user for build/test results | Who runs them comes from the profile: user on iOS, agent on Android and Mockoon | Each repo's own rule |
+| No formal verdict | Verdict = gate 3, written in `finish.md` | Absorbs the former `/speckit.review`; the verdict no longer lives only in chat |
+| Optional `/code-review` | Three stages with the hub's `code-reviewer`, `qa-reviewer` (and `cross-platform-reviewer` for sibling work items) | Reuses the hub's review lenses |
+| Out-of-code categories for iOS only | The profile's `## Out-of-code checklist` + Cross-Stack Dependencies | Android and Mockoon have their own |
+| Writes the study guide | Not yet (optional later phase) | Deferred by decision |
