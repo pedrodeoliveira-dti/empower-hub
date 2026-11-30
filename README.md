@@ -15,7 +15,7 @@ empower/                    # you are here (the hub)
 This README is the practical guide: what exists, when to use it, and how. The rules live in [`CLAUDE.md`](CLAUDE.md) and [`constitution/`](constitution/).
 
 **Contents**
-[Quick start](#quick-start) · [Workflow at a glance](#workflow-at-a-glance) · [Which command do I use?](#which-command-do-i-use) · [Commands](#commands) · [Skills](#skills) · [Agents](#agents) · [Hooks](#hooks) · [Governance](#governance) · [Repository layout](#repository-layout) · [docs/](#docs--when-to-read-each-one) · [Work items](#docspbis-and-docsbugs--where-work-lives) · [Maintenance](#maintenance) · [FAQ](#frequently-asked-questions)
+[Quick start](#quick-start) · [Workflow at a glance](#workflow-at-a-glance) · [Which command do I use?](#which-command-do-i-use) · [Commands](#commands) · [Skills](#skills) · [Agents](#agents) · [Hooks](#hooks) · [Governance](#governance) · [Repository layout](#repository-layout) · [misc/](#misc-and-docsfeatures--when-to-read-each-one) · [Work items](#docspbis-and-docsbugs--where-work-lives) · [Maintenance](#maintenance) · [FAQ](#frequently-asked-questions)
 
 ---
 
@@ -40,12 +40,12 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
         ↓                                                           │ /orchestrate-pbi <id>
 /speckit-specify #<id>               branches + pbi.md + spec.md    │ runs specify → clarify → plan → tasks,
         ↓                                                           │ pausing at the gates, stopping
-/speckit-clarify                     only if questions remain      ─┘ before implementation
+/speckit-clarify                     risk scan; asks what matters  ─┘ before implementation
         ↓
 /speckit-plan                        plan.md (+ research, data model, contracts, quickstart)
-        ⏸ GATE 1 — human approves plan.md
         ↓
-/speckit-checklist                   optional — requirement-quality checklists
+/speckit-checklist                   optional — requirement-quality checklists, before approving
+        ⏸ GATE 1 — human approves plan.md
         ↓
 /speckit-tasks                       tasks.md for the stack repo
         ↓
@@ -61,7 +61,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 /speckit-finish                      mechanical → code review → QA → finish.md
         ⏸ GATE 3 — "Ready for PR" verdict recorded in finish.md
         ↓
-/speckit-pull-request                shows the draft, asks before creating it
+/speckit-pull-request                shows the draft, asks before creating it; hub-files commit hand-off
 ```
 
 - The three gates are the hub's **only** formal human gates ([constitution §6](constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). Chaining commands never skips them.
@@ -121,8 +121,8 @@ The fast path for one work item of one stack.
 ```
 
 1. Runs `/speckit-specify #<id>`: fetches the work item through the Azure DevOps MCP, classifies type and stack (asks if ambiguous), pauses for your confirmation, creates the branch in the hub and the stack repo, writes `pbi.md` + `spec.md`.
-2. Runs `/speckit-clarify` if questions remain, then `/speckit-plan` — **stops at gate 1**.
-3. After approval: `/speckit-checklist` (optional), `/speckit-tasks`, `/speckit-analyze` — **stops at gate 2**.
+2. Runs `/speckit-clarify` (always; it ends in a few lines when nothing is worth asking), then `/speckit-plan` and offers `/speckit-checklist` (optional) — **stops at gate 1**.
+3. After approval: `/speckit-tasks`, `/speckit-analyze` — **stops at gate 2**.
 4. **Stops and asks before implementing.** Only after you confirm does it run `/speckit-implement`; smoke tests, finish and the PR stay your call.
 
 #### `/pull-sprint-pbis` — find PBIs in a sprint
@@ -152,18 +152,18 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 
 | Command | Does | Writes |
 |---|---|---|
-| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`bugfix` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, sourced assumptions, Open Questions) and a quality checklist | `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`): `description/{pbi,spec}.md`, `refinement/checklists/requirements.md` |
-| `/speckit-clarify` *(skill)* | Works on the current branch's work item. Scans coverage, looks in `pbi.md` / hub docs / the stack code before asking, asks up to 5 questions one at a time, folds each answer into the spec, reports drift against Azure DevOps, then offers a `/grill-me` session | `description/spec.md` (Clarifications + affected sections), the quality checklist |
-| `/speckit-plan` *(skill)* | Refuses while the spec has `[NEEDS CLARIFICATION]`. Rules Check against the stack profile's quality gates + hub rules; research grounded in the real code; data model, contracts and quickstart only when they have content; an **Evidence Matrix** for high-risk flows (login/Jumio, ISN ID wallet, geolocation, certificates, worker forms, contract changes); Cross-Stack Dependencies. Starts `Approval Status: Pending` | `refinement/plan.md` (+ `research.md`, `data-model.md`, `contracts/`, `quickstart.md`) |
+| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`bugfix`/`spike` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, Bug Details for bugs, sourced assumptions, Open Questions) and a quality checklist. Refuses while another work item's folder is uncommitted | `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`): `description/{pbi,spec}.md`, `refinement/checklists/requirements.md` |
+| `/speckit-clarify` *(skill)* | Works on the current branch's work item. Scans coverage, looks in `pbi.md` / hub docs / the stack code before asking, asks up to 5 questions one at a time, folds each answer into the spec, reports drift against Azure DevOps, and offers a `/grill-me` session when something high-impact is left | `description/spec.md` (Clarifications + affected sections), the quality checklist |
+| `/speckit-plan` *(skill)* | Refuses while the spec has `[NEEDS CLARIFICATION]`. Rules Check against the stack profile's quality gates + hub rules; research grounded in the real code (for a bug, the root cause first); data model, contracts and quickstart only when they have content; an **Evidence Matrix** for high-risk flows (login/Jumio, ISN ID wallet, geolocation, certificates, worker forms, contract changes); Cross-Stack Dependencies. Starts `Approval Status: Pending` | `refinement/plan.md` (+ `research.md`, `data-model.md`, `contracts/`, `quickstart.md`) |
 | `/speckit-checklist` *(skill)* | *Optional.* "Unit tests for English": checks the requirements are complete, clear and measurable — not that code works | `refinement/checklists/<domain>.md` |
-| `/speckit-tasks` *(skill)* | Refuses unless `plan.md` is `Approved`. Tasks by user story, in the profile's layer order, each code task with its file path, repo skill and a short before/after snippet; test policy and validation commands from the profile. Starts `Approval Status: Pending` | `refinement/tasks.md` |
+| `/speckit-tasks` *(skill)* | Refuses unless `plan.md` is `Approved`. Tasks by user story, in the profile's layer order, each code task with its file path, repo skill and a short before/after snippet (one `Generated by` line when a repo skill generates the code); test policy and validation commands from the profile. Starts `Approval Status: Pending` | `refinement/tasks.md` |
 | `/speckit-analyze` *(skill)* | Read-only consistency check across spec, plan and tasks (coverage, ambiguity, rule violations, Evidence Matrix coverage) | nothing — chat report |
-| `/speckit-implement` *(skill)* | Refuses unless `tasks.md` is `Approved`; only the stack repo, never on a protected branch; delegates to the repo's own skills; stops after every phase for review and a commit message from `/commit-message` — **the user commits**. Builds/tests run by the agent (Android, Mockoon) or reported by the user (iOS) | code in the stack repo; `[X]` in `tasks.md` |
+| `/speckit-implement` *(skill)* | Refuses unless `tasks.md` is `Approved`; only the stack repo, never on a protected branch; delegates to the repo's own skills; does `[HUB]` doc tasks with the Polish phase; stops after every phase for review and a commit message from `/commit-message` — **the user commits**. Builds/tests run by the agent (Android, Mockoon) or reported by the user (iOS) | code in the stack repo; `[X]` in `tasks.md` |
 | `/speckit-converge` *(skill)* | *Recommended* after implement. Reads the stack repo's code against the spec, plan, tasks and rules (a ticked task is not evidence); grades gaps as missing / partial / contradicts / unrequested; after you confirm, appends them as a `Phase N: Convergence` for `/speckit-implement`. Never edits code | a Convergence phase in `tasks.md` (+ Approval Notes line) |
 | `/speckit-smoke-tests` *(skill)* | Derives manual tests from the spec and quickstart; batches from least to most invasive (Mockoon levers and dev menus first, then temporary code marked `SMOKE-TEST-SETUP`, always reverted); you run the app, it records results and snapshots | `refinement/smoke-tests.md`, `smoke-tests-screenshots/` |
 | `/speckit-addition` *(skill)* | Small follow-up change: brief spec-impact check, exact spec/tasks edits for approval, focused implementation | `spec.md`, `tasks.md`, code |
 | `/speckit-finish` *(skill)* | Gate 3. Stage 1 mechanical (profile commands; real results only), Stage 2 code review (`code-reviewer`, profile quality gates), Stage 3 QA (`qa-reviewer`, smoke results, Evidence Matrix). Writes the verdict, an out-of-code checklist and the PR description; fixes become `/speckit-addition` prompts | `refinement/finish.md` |
-| `/speckit-pull-request` *(skill)* | Requires the `Ready for PR` verdict in `finish.md` (warns and records an override otherwise); **shows the draft and asks before** creating it with `gh` (iOS, Android) or `az` (Mockoon). Never pushes or marks it ready | the draft PR |
+| `/speckit-pull-request` *(skill)* | Requires the `Ready for PR` verdict in `finish.md` (warns and records an override otherwise); **shows the draft and asks before** creating it with `gh` (iOS, Android) or `az` (Mockoon). Never pushes or marks it ready. Ends with a ready-to-paste commit for the hub's work item files | the draft PR |
 
 To proceed past a gate without approval, say so explicitly; the override is recorded in the artifact's Approval Notes, never applied silently.
 
@@ -174,8 +174,8 @@ To proceed past a gate without approval, say so explicitly; the override is reco
 | `/validate-workspace` | Read-only: each repo present? branch (flags protected)? clean/dirty? behind upstream? graphify graph present? Verdict READY / WITH WARNINGS / NOT READY. Never fetches, pulls, or checks out |
 | `/quick-fix <repo> "<problem>"` | Fast lane for a broken test, simple build error, or narrow bug in **one** repo. Refuses (and redirects to `/orchestrate-pbi` or `/speckit-specify #<id>`) when it needs acceptance criteria, touches a contract/auth/CI/UI style, or the diff is large. Skips no gate because it uses none; writes no hub files |
 | `/bug-report` | Turns pasted bug context (description, repro, logs, screenshots) into ONE Azure DevOps-ready Bug draft at `docs/bugs/<stack>/drafts/<slug>.md`, status Draft, no invented ID. Does not touch Azure DevOps — publish with `po-work-item-publish` |
-| `/observability-review <repo\|both> [scope]` | Read-only findings on logging/analytics in a diff or area: secrets/tokens in logs, PII masking, payload logging, build-variant exposure, analytics parity, crash reporting. Baseline is `docs/observability.md` |
-| `/sync-context [focus]` | Drift audit. Compares hub files with each other, the decisions ledger, and `docs/` with the real code. Produces a report and **stops**; applies only findings you approve. Never rewrites the constitution or past release notes |
+| `/observability-review <repo\|both> [scope]` | Read-only findings on logging/analytics in a diff or area: secrets/tokens in logs, PII masking, payload logging, build-variant exposure, analytics parity, crash reporting. Baseline is `misc/observability.md` |
+| `/sync-context [focus]` | Drift audit. Compares hub files with each other, the decisions ledger, and `misc/` + `docs/` with the real code. Produces a report and **stops**; applies only findings you approve. Never rewrites the constitution or past release notes |
 
 ---
 
@@ -263,22 +263,22 @@ The one-repo hook still keeps any single session out of the other app's repo.
 
 ## Governance
 
-Each rule has **one owning file**; everything else links to it (see [`docs/lean-artifact-policy.md`](docs/lean-artifact-policy.md)).
+Each rule has **one owning file**; everything else links to it (see [`misc/lean-artifact-policy.md`](misc/lean-artifact-policy.md)).
 
 | Topic | Owner |
 |---|---|
 | Hard rules, boundaries, the 3 gates, contract/security/platform rules, amendment | [`constitution/EMPOWER-HUB-CONSTITUTION.md`](constitution/EMPOWER-HUB-CONSTITUTION.md) (§1–§12) |
 | The *why*: 8 engineering principles | [`constitution/ENGINEERING-PRINCIPLES.md`](constitution/ENGINEERING-PRINCIPLES.md) |
-| Current decisions at a glance (index only) | [`docs/governance/current-hub-decisions.md`](docs/governance/current-hub-decisions.md) |
-| File-count limits, artifact minimalism, Lean Mode | [`docs/lean-artifact-policy.md`](docs/lean-artifact-policy.md) |
-| Cross-repo architecture decisions | [`decisions/adr/`](decisions/adr/README.md) (use `ADR-Template.md`; never edit history — supersede) |
-| New capability log | [`docs/release-notes.md`](docs/release-notes.md) |
+| Current decisions at a glance (index only) | [`constitution/current-hub-decisions.md`](constitution/current-hub-decisions.md) |
+| File-count limits, artifact minimalism, Lean Mode | [`misc/lean-artifact-policy.md`](misc/lean-artifact-policy.md) |
+| Cross-repo architecture decisions | [`misc/adr/`](misc/adr/README.md) (use `ADR-Template.md`; never edit history — supersede) |
+| New capability log | [`misc/release-notes.md`](misc/release-notes.md) |
 
 **Hard rules in short** (full text in the constitution): no product code in the hub; no deploy; no commit/push/PR as a workflow side effect; no CI/CD, signing, infra, or secrets changes; artifacts in English; unknowns go to Open Questions, never guessed; product code never references the hub; never log passwords, OTPs, tokens, auth headers, payment data, secrets, or sensitive PII.
 
 **Lean by default:** up to 2 files without asking, 2–5 with a short plan, more than 5 stop and phase it. Lean Mode phrases you can use on any command: *"Run this in lean mode…"*, *"Proposal only. Do not edit files yet."*, *"Apply only the approved minimal changes."*
 
-**Release notes:** adding a command, agent, skill, workflow, or major capability? Add a row to `docs/release-notes.md` (Date, Functionality, Created By, Documentation link) in the same change. Skip typo/wording edits.
+**Release notes:** adding a command, agent, skill, workflow, or major capability? Add a row to `misc/release-notes.md` (Date, Functionality, Created By, Documentation link) in the same change. Skip typo/wording edits.
 
 ---
 
@@ -289,12 +289,13 @@ empower/
 ├── CLAUDE.md                     entry point for Claude (pointers, not restatements)
 ├── README.md                     this guide
 ├── workspace.config.json         repo paths (single source of truth)
-├── constitution/                 EMPOWER-HUB-CONSTITUTION.md, ENGINEERING-PRINCIPLES.md
-├── decisions/adr/                ADR README + ADR-Template.md
-├── docs/                         product & cross-platform reference (see below)
-│   ├── governance/               current-hub-decisions.md
-│   ├── features/                 one page per product feature
-│   └── hub-gap-analysis.md       comparison with the Potbelly hub + what was adopted
+├── constitution/                 EMPOWER-HUB-CONSTITUTION.md, ENGINEERING-PRINCIPLES.md, current-hub-decisions.md
+├── misc/                         product & cross-platform reference, lean policy, release notes (see below)
+│   └── adr/                      ADR README + ADR-Template.md
+├── docs/
+│   ├── pbis/, bugs/              one folder per work item (see below)
+│   ├── governance/<stack>/       speckit-profile.md, current-state.md, constitution.md (iOS)
+│   └── features/                 one page per product feature
 ├── specs/                        legacy layout (po/ drafts); work items now live in docs/pbis/ and docs/bugs/
 ├── .claude/
 │   ├── commands/                 validate-workspace, sync-context, quick-fix, bug-report, observability-review
@@ -307,7 +308,7 @@ empower/
 └── repos/                        Mockoon/, MyIsn.Android/, MyIsn.iOS/ — child repos (not tracked here)
 ```
 
-## docs/ — when to read each one
+## misc/ and docs/features — when to read each one
 
 | File | Read it when… |
 |---|---|
@@ -317,9 +318,9 @@ empower/
 | `api-contracts.md` | The change touches a third-party or mock-backend contract |
 | `observability.md` | The change adds/alters logs, analytics events, or any PII field |
 | `style-guide.md` | **Any** UI-visible change in Android or iOS — colors, typography, spacing, components, icons, logos |
-| `features/*.md` | You need a feature's behavior (login/onboarding, visits, courses/LMS, ISN ID wallet, hazard assistant, quick check, toolbox talks, and more — index in `features/README.md`) |
+| `docs/features/*.md` | You need a feature's behavior (login/onboarding, visits, courses/LMS, ISN ID wallet, hazard assistant, quick check, toolbox talks, and more — index in `docs/features/README.md`) |
 | `lean-artifact-policy.md` | Before creating or updating more than 2 files here |
-| `governance/current-hub-decisions.md` | You want the current rules at a glance |
+| `constitution/current-hub-decisions.md` | You want the current rules at a glance |
 | `release-notes.md` | You add a new command/agent/skill/capability |
 | `improvements.md` | You have an idea to improve the hub |
 | `hub-gap-analysis.md` | You want to know what was adopted from the Potbelly hub and what was left out |
@@ -381,4 +382,4 @@ Never. Code is written only in the child repo, via `/speckit-implement`, `/speck
 It loosens the filter (e.g. drops a keyword) before reporting zero results, and says it did.
 
 **Where do I put an idea for improving the hub?**
-`docs/improvements.md`.
+`misc/improvements.md`.

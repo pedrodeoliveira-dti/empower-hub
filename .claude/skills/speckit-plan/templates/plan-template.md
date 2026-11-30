@@ -10,7 +10,7 @@
 
 ## Summary
 
-[Primary requirement from the spec + the technical approach chosen in research.md, in a few sentences.]
+[Primary requirement from the spec + the technical approach chosen in research.md, in a few sentences. Bug: the verified root cause (research.md) and the fix.]
 
 ## Technical Context
 

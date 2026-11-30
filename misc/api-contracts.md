@@ -2,7 +2,7 @@
 
 **Real API documentation:** the ISN Stoplight project — <https://isnetworld.stoplight.io/docs/isn-empower/docs/empower/project-empower-apis>. It is the authoritative contract for the real backend; requires ISN access and is not readable by Claude from this hub (no Stoplight connector), so paste the relevant endpoint spec into the session when a task depends on it.
 
-**Mocked routes:** `repos/Mockoon/mockoon-configs/` — this repo has no app code, only Mockoon mock-server environment exports. Real backend hostnames were not discoverable from either client repo (they come from remote config at runtime — see `docs/architecture.md`), so Mockoon's routes are the most concrete *in-workspace* contract, but they can drift from Stoplight — Stoplight wins on conflict.
+**Mocked routes:** `repos/Mockoon/mockoon-configs/` — this repo has no app code, only Mockoon mock-server environment exports. Real backend hostnames were not discoverable from either client repo (they come from remote config at runtime — see `misc/architecture.md`), so Mockoon's routes are the most concrete *in-workspace* contract, but they can drift from Stoplight — Stoplight wins on conflict.
 
 ## Running against Mockoon
 
@@ -45,7 +45,7 @@ This is the environment both `MyIsn.Android` (`IsnService.kt`, 118 endpoints) an
 | Notifications (v1/v2) | `GET /v2/notifications`, `POST /v2/notifications/acknowledgments`, `POST /notifications/push-registrations`, `POST /notifications/{id}` | Android, iOS |
 | Documents (v1) | `GET/PATCH/DELETE /documents/{id}`, `POST /documents`, `GET /documents/images/{id}` | Android, iOS |
 | Folders | `GET/POST/PATCH/DELETE /folders`, `/folders/{id}` | Android, iOS |
-| Bookmarks (v2) | `GET/POST/DELETE /v2/bookmarks` | Android confirmed; iOS not confirmed in Step 1 (see `docs/cross-platform-flows.md`) |
+| Bookmarks (v2) | `GET/POST/DELETE /v2/bookmarks` | Android confirmed; iOS not confirmed in Step 1 (see `misc/cross-platform-flows.md`) |
 | Wallet | `POST/PUT /v2/wallets/apple-passes/isn-id-cards` | **iOS only, confirmed.** Android calls `wallets/google-passes/isn-id-cards` for the same feature (Google Wallet) — **no matching Mockoon route found for the Android path.** This is a real local-dev gap: add a `google-passes` route to `empower/empower.json` if Android needs to mock this flow locally. |
 | WorkReadyProfile (v1) | `GET/POST/DELETE /work-ready-profile/*` (job-titles, skills, experiences) | Not independently confirmed against either app's endpoint list — worth verifying |
 | Emergency Notifications | `GET /emergency/active`, `POST /emergency/{id}/status` | Not independently confirmed against either app's endpoint list — worth verifying |

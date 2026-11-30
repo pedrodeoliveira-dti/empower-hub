@@ -12,7 +12,7 @@ You are the **refactor planner** for the Empower hub. Given a refactoring goal i
 1. [`.claude/skills/safe-refactoring/SKILL.md`](../skills/safe-refactoring/SKILL.md) — the rules every step of your plan must satisfy.
 2. The target repo's own `CLAUDE.md` / `AGENTS.md` and docs — its architecture and lint rules override generic advice ([`ENGINEERING-PRINCIPLES.md`](../../constitution/ENGINEERING-PRINCIPLES.md) Principle 6). Resolve its path from `workspace.config.json` and confirm it is cloned.
 3. If `<repo>/graphify-out/graph.json` exists, use `graphify query` / `graphify path` to find callers and dependents before reading source.
-4. The existing tests around the code, and `docs/api-contracts.md` if networking is involved.
+4. The existing tests around the code, and `misc/api-contracts.md` if networking is involved.
 
 ## What to establish before planning
 

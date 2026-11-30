@@ -71,7 +71,8 @@ The repo's own documentation wins over the profile on conflict (constitution §4
 ## Step 1 — Preflight the hub (nothing is fetched or created yet)
 
 1. Resolve the hub's default branch: `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`). Today that is `main`.
-2. The current branch must be that default branch, and `git status --porcelain --untracked-files=no` must be empty. Otherwise stop and tell the user. List untracked files as a warning only, since they follow the user onto the new branch.
+2. The current branch must be that default branch, and `git status --porcelain --untracked-files=no` must be empty. Otherwise stop and tell the user.
+3. **Untracked files:** an untracked work item folder (`<pbiRoot>/*/ADO-*/` or `<bugRoot>/*/ADO-*/`) belongs to another work item and would follow the user onto the new branch. Stop and ask the user to commit it on its own branch first (the hand-off at the end of `/speckit-pull-request`). Any other untracked file is a warning only.
 
 ## Step 2 — Fetch the work item (Azure DevOps MCP, read-only)
 
@@ -192,6 +193,7 @@ Start from [`templates/spec-template.md`](templates/spec-template.md) and fill i
 - **Never guess** (constitution §5). An assumption is allowed only with a source: `[Source: ADO-<id> — <field | comment by <name>, <date> | Rev <n>>]`. Everything unsourced becomes either:
   - `[NEEDS CLARIFICATION: …]`, at most 3, and only where the answer changes scope, security/privacy or UX, in that priority; or
   - an entry under **Open Questions**.
+- **Bug Details** (`Bug` only; remove the section otherwise): current and expected behavior, repro steps and environment, from `pbi.md`'s Repro Steps / System Info. A missing piece (e.g. no repro steps) goes to Open Questions.
 - **Third-Party Contract Impact**: fill it only when the work item touches an API or Mockoon route. Name the consumers and say whether the change is additive or breaking (constitution §9).
 
 ## Step 9 — Quality check: `<refinementDir>/checklists/requirements.md`

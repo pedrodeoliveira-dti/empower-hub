@@ -10,7 +10,7 @@ symbols:
   - name: "observability-review"
     kind: command
     path: .claude/commands/observability-review.md
-    description: "Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against docs/observability.md — PII masking, analytics parity, no sec"
+    description: "Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against misc/observability.md — PII masking, analytics parity, no sec"
   - name: "quick-fix"
     kind: command
     path: .claude/commands/quick-fix.md

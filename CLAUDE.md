@@ -15,11 +15,11 @@ empower/
 Read `constitution/EMPOWER-HUB-CONSTITUTION.md` and
 `constitution/ENGINEERING-PRINCIPLES.md` before doing substantive work here — they are the governing rules and the why behind every `speckit-*` skill and agent in this repository.
 
-**Lean Artifact Policy**: This hub is lean by default. Prefer fewer files, shorter files, less duplication, and proposal-before-bulk-editing. Ask before creating or updating more than 2 files unless the user explicitly requested a broad update. See `docs/lean-artifact-policy.md`.
+**Lean Artifact Policy**: This hub is lean by default. Prefer fewer files, shorter files, less duplication, and proposal-before-bulk-editing. Ask before creating or updating more than 2 files unless the user explicitly requested a broad update. See `misc/lean-artifact-policy.md`.
 
-**Artifact Minimalism**: One primary artifact per workflow step by default; a second file only when the policy's criteria are met. Current governance decisions at a glance: `docs/governance/current-hub-decisions.md`.
+**Artifact Minimalism**: One primary artifact per workflow step by default; a second file only when the policy's criteria are met. Current governance decisions at a glance: `constitution/current-hub-decisions.md`.
 
-**Hub Release Notes**: Whenever a new hub command, agent, skill, workflow, or major capability is created, update `docs/release-notes.md` in the same change — Date, Functionality, Created By, and a Documentation link. Skip it for typo fixes or wording-only edits.
+**Hub Release Notes**: Whenever a new hub command, agent, skill, workflow, or major capability is created, update `misc/release-notes.md` in the same change — Date, Functionality, Created By, and a Documentation link. Skip it for typo fixes or wording-only edits.
 
 ## Workspace Rules
 
@@ -37,9 +37,9 @@ For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same 
 1. `/orchestrate-feature` — cross-platform impact analysis (read-only)
 2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`)
 3. `/speckit-clarify` — resolve ambiguity in the spec (offers `/grill-me` for a deeper session)
-4. `/speckit-plan` — research, design artifacts and `plan.md` for the work item's stack
+4. `/speckit-plan` — research (for a bug, the root cause verified in code), design artifacts and `plan.md` for the work item's stack
+   - `/speckit-checklist` (optional) — requirement-quality checklists, run before approving the plan
         ⏸ human gate — approve `plan.md` before `/speckit-tasks`
-   - `/speckit-checklist` (optional) — requirement-quality checklists
 5. `/speckit-tasks` — executable tasks for the stack repo
    - `/speckit-analyze` (recommended) — read-only spec/plan/tasks consistency check
         ⏸ human gate — approve `tasks.md` before `/speckit-implement`
@@ -48,7 +48,7 @@ For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same 
 7. `/speckit-smoke-tests` — plan and drive manual smoke tests; `/speckit-addition` for each fix
 8. `/speckit-finish` — mechanical checks + code review + QA, written to `finish.md`
         ⏸ human gate — a `Ready for PR` verdict before `/speckit-pull-request`
-9. `/speckit-pull-request` — create the draft PR after confirmation
+9. `/speckit-pull-request` — create the draft PR after confirmation, then hand off the commit of the hub's work item files (the user commits and merges the hub branch)
 
 Everything stack-specific (rules, commands, repo skills, conventions) comes from `docs/governance/<stack>/speckit-profile.md`.
 
@@ -61,13 +61,13 @@ Specs, plans, tasks, and PR evidence for a work item live **once, in this hub** 
 
 Before any non-trivial analysis or change, read what's relevant:
 
-- `docs/product-overview.md` — product (brands, users, journeys)
-- `docs/architecture.md` — cross-platform architecture
-- `docs/cross-platform-flows.md` — per-journey platform behaviors and third-party deps
-- `docs/api-contracts.md` — third-party contracts and breaking changes
-- `docs/observability.md` — logging/analytics conventions
-- `docs/style-guide.md` — design system (colors, typography, spacing, components). **Mandatory** before UI changes.
-- `docs/lean-artifact-policy.md` — file-count limits and artifact-minimalism rules for this hub
+- `misc/product-overview.md` — product (brands, users, journeys)
+- `misc/architecture.md` — cross-platform architecture
+- `misc/cross-platform-flows.md` — per-journey platform behaviors and third-party deps
+- `misc/api-contracts.md` — third-party contracts and breaking changes
+- `misc/observability.md` — logging/analytics conventions
+- `misc/style-guide.md` — design system (colors, typography, spacing, components). **Mandatory** before UI changes.
+- `misc/lean-artifact-policy.md` — file-count limits and artifact-minimalism rules for this hub
 - `README.md` — practical walkthrough of commands/agents/skills
 
 ## Code Exploration in Product Repos
@@ -86,10 +86,12 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 
 | Path | Purpose |
 |---|---|
-| `constitution/` | Governing rules and principles |
-| `docs/` | Product and cross-platform reference material |
-| `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md`; stack profiles in `docs/governance/<stack>/` |
-| `decisions/adr/` | Architecture Decision Records for cross-repo decisions |
+| `constitution/` | Governing rules and principles, and the decisions ledger (`current-hub-decisions.md`) |
+| `misc/` | Product and cross-platform reference material (the Sources of Truth above), lean policy, release notes |
+| `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
+| `docs/governance/<stack>/` | Per-stack Spec Kit profile, current-state baseline, and constitution (iOS) |
+| `docs/features/` | One page per product feature |
+| `misc/adr/` | Architecture Decision Records for cross-repo decisions |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |
 | `.claude/commands/` | Utility slash commands (`/validate-workspace`, `/sync-context`, `/quick-fix`, `/bug-report`, `/observability-review`) |
 | `.claude/agents/` | Specialized sub-agents |

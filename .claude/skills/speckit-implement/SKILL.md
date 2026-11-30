@@ -21,7 +21,7 @@ This is the step that writes product code, only in the work item's stack repo, a
 
 ## Step 1 — Repo and branch
 
-- The repo is the work item's stack repo. Never write to any other repo in this run; one product repo per session (constitution §11, enforced by the hub's hook for the two apps).
+- The repo is the work item's stack repo. Never write to any other product repo in this run; one product repo per session (constitution §11, enforced by the hub's hook for the two apps). In the hub, write only `tasks.md` and the files that `[HUB]` tasks name.
 - Run `git -C <repo> branch --show-current` and `git -C <repo> status --porcelain`.
   - **Protected branch** (`main`, `master`, `develop`, `dev`): refuse (constitution §4).
   - **Expected branch:** the same name as the hub branch, created by `/speckit-specify`.
@@ -32,7 +32,7 @@ This is the step that writes product code, only in the work item's stack repo, a
 ## Step 2 — Checklist gate
 
 If `<refinementDir>/checklists/` exists:
-1. Count the items in every file (`- [ ]`, `- [x]`, `- [X]`) and show a table: `| Checklist | Total | Checked | Unchecked | Status |`. This gate only reads the boxes. Never change a checklist marker; the boxes belong to the reviewer (see `speckit-checklist`).
+1. Count the items in every file (`- [ ]`, `- [x]`, `- [X]`) and show a table: `| Checklist | Owner | Total | Checked | Unchecked | Status |`. `requirements.md` is the spec-quality checklist that `/speckit-specify` and `/speckit-clarify` maintain (owner: agent); every other file belongs to the reviewer (see `speckit-checklist`). This gate only reads the boxes and never changes a marker.
 2. If any item is unchecked, stop and ask: "Some checklists have unchecked items. Proceed with implementation anyway?"
    - "No" halts.
    - "Yes" is recorded in `tasks.md`'s Approval Notes.
@@ -40,7 +40,7 @@ If `<refinementDir>/checklists/` exists:
 ## Step 3 — Load the context
 
 - **Required:** `tasks.md` and `plan.md`.
-- **When present:** `research.md`, `data-model.md`, `contracts/`, `quickstart.md`.
+- **Per phase, not up front:** the parts of `research.md`, `data-model.md`, `contracts/` and `quickstart.md` that the current phase's tasks cite or whose files they touch. Loading them all for the whole run fills the context in the longest session of the flow.
 - **The whole profile.** Also read its `## Rule sources` that match the files the tasks touch; for UI work that includes the hub's `misc/style-guide.md`.
 - **The stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): code written here never breaks a principle or Hard Constraint. A task that would is reported, not implemented around.
 - **The profile's `## Agent protocol`:** follow it in the repo, e.g. continue or create its `.ai-logs/` entry through shell redirection.
@@ -57,6 +57,7 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 - **Figma:** when the profile's `figma-ui` skill is mandatory for a view with a Figma spec, invoke it before writing that view; ask for the URL if it isn't in the artifacts.
 - **Strings:** user-facing text follows the profile's `## Localization`; never hardcode it.
 - **No hub references:** product code never references the hub — no comment, string, test name or doc pointing at `.claude`, `docs/pbis`, specs or tasks (constitution §4).
+- **`[HUB]` tasks** (the `## Hub updates` section) run with the Polish phase: edit only the `misc/` file the task names, from the plan's contract or flow change. They are not part of the product repo's commit message; they're committed with the hub's work item files (`/speckit-pull-request` hand-off).
 - **Progress:** mark each finished task `[X]` in the hub's `tasks.md`.
 - **Failures:** if a non-parallel task fails, stop and report. If a `[P]` task fails, continue with the others and report it.
 - **Plan turns out wrong:** stop and report. Don't improvise a different approach; the fix is `/speckit-plan` (and `/speckit-tasks`) or `/speckit-addition`.
@@ -85,7 +86,7 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 
 ## Rules
 
-- One repo, the stack's. Never on a protected branch. Never commit, push or deploy.
+- One product repo, the stack's (plus `tasks.md` and `[HUB]` files in the hub). Never on a protected branch. Never commit, push or deploy.
 - Never reports a check as passed unless it ran, or the user reported it (constitution §5).
 - Never edits CI/CD, signing, secrets or release configuration (constitution §5).
 

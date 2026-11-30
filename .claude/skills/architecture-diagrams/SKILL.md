@@ -14,7 +14,7 @@ The hub holds no product code, so a diagram here shows **flow and impact** at th
 - `/speckit-finish` or `/speckit-pull-request` needs to show what actually changed in the repo, compared with `plan.md`, inside `finish.md`.
 - A failure, retry or fallback path is clearer as a diagram than as a paragraph.
 
-Do not add a diagram by default. One that restates a short paragraph is clutter; the [lean policy](../../../docs/lean-artifact-policy.md) applies. Embed it in the existing artifact as a fenced `mermaid` block instead of creating a new file.
+Do not add a diagram by default. One that restates a short paragraph is clutter; the [lean policy](../../../misc/lean-artifact-policy.md) applies. Embed it in the existing artifact as a fenced `mermaid` block instead of creating a new file.
 
 ## Pick the type
 
@@ -28,7 +28,7 @@ Do not add a diagram by default. One that restates a short paragraph is clutter;
 ## Rules
 
 1. One diagram, one question. Split rather than overload.
-2. Participants are real: `Android`, `iOS`, `Mockoon`, and named third-party services from `docs/cross-platform-flows.md` and `docs/api-contracts.md`. Do not invent services, endpoints or components; unknowns go in an Open Question, not into the diagram.
+2. Participants are real: `Android`, `iOS`, `Mockoon`, and named third-party services from `misc/cross-platform-flows.md` and `misc/api-contracts.md`. Do not invent services, endpoints or components; unknowns go in an Open Question, not into the diagram.
 3. Label edges with the action or contract, not code symbols. Mark platform-specific steps (for example `Android only`).
 4. Show impact by status: mark each repo as `Required`, `Possible` or `None`, consistent with the impact analysis in the artifact.
 5. Keep it small: roughly 12 nodes or fewer, short labels, no colors needed.

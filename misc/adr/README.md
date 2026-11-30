@@ -10,7 +10,7 @@ Typically produced during `/speckit-plan`, but any stage may produce one. Candid
 
 ## Naming
 
-`decisions/adr/<NNNN>-<slug>.md` — zero-padded sequence in creation order, never reused (even if later superseded or rejected). Start from [`ADR-Template.md`](ADR-Template.md).
+`misc/adr/<NNNN>-<slug>.md` — zero-padded sequence in creation order, never reused (even if later superseded or rejected). Start from [`ADR-Template.md`](ADR-Template.md).
 
 ## Rule: never edit history
 

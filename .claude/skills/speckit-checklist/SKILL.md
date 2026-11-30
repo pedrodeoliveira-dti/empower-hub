@@ -15,7 +15,9 @@ Ported from the `speckit-checklist` skill in `MyIsn.iOS` (spec-kit 0.5.0; a loca
 
 If the spec is code written in English, the checklist is its unit-test suite.
 
-**The reviewer owns the boxes.** `[x]` means a reviewer judged that the requirement meets the criterion. It never means the work is done. This skill writes every item unchecked and never ticks one. An agent evaluates items only when the reviewer asks it to.
+**The reviewer owns the boxes.** `[x]` means a reviewer judged that the requirement meets the criterion. It never means the work is done. This skill writes every item unchecked and never ticks one. An agent evaluates items only when the reviewer asks it to. The one exception in `checklists/` is `requirements.md`, the spec-quality checklist that `/speckit-specify` writes and ticks and `/speckit-clarify` re-ticks; this skill never touches it.
+
+**Best run before approving `plan.md`**, so the reviewer approves the plan with the checklist in hand. Run after approval, a gap it surfaces sends the plan back to Pending.
 
 ## Step 1 — Locate and load
 
@@ -86,7 +88,8 @@ Name the file after the focus, e.g. `security.md`, `offline.md`, `accessibility.
 - The focus areas, depth and audience.
 - Next steps:
   1. Work through the unchecked items by editing the spec or plan; `/speckit-clarify` helps.
-  2. `/speckit-tasks`.
+  2. Approve `plan.md` (gate 1), if it isn't yet.
+  3. `/speckit-tasks`.
 - `/speckit-implement` stops while any checklist has unchecked items, unless the user explicitly proceeds.
 
 ## Rules

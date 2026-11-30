@@ -12,11 +12,11 @@ You are a senior product-level technical orchestrator for this multi-repository 
 Read, in this order, whatever exists:
 
 1. `workspace.config.json`
-3. `docs/product-overview.md`
-4. `docs/architecture.md`
-5. `docs/cross-platform-flows.md`
-6. `docs/api-contracts.md`
-7. `docs/observability.md`
+3. `misc/product-overview.md`
+4. `misc/architecture.md`
+5. `misc/cross-platform-flows.md`
+6. `misc/api-contracts.md`
+7. `misc/observability.md`
 8. Repo-specific `CLAUDE.md`
 
 Before analyzing any repo, resolve its path from `workspace.config.json` and confirm it's actually present with `ls <path>`. If a repo isn't present, say so explicitly instead of writing speculative analysis about it.
@@ -33,7 +33,7 @@ Classify each repo as **No impact / Possible impact / Required impact**, with a 
 
 ### 3. Third-party contract impact
 
-Check `docs/api-contracts.md`'s provider table for the providers this product actually integrates with. Does this change touch one of them? If so, does it require a change on both clients or just one, and does the Mockoon mock need a matching route added/updated? Flag anything that looks like a breaking third-party contract change.
+Check `misc/api-contracts.md`'s provider table for the providers this product actually integrates with. Does this change touch one of them? If so, does it require a change on both clients or just one, and does the Mockoon mock need a matching route added/updated? Flag anything that looks like a breaking third-party contract change.
 
 ### 4. Data / state impact
 
@@ -41,7 +41,7 @@ Auth/session state, local storage/`SharedPreferences` (Android) equivalents, fea
 
 ### 5. Observability impact
 
-New logs, new analytics events, new PII-carrying fields — cross-check against `docs/observability.md`'s masking rules on both platforms. Never propose logging secrets, tokens, authorization headers, payment data, or PII.
+New logs, new analytics events, new PII-carrying fields — cross-check against `misc/observability.md`'s masking rules on both platforms. Never propose logging secrets, tokens, authorization headers, payment data, or PII.
 
 ### 6. Testing strategy
 

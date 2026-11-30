@@ -22,17 +22,17 @@ project:
 governance:
   constitution: constitution/EMPOWER-HUB-CONSTITUTION.md
   principles: constitution/ENGINEERING-PRINCIPLES.md
-  decisions_ledger: docs/governance/current-hub-decisions.md
-  lean_policy: docs/lean-artifact-policy.md
-  adrs: decisions/adr/README.md
+  decisions_ledger: constitution/current-hub-decisions.md
+  lean_policy: misc/lean-artifact-policy.md
+  adrs: misc/adr/README.md
 
 reference_docs:
-  - docs/product-overview.md
-  - docs/architecture.md
-  - docs/cross-platform-flows.md
-  - docs/api-contracts.md
-  - docs/observability.md
-  - docs/style-guide.md
+  - misc/product-overview.md
+  - misc/architecture.md
+  - misc/cross-platform-flows.md
+  - misc/api-contracts.md
+  - misc/observability.md
+  - misc/style-guide.md
 
 indexes:
   symbols: .ai/symbols.yaml   # commands, agents, skills, governance files

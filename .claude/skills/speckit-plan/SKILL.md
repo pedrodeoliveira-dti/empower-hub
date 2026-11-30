@@ -14,7 +14,7 @@ Ported from the `speckit-plan` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, un
 ## Step 1 — Locate and load
 
 1. Locate the work item folder, `<stack>`, repo and profile as in the [`speckit-specify` folder contract](../speckit-specify/SKILL.md#folder-contract-shared-with-the-later-spec-kit-skills). Read the profile in full.
-2. Read `<descriptionDir>/spec.md` (including `## Clarifications`), `<descriptionDir>/pbi.md`, `<refinementDir>/checklists/requirements.md`, and any plan artifacts already in `<refinementDir>/`.
+2. Read `<descriptionDir>/spec.md` (including `## Clarifications`), `<refinementDir>/checklists/requirements.md`, and any plan artifacts already in `<refinementDir>/`. Open `<descriptionDir>/pbi.md` only to look something up (a sourced comment, a field the spec cites): the spec already carries what it says, and its revision history is long.
 3. Confirm the stack repo with `ls`. If it isn't on the work item's branch, warn: you'll read code from another branch. Reading stays read-only either way.
 4. The optional argument is technical direction from the user. Treat it as input with the source `user, <date>`; it never overrides a quality gate.
 
@@ -47,9 +47,10 @@ Fill the template's Technical Context from the profile (`## Identity`, `## Archi
    - Use graphify first when `<repo>/graphify-out/graph.json` exists, per `CLAUDE.md`.
    - Then use the `current-state-analyzer` agent; for independent questions, read-only `Explore` agents in parallel.
    - Every fact carries `file:line`.
-2. Add one section per decision: `## R<n> — <decision> (FR-###, SC-###)`, with **Decision**, **Rationale**, **Alternatives considered** and **Source**.
-3. Resolve each Technical Context unknown here, or move it to Risks.
-4. Quote short excerpts only, never whole files (§4).
+2. **Bug only** (the work item is under `<bugRoot>`): next, `## Root cause (verified in code, <date>)`. Trace the spec's Bug Details repro steps to the defect, with `file:line` for each link in the chain. If reading the code can't confirm it, say so and carry it to Risks; never guess a root cause.
+3. Add one section per decision: `## R<n> — <decision> (FR-###, SC-###)`, with **Decision**, **Rationale**, **Alternatives considered** and **Source**.
+4. Resolve each Technical Context unknown here, or move it to Risks.
+5. Quote short excerpts only, never whole files (§4).
 
 ## Step 6 — Phase 1: design artifacts
 
@@ -77,6 +78,7 @@ After the design, re-run the Rules Check and record the post-design result.
 
 Use [`templates/plan-template.md`](templates/plan-template.md). Keep section order; remove optional sections that don't apply.
 
+- **Summary**: for a bug, the verified root cause (from `research.md`) and the fix in one or two sentences each.
 - **Project Structure**: the work item artifacts actually written, then the real source paths to create or modify, grouped by module and marked new or modified.
 - **Implementation Sequence**: phases in the profile's layer order, each mapped to the FR/SC it delivers.
 - **Third-Party Contract Changes**: say "None" when nothing changes. A breaking change is flagged explicitly and needs the user's confirmation (constitution §7, §9).
@@ -89,7 +91,7 @@ Use [`templates/plan-template.md`](templates/plan-template.md). Keep section ord
 - Files written or updated, and the Approval Status.
 - Rules Check summary (pre and post design), whether an Evidence Matrix was needed, and the open risks.
 - Ask the user to review and approve `plan.md`. They edit the Approval block, or approve explicitly in chat.
-- Next step: `/speckit-checklist` (optional, requirement-quality checklists), then `/speckit-tasks` once the plan is Approved.
+- Next step: `/speckit-checklist` (optional) **before** approving, so the plan is approved with the checklist in hand instead of reset to Pending afterwards; then `/speckit-tasks` once the plan is Approved.
 
 ## Rules
 

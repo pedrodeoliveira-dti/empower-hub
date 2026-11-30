@@ -11,18 +11,18 @@ Real paths live in `workspace.config.json` at this hub's root — read `repos.<r
 
 ## Core rule
 
-Before implementing or analyzing a change, identify which repos are actually affected. Don't assume something without checking `docs/cross-platform-flows.md` and `docs/api-contracts.md` for that journey.
+Before implementing or analyzing a change, identify which repos are actually affected. Don't assume something without checking `misc/cross-platform-flows.md` and `misc/api-contracts.md` for that journey.
 
 ## Cross-platform checklist
 
 For any change, check:
 - Third-party contract (Olo, Loyalty provider, Auth0, Braze, DoorDash, POS)
 - Auth/session, basket/checkout, loyalty, and payment state
-- Analytics events and PII-carrying fields (see `docs/observability.md`)
+- Analytics events and PII-carrying fields (see `misc/observability.md`)
 - Brand scope — does this apply to all four brands or a subset?
 - Tests, per platform
 - Rollout/implementation order
-- UI-visible changes: conformance to `docs/style-guide.md` per brand
+- UI-visible changes: conformance to `misc/style-guide.md` per brand
 
 ## Third-party contract rules
 
@@ -31,7 +31,7 @@ For any change, check:
 
 ## Observability rules
 
-Never log secrets, tokens, authorization headers, payment data, or PII, on either platform. Reference `docs/observability.md` for the concrete masking rules that exist today.
+Never log secrets, tokens, authorization headers, payment data, or PII, on either platform. Reference `misc/observability.md` for the concrete masking rules that exist today.
 
 ## Implementation rule
 

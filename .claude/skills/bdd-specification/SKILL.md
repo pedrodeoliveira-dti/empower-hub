@@ -46,7 +46,7 @@ Avoid class names, endpoints paths, view IDs, database fields, or framework term
 
 ## 6. Cover what usually gets missed
 
-For each feature, ask whether it needs a scenario for: no network / timeout, expired session, empty list, permission denied (camera, location, notifications), first launch vs. returning user, older installed app version against a changed contract, and per-brand or per-user-type differences (see `docs/product-overview.md`).
+For each feature, ask whether it needs a scenario for: no network / timeout, expired session, empty list, permission denied (camera, location, notifications), first launch vs. returning user, older installed app version against a changed contract, and per-brand or per-user-type differences (see `misc/product-overview.md`).
 
 ## 7. Cross-platform wording
 

@@ -23,7 +23,7 @@ If the user says they are skipping clarification (e.g. a spike), allow it, but w
 
 ## Step 2 — Coverage scan
 
-Mark each category **Clear**, **Partial** or **Missing**. Keep the map internal unless no questions will be asked. Remaining `[NEEDS CLARIFICATION]` markers and existing Open Questions are candidates first.
+Mark each category **Clear**, **Partial** or **Missing**. Keep the map internal; the report shows it. Remaining `[NEEDS CLARIFICATION]` markers and existing Open Questions are candidates first.
 
 | Category | Look for |
 |---|---|
@@ -62,6 +62,7 @@ Never ask the user a fact the code or the work item already answers.
 - Rank by impact × uncertainty, with the focus argument raising matching categories. Prefer one question on an unresolved high-impact area (e.g. security) over two low-impact ones.
 - Each question must be answerable with either 2–5 mutually exclusive options, or a short answer of at most 5 words.
 - Never show the queue in advance.
+- **Empty queue:** nothing is worth asking. Skip Steps 5–7 and 9, write nothing, and report in a few lines: "No critical ambiguities worth asking: ready for `/speckit-plan`", the coverage counts (Clear / Partial / Missing), and any low-impact Partial or Missing category by name.
 
 ## Step 5 — Ask, one question at a time
 
@@ -128,12 +129,8 @@ Never edit `pbi.md` and never write to Azure DevOps. If an answer contradicts th
 
 ## Step 9 — Offer a deeper session
 
-End with `AskUserQuestion`: "Go deeper with a /grill-me session on this spec?"
-
-| Option | When it is recommended |
-|---|---|
-| **No (Recommended)** | Nothing high-impact is Deferred or Outstanding |
-| **Yes (Recommended)** | Something high-impact is Deferred or Outstanding; give the reason |
+- **Something high-impact is Deferred or Outstanding:** end with `AskUserQuestion`: "Go deeper with a /grill-me session on this spec?", with **Yes (Recommended)** and the reason, or **No**.
+- **Otherwise:** don't ask. End the report with one line: "For a deeper review, run `/grill-me` on the spec."
 
 On **Yes**:
 - Invoke the `grill-me` skill and hand it the spec path, plus the Deferred and Outstanding categories and the Open Questions as starting points.
@@ -156,5 +153,5 @@ On **Yes**:
 | Markdown option table in chat | `AskUserQuestion`, recommended option first | Hub convention |
 | Answer → generic sections | Also Third-Party Contract Impact, Out of Scope, sourced Assumptions; checklist re-ticked | Hub spec template |
 | No link back to the source | Reports contradictions with the Azure DevOps work item | `pbi.md` is a verbatim copy and must not drift silently |
-| Ends at the report | Offers `/grill-me` for depth | Requested workflow |
+| Ends at the report | Offers `/grill-me` for depth, asking only when something high-impact is left; ends in a few lines when nothing is worth asking | Requested workflow; `/orchestrate-pbi` runs clarify on every work item |
 | 0.5.0 question and checklist rules | Full-sentence questions with "why it matters"; checklist flips only changed boxes and reports regressions | Adopted from upstream Spec Kit 1.4.5 |

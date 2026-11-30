@@ -12,7 +12,7 @@
   - `build-logic/` — composite build, convention plugins `isn.android.application` / `isn.android.library` / `isn.android.library.compose`.
 - **DI**: Koin (4.x) — `AppModule`, `DataModules`, `UseCasesModules`, `IsnServiceFactory` registered via `startKoin` in `KoinStartupInitializer`. Not Hilt/Dagger.
 - **Data flow contract**: `IsnService` (Retrofit interface, DTOs) → `IsnApi`/`IsnApiImpl` (token refresh, retry, DTO→Domain mapping) → Repository → ViewModel. Reads (GET) return `Flow<ApiResult<T>>` via `BaseCachingRepository.getApiCall()` (cache-first, disk cache, network fallback); mutations (POST/PUT/PATCH/DELETE) return `suspend fun ...: ApiResult<T>` directly, no cache layer. UseCases are query-only (`operator fun invoke(...)`), registered as Koin `factory`.
-- **~40 feature areas** under `app/.../ui/` (mirrored in `:compose`'s ~42 screen folders) — see `docs/product-overview.md` for the user-facing list.
+- **~40 feature areas** under `app/.../ui/` (mirrored in `:compose`'s ~42 screen folders) — see `misc/product-overview.md` for the user-facing list.
 
 ## MyIsn.iOS
 
@@ -26,10 +26,10 @@
 ## How the pieces fit together
 
 - **Clients**: `MyIsn.Android` and `MyIsn.iOS` are independent codebases with no shared module between them — every cross-platform consistency point (API shape, design tokens, business rules) is enforced by convention/Figma, not by shared code.
-- **Mock backend**: `Mockoon` has no app code — it holds Mockoon environment JSON under `mockoon-configs/`, merged at build time by `scripts/merge-configs.js` into one `merged.json` served by a Docker container (`mockoon/cli`) on port 8080. See `docs/api-contracts.md` for the merge/prefix mechanism and the full route inventory.
+- **Mock backend**: `Mockoon` has no app code — it holds Mockoon environment JSON under `mockoon-configs/`, merged at build time by `scripts/merge-configs.js` into one `merged.json` served by a Docker container (`mockoon/cli`) on port 8080. See `misc/api-contracts.md` for the merge/prefix mechanism and the full route inventory.
 - **Local dev wiring to Mockoon**:
-  - **Android**: `EnvironmentRepository` exposes a `MOCKING` `EnvironmentType` with a user-overridable base URL (Dev Options screen), used together with Charles Proxy (SSL Map Remote `*apim.isnetworld.com` → `localhost:3000`) — the app's Mockoon base URL must include an `empower` prefix per `docs/LOCAL_ENVIRONMENT.md` (matching Mockoon's `empower/` route prefix — see `docs/api-contracts.md`). A self-signed cert (`R.raw.mock_server_cert`, internal build flavor only) is loaded when the mock server is active.
+  - **Android**: `EnvironmentRepository` exposes a `MOCKING` `EnvironmentType` with a user-overridable base URL (Dev Options screen), used together with Charles Proxy (SSL Map Remote `*apim.isnetworld.com` → `localhost:3000`) — the app's Mockoon base URL must include an `empower` prefix per `docs/LOCAL_ENVIRONMENT.md` (matching Mockoon's `empower/` route prefix — see `misc/api-contracts.md`). A self-signed cert (`R.raw.mock_server_cert`, internal build flavor only) is loaded when the mock server is active.
   - **iOS**: `ApiEnvironment.remoteMock` — its base URL (`Config.baseUrlMock`, from Firebase Remote Config) is editable in-app via the Dev Sandbox "API Environment" screen, defaulting to `http://localhost:3000` with a "Use localhost URL" shortcut, or a custom remote Mockoon URL.
   - Both clients' dev/staging/prod base URLs (non-mock) come from a remote source, not from source-controlled config: Android from `EnvironmentConfig` (per-environment `baseUrl`), iOS from Firebase Remote Config (`Config.baseUrlDev/Stg/Prod`) — the actual hostnames were not discoverable from either repo alone.
 - **Auth**: both clients use MSAL against Azure AD B2C. Android stores the resulting JWT in `EncryptedSharedPreferences`; iOS stores session/biometric-gated credentials in the Keychain.
-- **Design system**: both clients implement a design system apparently sourced from the same Figma file ("Empower Design System" — named explicitly in Android's `IsnColors.kt`), each in their own native form — see `docs/style-guide.md`.
+- **Design system**: both clients implement a design system apparently sourced from the same Figma file ("Empower Design System" — named explicitly in Android's `IsnColors.kt`), each in their own native form — see `misc/style-guide.md`.

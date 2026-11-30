@@ -27,21 +27,21 @@ Follow [`speckit-specify`](../speckit-specify/SKILL.md) with `#<id>`. It:
 
 Stop if the user cancels or the skill refuses.
 
-## Step 3 — Clarify (when needed)
+## Step 3 — Clarify (always)
 
-If `spec.md` has Open Questions or `[NEEDS CLARIFICATION]` markers, follow [`speckit-clarify`](../speckit-clarify/SKILL.md). Its final offer of a `/grill-me` session is the user's choice.
+Follow [`speckit-clarify`](../speckit-clarify/SKILL.md) on every work item. `speckit-specify` already asked about its own `[NEEDS CLARIFICATION]` markers; clarify's scan covers the risk areas it doesn't (offline and error states, parity, flags, contracts, sensitive flows). When nothing is worth asking, it ends in a few lines. A `/grill-me` session, when offered, is the user's choice.
 
-## Step 4 — Plan → **Gate 1**
+## Step 4 — Plan, optional checklist → **Gate 1**
 
-Follow [`speckit-plan`](../speckit-plan/SKILL.md).
+1. Follow [`speckit-plan`](../speckit-plan/SKILL.md).
+2. Offer [`speckit-checklist`](../speckit-checklist/SKILL.md) (optional) **now, before approval**, so the plan is approved with it in hand; run it only if the user wants it.
 
 **Stop.** `plan.md` is `Pending`. Ask the user to approve it or request changes. Continue only once it's `Approved`, or after an explicit override, which `speckit-tasks` records.
 
 ## Step 5 — Tasks and analysis → **Gate 2**
 
-1. Offer [`speckit-checklist`](../speckit-checklist/SKILL.md) (optional); run it only if the user wants it.
-2. Follow [`speckit-tasks`](../speckit-tasks/SKILL.md).
-3. Follow [`speckit-analyze`](../speckit-analyze/SKILL.md) (read-only). If it reports CRITICAL findings, show them and let the user decide which skill fixes them.
+1. Follow [`speckit-tasks`](../speckit-tasks/SKILL.md).
+2. Follow [`speckit-analyze`](../speckit-analyze/SKILL.md) (read-only). If it reports CRITICAL findings, show them and let the user decide which skill fixes them.
 
 **Stop.** `tasks.md` is `Pending`. Ask the user to approve it.
 
@@ -55,7 +55,7 @@ On "yes", follow [`speckit-implement`](../speckit-implement/SKILL.md). It stops 
 - `/speckit-smoke-tests`;
 - `/speckit-addition` for fixes;
 - `/speckit-finish` (gate 3);
-- `/speckit-pull-request`.
+- `/speckit-pull-request`, which ends with the hand-off for committing the hub's work item files.
 
 ## Rules
 

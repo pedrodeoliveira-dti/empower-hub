@@ -188,7 +188,7 @@ reproduced here.
 List only real actors — human-facing roles (end user, admin, staff), plus
 a non-human system only when it's an independent party the user directly
 perceives. Never list a vendor SDK, payment provider, or backend service
-the feature merely calls (see `docs/api-contracts.md` for the real ones) —
+the feature merely calls (see `misc/api-contracts.md` for the real ones) —
 that belongs in Dependencies or Business Rules, not here.
 
 ## Platforms Covered
@@ -248,7 +248,7 @@ PII-carrying field. "Not applicable" if genuinely none.
 - Metrics/events to capture:
 - Open analytics questions:
 
-Check `docs/observability.md` for which analytics provider(s) are actually
+Check `misc/observability.md` for which analytics provider(s) are actually
 integrated per platform before assuming one — don't name a specific
 provider here unless it's confirmed there.
 
@@ -256,7 +256,7 @@ provider here unless it's confirmed there.
 
 Only what's genuinely new, external, or currently blocking. Never list a
 pre-existing vendor integration the feature merely continues to use
-unchanged (see `docs/api-contracts.md`), or an internal sequencing
+unchanged (see `misc/api-contracts.md`), or an internal sequencing
 relationship.
 
 | Dependency | Owner | Needed For | Notes |
@@ -585,7 +585,7 @@ Stage 3 ends by waiting for PO review — never auto-advances.
   into this one — see `po-work-item-publish` (create-only) and
   `po-pbi-sync` (update-only, with read-history reconciliation this hub's
   port adds on top of the original potbelly-hub model).
-- `docs/product-overview.md` — platform/third-party model this skill's
+- `misc/product-overview.md` — platform/third-party model this skill's
   Platforms Covered section relies on.
 - `specs/README.md` — where `specs/po/` sits alongside `specs/pbis/`,
   `specs/features/`, and `specs/bugs/`.

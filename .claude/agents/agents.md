@@ -16,5 +16,5 @@ needs to be called directly unless noted.
 None of the three review agents sets the verdict — only `/speckit-finish` does, after synthesizing them.
 
 When adding an agent: add a row here and an entry in
-[`docs/release-notes.md`](../../docs/release-notes.md). Size guidance:
-[`docs/lean-artifact-policy.md`](../../docs/lean-artifact-policy.md).
+[`misc/release-notes.md`](../../misc/release-notes.md). Size guidance:
+[`misc/lean-artifact-policy.md`](../../misc/lean-artifact-policy.md).

@@ -23,7 +23,7 @@ Found as a distinct feature area in **both** apps (folder names in `repos/MyIsn.
 - **Onboarding & Login** — Azure AD B2C sign-in (MSAL on both platforms), email verification, profile match, biometric unlock.
 - **Connections** — connecting to a company via an ISN ID, connection status/removal, ISN ID recovery.
 - **Visits / Visitor management** — visit check-in/check-out, tied to a connection.
-- **ISN ID Wallet** — a digital ID card added to the device wallet. **Diverges by platform**: Google Wallet on Android (`wallets/google-passes/isn-id-cards`) vs Apple Wallet/PassKit on iOS (`v2/wallets/apple-passes/isn-id-cards`) — see `docs/cross-platform-flows.md`.
+- **ISN ID Wallet** — a digital ID card added to the device wallet. **Diverges by platform**: Google Wallet on Android (`wallets/google-passes/isn-id-cards`) vs Apple Wallet/PassKit on iOS (`v2/wallets/apple-passes/isn-id-cards`) — see `misc/cross-platform-flows.md`.
 - **Quick Check** — a site-safety compliance check flow, including a QR-code flow. The largest feature area by endpoint count on both platforms.
 - **Hazard Assistant** — AI-assisted hazard scene description/analysis with a rating step.
 - **Toolbox Talks** — safety briefings, PDF export, ratings.
@@ -43,4 +43,4 @@ Each domain above has its own functional doc — purpose, real user journey, bus
 ## Known gaps
 
 - No confirmed business/product documentation exists in either app repo or this hub — everything above is derived from code structure (folder names, endpoint paths, screen names), not from a PRD or design spec.
-- `repos/Mockoon/mockoon-configs/mobile/isn-mobile.json` mocks a distinct route set (`v1/sso/connections`, `v1/accounts`, `v1/permissions`, `v1/quarterly-verification`, plus duplicated `hazard-assistant`/`toolbox-talks` routes) that **no consumer was found for** in either `MyIsn.Android` or `MyIsn.iOS` as currently analyzed — see `docs/api-contracts.md`. This may be a legacy/other consumer, or functionality not yet wired up client-side.
+- `repos/Mockoon/mockoon-configs/mobile/isn-mobile.json` mocks a distinct route set (`v1/sso/connections`, `v1/accounts`, `v1/permissions`, `v1/quarterly-verification`, plus duplicated `hazard-assistant`/`toolbox-talks` routes) that **no consumer was found for** in either `MyIsn.Android` or `MyIsn.iOS` as currently analyzed — see `misc/api-contracts.md`. This may be a legacy/other consumer, or functionality not yet wired up client-side.

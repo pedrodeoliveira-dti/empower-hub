@@ -27,6 +27,7 @@ Ported from the `speckit-finish` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, 
 
    Everything below is grounded in this diff. Never report a change that isn't there.
 5. **Hub boundary:** any comment, string, test name or doc in the diff that cites the hub (`.claude`, `docs/pbis`, `docs/bugs`, specs, tasks) is a 🔴 Must Fix (constitution §4).
+6. **Convergence:** find the last `converge:` line in `tasks.md`'s Approval Notes. Record it in the header. If there is none, or code was committed after the sha it names, recommend `/speckit-converge`. This is a 🟡 Should Fix, not a blocker.
 
 The user's argument may narrow the scope, e.g. "skip the code review". Honor it, and record the reduced scope in the verdict.
 
@@ -81,6 +82,7 @@ Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 **Verdict**: Ready for PR | Not Ready for PR — <reasons>
 **Date**: <date> · **Repo**: <repo> · **Branch**: <branch> · **Head**: <short sha>
 **Scope**: full | <what the user narrowed>
+**Converge**: <date — converged | Phase N added> at <sha> | not run
 **Previous verdicts**: <date — verdict>, …
 
 ## Stage 1 — Mechanical
@@ -107,7 +109,7 @@ Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 - **Title:** `ADO-<id>: <title>`. Take the ID from the branch, never guessed; the title comes from the spec.
 - **Work item:** `AB#<id>` (a bare `#<id>` links a GitHub issue).
 - **Description:** 2–4 sentences from the spec's summary and the actual diff.
-- **Root Cause / Solution:** only for bugs, from the spec and `research.md`.
+- **Root Cause / Solution:** only for bugs: the root cause from `research.md`'s "Root cause (verified in code)" section, the solution from the plan's Summary and the actual diff.
 - **Links:** the work-item URL. A Figma URL only if one appears in the artifacts.
 - **Testing Steps:** from the acceptance scenarios, grouped by story.
 - **Screenshots:** `- [ ]` items from `smoke-tests-screenshots/`.

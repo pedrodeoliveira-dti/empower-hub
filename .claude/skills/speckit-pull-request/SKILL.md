@@ -1,6 +1,6 @@
 ---
 name: speckit-pull-request
-description: Open the draft pull request for one work item from its finish.md — checks the Ready for PR verdict (gate 3), shows the exact title, body and command, and creates the draft only after explicit confirmation (gh for the GitHub repos, az for Mockoon). Never pushes, merges or marks ready. User-invoked; run on the work item's branch after /speckit-finish.
+description: Open the draft pull request for one work item from its finish.md — checks the Ready for PR verdict (gate 3), shows the exact title, body and command, and creates the draft only after explicit confirmation (gh for the GitHub repos, az for Mockoon). Ends with the hand-off for committing the hub's work item files. Never pushes, merges or marks ready. User-invoked; run on the work item's branch after /speckit-finish.
 argument-hint: ""
 disable-model-invocation: true
 ---
@@ -66,8 +66,25 @@ az repos pr create --org https://dev.azure.com/isnsoftware/ --project ISN --repo
 
 Add the PR URL to `finish.md` under the verdict.
 
+## Step 6 — Hub hand-off
+
+The work item's hub files (`pbi.md`, `spec.md`, plan artifacts, `tasks.md`, `smoke-tests.md`, `finish.md`, and any `misc/` file a `[HUB]` task edited) live on the hub branch and are still uncommitted. Until they're committed, they follow the user to the next work item, and `/speckit-specify` refuses to start.
+
+1. Run `git status --porcelain` in the hub and list what is uncommitted, grouped as the work item folder, `[HUB]` files and anything else. Never include "anything else" in the suggestion without asking.
+2. Print a ready-to-paste block for the user:
+
+   ```bash
+   git add <work item folder> <[HUB] files>
+   git commit -m "docs: Add ADO-<id> Spec Kit artifacts" -m "<one line: spec, plan, tasks, smoke tests, finish verdict, PR URL>"
+   git push -u origin <hub branch>
+   ```
+
+3. Remind them to merge the hub branch into the hub's default branch, by their own PR or process, then switch back to it before the next `/speckit-specify`.
+
+Never stage, commit or push the hub yourself.
+
 ## Rules
 
 - Always a draft. Never mark it ready, merge, push or close.
 - Never creates anything without the user's explicit confirmation in this conversation.
-- One repo per run: the work item's stack repo.
+- One product repo per run: the work item's stack repo. In the hub it writes only `finish.md` (the PR URL and any override).

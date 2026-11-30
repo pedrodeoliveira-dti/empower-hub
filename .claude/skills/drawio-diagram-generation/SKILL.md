@@ -11,8 +11,8 @@ Generates draw.io XML for hub documentation. Default to Mermaid (see `architectu
 
 - Do not generate a diagram when text is enough.
 - Name the question the diagram answers and its scope: which of `MyIsn.Android`, `MyIsn.iOS`, `Mockoon` and which third-party services.
-- Ground nodes in `docs/architecture.md`, `docs/cross-platform-flows.md` and `docs/api-contracts.md`. Anything unconfirmed is shown as `Unknown` or left out, never invented.
-- Lean policy: one file, and only if requested. Ask first when it would be the third file in the change. See [`docs/lean-artifact-policy.md`](../../../docs/lean-artifact-policy.md).
+- Ground nodes in `misc/architecture.md`, `misc/cross-platform-flows.md` and `misc/api-contracts.md`. Anything unconfirmed is shown as `Unknown` or left out, never invented.
+- Lean policy: one file, and only if requested. Ask first when it would be the third file in the change. See [`misc/lean-artifact-policy.md`](../../../misc/lean-artifact-policy.md).
 
 ## Output contract
 

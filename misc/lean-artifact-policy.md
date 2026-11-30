@@ -57,7 +57,7 @@ content:
 | Command file (`.claude/commands/speckit.*.md`) | Operational behavior for that stage |
 | Skill file (`.claude/skills/*/SKILL.md`) | Reusable, cross-command rules |
 | `docs/*.md` | Product/cross-platform reference material |
-| `docs/governance/current-hub-decisions.md` | At-a-glance ledger of current decisions (index only) |
+| `constitution/current-hub-decisions.md` | At-a-glance ledger of current decisions (index only) |
 | `constitution/*.md` | Non-negotiable hub rules and the reasoning behind them |
 | `CLAUDE.md` | Entry point — pointers to the above, not a restatement |
 
@@ -71,8 +71,8 @@ Update a global file only when its specific trigger applies:
 | File | Update only if... |
 |---|---|
 | `README.md` | A command, agent, or skill was added, removed, or changed how it is used |
-| `docs/release-notes.md` | A new command, agent, skill, workflow, or major capability was created |
-| `docs/governance/current-hub-decisions.md` | A governance decision changed |
+| `misc/release-notes.md` | A new command, agent, skill, workflow, or major capability was created |
+| `constitution/current-hub-decisions.md` | A governance decision changed |
 | `constitution/EMPOWER-HUB-CONSTITUTION.md` | A non-negotiable rule changed |
 | `constitution/ENGINEERING-PRINCIPLES.md` | An engineering principle changed |
 | `CLAUDE.md` | A global behavior rule changed |

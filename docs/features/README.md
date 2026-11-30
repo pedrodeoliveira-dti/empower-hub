@@ -2,7 +2,7 @@
 
 Functional (not just technical) documentation of every feature domain in the Empower app, for new developers and Product Owners who need context fast — what a feature actually does, the real user journey, the business rules found in code, platform (Android/iOS) parity, real user-facing strings, and open questions worth a PO's attention. Grounded in the real code (`MyIsn.Android`/`MyIsn.iOS`) as of 2026-09-28 — every non-obvious claim is cited to its source file inside each doc.
 
-This complements the cross-platform-level docs one level up (`docs/architecture.md`, `docs/api-contracts.md`, `docs/cross-platform-flows.md`) — those describe *how the apps are built*; these describe *what each feature does for the user*.
+This complements the cross-platform-level docs one level up (`misc/architecture.md`, `misc/api-contracts.md`, `misc/cross-platform-flows.md`) — those describe *how the apps are built*; these describe *what each feature does for the user*.
 
 ## Identity & Onboarding
 - [Login & Onboarding](login-onboarding.md)
@@ -41,4 +41,4 @@ This complements the cross-platform-level docs one level up (`docs/architecture.
 
 - Worker Forms has no PDF/export flow, unlike every sibling compliance feature — confirm with the PO whether that's intentional.
 - No cap/expiry was found anywhere for offline-downloaded documents/certificates/acknowledgements — confirm intended limits with the PO.
-- Several PII/token logging risks exist on both platforms in non-production build variants — see `docs/observability.md`.
+- Several PII/token logging risks exist on both platforms in non-production build variants — see `misc/observability.md`.

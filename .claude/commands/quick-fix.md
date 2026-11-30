@@ -27,8 +27,8 @@ Classify as **Eligible** only if all hold:
 - One repo, one concern; diff expected to stay small (a few files, roughly under 50 changed lines)
 - Broken or flaky unit test, simple compile/build error, lint violation, or narrow bug with a clear cause
 - No new feature or behavior change that needs acceptance criteria
-- No third-party contract change (see `docs/api-contracts.md`), including Jumio, wallet, geolocation, certificates
-- No UI-style change (`docs/style-guide.md`), auth/login design, secrets, build/CI config, or logging of PII/tokens
+- No third-party contract change (see `misc/api-contracts.md`), including Jumio, wallet, geolocation, certificates
+- No UI-style change (`misc/style-guide.md`), auth/login design, secrets, build/CI config, or logging of PII/tokens
 - Root cause can be stated in one or two sentences
 
 Otherwise **refuse** and redirect, naming the reason:

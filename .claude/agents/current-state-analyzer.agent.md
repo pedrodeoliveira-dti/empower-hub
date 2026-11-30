@@ -48,5 +48,5 @@ When the result is meant to refresh a baseline, shape it to the `current-state.m
 
 - Every claim names its file. Label each as confirmed in code, from repo docs, or inferred; say `not found` rather than guess ([`ENGINEERING-PRINCIPLES.md`](../../constitution/ENGINEERING-PRINCIPLES.md) Principle 1).
 - Short excerpts only — never paste whole files into the report (Constitution §4).
-- Never print tokens, keys, or PII found in code; reference the file and line instead ([`docs/observability.md`](../../docs/observability.md)).
+- Never print tokens, keys, or PII found in code; reference the file and line instead ([`misc/observability.md`](../../misc/observability.md)).
 - Read-only. No commit, push, or file edits; writing the result into a hub artifact (e.g. a work item's `refinement/research.md`) is the caller's job and subject to [`misc/lean-artifact-policy.md`](../../misc/lean-artifact-policy.md).

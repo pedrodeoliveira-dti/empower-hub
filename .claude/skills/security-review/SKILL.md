@@ -20,8 +20,8 @@ Per item: `verified` (evidence found, name it), `not verified` (looked, evidence
 | Jumio / KYC and ISN ID wallet | Is identity or document data kept off logs, screenshots, and caches? What is retained on-device, and for how long? Is the wallet card / QR content exposed beyond need? |
 | Geolocation | Permission requested at point of need, with each state handled (denied, while-in-use only, revoked). No more precision or frequency than required; location not logged |
 | Deep links and dynamic links | Are parameters validated and treated as untrusted? Can a link reach an authenticated screen or action without auth? No sensitive data in the URL |
-| Logging and PII | Nothing on the never-log list ([Constitution §7](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#7-third-party-contracts-observability-and-security)); masking and known risks per [`docs/observability.md`](../../../docs/observability.md). This also applies to examples written into hub artifacts |
-| Third-party SDKs | New or upgraded SDK: what data does it collect or transmit, what permissions does it add, does it match [`docs/api-contracts.md`](../../../docs/api-contracts.md) and existing consent behavior? |
+| Logging and PII | Nothing on the never-log list ([Constitution §7](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#7-third-party-contracts-observability-and-security)); masking and known risks per [`misc/observability.md`](../../../misc/observability.md). This also applies to examples written into hub artifacts |
+| Third-party SDKs | New or upgraded SDK: what data does it collect or transmit, what permissions does it add, does it match [`misc/api-contracts.md`](../../../misc/api-contracts.md) and existing consent behavior? |
 | Input and files | Untrusted input validated at the boundary; uploaded documents and certificates checked for type/size; worker form data not persisted longer than needed |
 | Mock vs. production | Mock environments, debug tooling, and test certificates cannot leak into production builds |
 

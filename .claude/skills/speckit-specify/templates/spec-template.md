@@ -1,9 +1,17 @@
 # Specification: ADO-[ID] [TITLE]
 
 **Work Item**: [ADO-[ID]](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/[ID]) · [TYPE]
-**Stack**: [iOS | Android | Mockoon] · **Branch**: `[feature|fix]/ADO-[ID]-[slug]`
+**Stack**: [iOS | Android | Mockoon] · **Branch**: `[feature|bugfix|spike]/ADO-[ID]-[slug]`
 **Source**: [pbi.md](pbi.md) (fetched [DATE])
 **Created**: [DATE] · **Status**: Draft
+
+## Bug Details *(Bug only — remove for other work item types)*
+
+- **Current behavior**: [What happens today] [Source: ADO-[ID] — Repro Steps]
+- **Expected behavior**: [What should happen instead] [Source: …]
+- **Repro steps**:
+  1. [Step from the work item]
+- **Environment**: [App version, OS / device, account or role — only what the work item states]
 
 ## User Scenarios & Testing *(mandatory)*
 
