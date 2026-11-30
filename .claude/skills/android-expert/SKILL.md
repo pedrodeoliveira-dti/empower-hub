@@ -5,7 +5,7 @@ description: Use when analyzing, planning, implementing, or reviewing work that 
 
 # Android Expert
 
-A routing layer for hub sessions. `repos/MyIsn.Android/` holds the facts; this skill says what to read first and which repo skill to hand work to. A hub session does **not** inherit the repo's `CLAUDE.md`, rules or hooks just by reading files under that path (see `CLAUDE.md` > "Code Exploration in Product Repos"), so read them explicitly. Resolve the path from `workspace.config.json` and confirm it with `ls`.
+A routing layer for hub sessions. `repos/MyIsn.Android/` holds the facts; this skill says what to read first and which repo skill to hand work to. A hub session doesn't run the repo's hooks, register its skills or apply its `.claude/rules`; reading a file there may load the repo's `CLAUDE.md`, but read the sources below explicitly anyway (see `CLAUDE.md` > "Code Exploration in Product Repos"). Resolve the path from `workspace.config.json` and confirm it with `ls`.
 
 ## When to use
 
@@ -32,16 +32,16 @@ Mapping owned by the stack profile, [`constitution/android/android-speckit-profi
 | New endpoint | `add-api-call` |
 | Repository, UseCase, Fragment-to-Compose state patterns | `android-feature-patterns` |
 | Feature flag (Android only) | `feature-flag`; for both apps use `/add-cross-platform-feature-flag` |
-| Implement from a Figma spec | `figma-to-compose` |
+| Implement from a Figma spec | `figma-to-compose` (needs the claude.ai Figma connector) |
 | Unit tests for changed code | `add-tests` |
 | PBI validation and task templates (Android only) | the repo's `technical-refinement`; the hub's `/technical-refinement` covers iOS, Android and Mockoon together |
 | PR description (outside the Spec Kit flow; inside it `/speckit-finish` writes it) | `pr-summary` |
 
-The repo also ships agents in `repos/MyIsn.Android/.claude/agents/` (for example `Android-PR-Reviewer`, `Android-Security-Review`) that can inform a review. With no matching skill, implement by hand.
+The repo also ships agents in `repos/MyIsn.Android/.claude/agents/` (for example `Android-PR-Reviewer`, `Android-Security-Review`) that can inform a review. Repo skills aren't registered in a hub session: read `repos/MyIsn.Android/.claude/skills/<skill>/SKILL.md` and follow it. With no matching skill, implement by hand.
 
 ## Commands
 
-Use only commands documented in `repos/MyIsn.Android/CLAUDE.md`. The exact commands, and who runs them, live in the profile's `## Build, lint and test`; link to it rather than restating them in plans.
+The repo's `CLAUDE.md` documents only the git-hooks install; the Gradle commands come from `docs/BEST_PRACTICES.md`, the repo's agents and the build files. The exact commands, who runs them, and the Java runtime they need (`JAVA_HOME`) live in the profile's `## Build, lint and test`; use those, run them from the repo root, and link to the profile rather than restating them in plans.
 
 ## Rules for hub artifacts
 

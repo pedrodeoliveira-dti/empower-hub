@@ -73,7 +73,7 @@ Before any non-trivial analysis or change, read what's relevant:
 
 Before grepping/reading through `repos/MyIsn.Android/` or `repos/MyIsn.iOS/` source to answer a question or ground an implementation, check whether that repo already has a graphify knowledge graph: `ls <repo>/graphify-out/graph.json`. If it exists, run (from inside that repo) `graphify query "<question>"` — or `graphify path "<A>" "<B>"` for a relationship, `graphify explain "<concept>"` for one node — before falling back to grep/Read. It returns a scoped subgraph instead of a full grep/read pass, at a fraction of the tokens. Grep/Read are still fine once graphify has oriented you, or for line-level edits.
 
-This matters here specifically because a hub-rooted session does **not** inherit a product repo's own `.claude/settings.json` hooks or `CLAUDE.md` instructions just because it reads files under that path — only skills are path-scoped that way. So even though each repo with a graph already reminds itself to use graphify (via `graphify claude install`), that reminder never fires from this hub session — this instruction is what makes it happen from here instead.
+This matters here specifically because a hub-rooted session does **not** run a product repo's own `.claude/settings.json` hooks or register its skills and MCP servers, even when it reads files under that path (reading a file there may pull in the repo's `CLAUDE.md`, but nothing else). So even though each repo with a graph already reminds itself to use graphify (via the hook `graphify claude install` adds), that reminder never fires from this hub session — this instruction is what makes it happen from here instead.
 
 If a repo has no `graphify-out/graph.json` yet, this doesn't apply — explore normally.
 

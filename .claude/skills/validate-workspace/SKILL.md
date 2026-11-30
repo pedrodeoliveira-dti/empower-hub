@@ -1,7 +1,7 @@
 ---
 name: validate-workspace
 description: Check that the child repos (MyIsn.Android, MyIsn.iOS, Mockoon) are cloned, on a sane branch, and clean — before any spec, plan, or implementation work.
-allowed-tools: Read, Bash(ls:*), Bash(test:*), Bash(git -C * rev-parse:*), Bash(git -C * status:*), Bash(git -C * branch:*), Bash(git -C * rev-list:*)
+allowed-tools: Read, Bash(ls:*), Bash(test:*), Bash(git -C * rev-parse:*), Bash(git -C * status:*), Bash(git -C * branch:*), Bash(git -C * rev-list:*), Bash(/usr/libexec/java_home:*)
 ---
 
 # validate-workspace
@@ -23,6 +23,7 @@ For each entry, run these (against the resolved path):
 | Working tree | `git -C <path> status --short` | `CLEAN` / `DIRTY (<n> files)` |
 | Behind upstream | `git -C <path> rev-list --count HEAD..@{u}` (skip if no upstream) | `<n> behind` / `up to date` / `no upstream` |
 | Graph | `ls <path>/graphify-out/graph.json` | `present` / `absent` (informational) |
+| Runtime (Android only) | `test -x "$JAVA_HOME/bin/java"`, else `/usr/libexec/java_home` | `java ok` / `NO JAVA` — Gradle can't start, so every agent-run Android build, lint and test fails; give the fix from the Android profile's `Prerequisite` row |
 
 Never invent output for a repo that is not on disk — report it `MISSING`.
 
@@ -33,8 +34,8 @@ Never invent output for a repo that is not on disk — report it `MISSING`.
 ```markdown
 # Workspace Validation
 
-| Repo | Platform | Present | Branch | Tree | Upstream | Graph |
-|---|---|---|---|---|---|---|
+| Repo | Platform | Present | Branch | Tree | Upstream | Graph | Runtime |
+|---|---|---|---|---|---|---|---|
 
 ## Verdict
 READY / READY WITH WARNINGS / NOT READY
@@ -46,7 +47,7 @@ READY / READY WITH WARNINGS / NOT READY
 Verdict rules:
 
 - **NOT READY** — a repo needed for the work is `MISSING` or `NOT A GIT REPO`.
-- **READY WITH WARNINGS** — a repo is `DIRTY`, behind upstream, or on a `PROTECTED` branch (the last matters only before `/speckit-implement`, which refuses to modify a protected branch); or the hub isn't ready for `/speckit-specify` (see the hub row).
+- **READY WITH WARNINGS** — a repo is `DIRTY`, behind upstream, or on a `PROTECTED` branch (the last matters only before `/speckit-implement`, which refuses to modify a protected branch); or the hub isn't ready for `/speckit-specify` (see the hub row); or Android shows `NO JAVA`.
 - **READY** — everything present and clean.
 
 ## Rules

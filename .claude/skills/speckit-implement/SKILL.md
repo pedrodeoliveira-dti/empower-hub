@@ -50,11 +50,12 @@ If `<refinementDir>/checklists/` exists:
 Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 
 - **Order:** respect dependencies. Tasks marked `[P]` may run together; tasks on the same file run one after another.
-- **Repo skills:** every task listed in the Skills & Gates block goes through that repo skill, invoked with the Skill tool. Repo skills surface while you work under the repo's path. If one doesn't load, read its `SKILL.md` under `<repo>/.claude/skills/` or `<repo>/.github/skills/` and follow it. Never hand-write a pattern a repo skill covers.
+- **Repo skills:** every task listed in the Skills & Gates block goes through that repo skill. A hub session doesn't register a product repo's skills, so read `<repo>/.claude/skills/<skill>/SKILL.md` (iOS: a link to `.github/skills/`) and follow it; use the Skill tool only if that skill is listed as available. Never hand-write a pattern a repo skill covers.
+  - **Hub rules still apply inside a repo skill.** Skip any step that commits, pushes or stages. When a repo skill asks to run a build or test that the profile says the user runs (e.g. `figma-implement-ios`'s StyleKit `xcodebuild build` on iOS), give the user the exact command and record the result they report.
 - **Test policy:** follow the profile's `## Test policy`.
   - Gate task: ask with `AskUserQuestion`, then write the answer under the task (`→ <yes|no>, <date>`) and run the test tasks only on "yes".
   - No gate: write the tests where the tasks put them, with the profile's test skill.
-- **Figma:** when the profile's `figma-ui` skill is mandatory for a view with a Figma spec, invoke it before writing that view; ask for the URL if it isn't in the artifacts.
+- **Figma:** when the profile's `figma-ui` skill is mandatory for a view with a Figma spec, run it before writing that view; ask for the URL if it isn't in the artifacts. It needs Figma tools (the claude.ai Figma connector, per the profile's `figma-ui` row); if none are available, stop and tell the user instead of hand-writing the layout.
 - **Strings:** user-facing text follows the profile's `## Localization`; never hardcode it.
 - **No hub references:** product code never references the hub — no comment, string, test name or doc pointing at `.claude`, `docs/pbis`, specs or tasks (constitution §4).
 - **`[HUB]` tasks** (the `## Hub updates` section) run with the Polish phase: edit only the hub doc the task names (`docs/engineering/api-contracts.md`, or the parity table in `docs/product/README.md`), from the plan's contract or flow change. They are not part of the product repo's commit message; they're committed with the hub's work item files (`/speckit-pull-request` hand-off).

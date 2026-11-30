@@ -1,7 +1,7 @@
 # Spec Kit profile — MyIsn.iOS
 
 Read by every `speckit-*` skill for work items whose stack is `ios`. Format: [`speckit-specify` → Stack profile](../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
-Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27; iOS constitution adopted 2026-11-30; moved to `constitution/ios/` on 2026-11-30; precedence updated 2026-11-30 (the iOS constitution wins over the repo's docs, decided by Wagner Duarte in chat). The repo's own documentation wins over this profile on conflict, and the iOS constitution wins over the repo's documentation (hub constitution §4).
+Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27; iOS constitution adopted 2026-11-30; moved to `constitution/ios/` on 2026-11-30; precedence updated 2026-11-30 (the iOS constitution wins over the repo's docs, decided by Wagner Duarte in chat); Figma prerequisite and the repo-skill build rule added 2026-11-30. The repo's own documentation wins over this profile on conflict, and the iOS constitution wins over the repo's documentation (hub constitution §4).
 
 ## Identity
 
@@ -55,6 +55,7 @@ Read in this order before planning, implementing or reviewing:
 | **Who runs builds and tests** | **The user.** The agent never runs `xcodebuild` or a simulator; it names the suites to run and records the results the user reports. Source: the iOS team's Spec Kit skills (`speckit-implement`, `speckit-finish`). |
 | Lint (agent may run) | `swiftlint lint <changed files>` |
 | Lint fix | `swiftlint lint --fix <file>`. The repo's `PostToolUse` hook does this only in sessions rooted in the iOS repo; a hub session runs it itself. |
+| Builds a repo skill asks for | Still the user's. `figma-implement-ios` verifies a new StyleKit component's Xcode target membership with a real `xcodebuild build`: in a hub session the agent doesn't run it — it gives the user the exact build the skill names (run from the repo root) and records the result they report. Decided by Wagner Duarte in chat, 2026-11-30. |
 | Unit tests (user) | Xcode, or `xcodebuild test -project Empower.xcodeproj -scheme Empower -destination 'platform=iOS Simulator,name=iPhone 17'` |
 | Device / locale | iPhone 17 / iOS 26, English (US) — some tests depend on the locale |
 | Generate `Keys.swift` | `python3 build.py ios secrets.txt Empower/Keys.swift` (user, local only) |
@@ -77,7 +78,7 @@ Invoke the repo skill instead of hand-writing the pattern.
 | `unit-tests` | `unit-test` | ViewModel tests, only after the test gate |
 | `test-fixtures` | `fixture` | |
 | `feature-flag` | `feature-flag` | 4 files; for both apps use the hub's `add-cross-platform-feature-flag` |
-| `figma-ui` | `figma-implement-ios` | Mandatory before writing a view body that has a Figma spec |
+| `figma-ui` | `figma-implement-ios` | Mandatory before writing a view body that has a Figma spec. Needs Figma tools: the repo's own `figma` server (its `.mcp.json`) isn't loaded by a hub session, so authorize the claude.ai Figma connector. Without it, stop and tell the user; never hand-write the view instead |
 | `translations` | `add-translation` | `.xcstrings` catalogs, all locales |
 | `design-system-migration` | `ds-migration` | Roll a StyleKit component out to legacy call sites |
 | `component-audit` | `component-audit` | DS spike reports |

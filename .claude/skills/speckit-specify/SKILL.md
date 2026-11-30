@@ -68,6 +68,8 @@ Spec Kit skills stay stack-agnostic: every stack-specific rule, command, skill n
 
 The repo's own documentation wins over the profile on conflict (constitution §4). A profile that looks stale is reported, not silently corrected.
 
+**Commands** in a profile are relative to the stack repo's root: run them from there (`cd <repo path> && <command>`), never from the hub root. A command that can't start (e.g. a runtime the profile lists as a prerequisite is missing) is reported as `Not run` with the reason, never as a pass.
+
 ## Step 1 — Preflight the hub (nothing is fetched or created yet)
 
 1. Resolve the hub's default branch: `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`). Today that is `main`.

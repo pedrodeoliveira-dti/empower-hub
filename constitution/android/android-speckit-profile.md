@@ -1,7 +1,7 @@
 # Spec Kit profile — MyIsn.Android
 
 Read by every `speckit-*` skill for work items whose stack is `android`. Format: [`speckit-specify` → Stack profile](../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
-Facts read from `repos/MyIsn.Android` at `origin/master` (543c9dae0, 2026-11-24) on 2026-11-27. The repo's own documentation wins on conflict (hub constitution §4).
+Facts read from `repos/MyIsn.Android` at `origin/master` (543c9dae0, 2026-11-24) on 2026-11-27; environment prerequisites (Java runtime, Figma connector) added 2026-11-30. The repo's own documentation wins on conflict (hub constitution §4).
 
 ## Identity
 
@@ -55,6 +55,8 @@ There is no constitution; the Review Checklist plays that role.
 | Item | Value |
 |---|---|
 | **Who runs builds and tests** | **The agent.** The repo's agents and hooks run Gradle themselves; report real output only. |
+| **Prerequisite** | A Java runtime for Gradle: `JAVA_HOME` set in the shell the agent uses, e.g. Android Studio's bundled JDK (`/Applications/Android Studio.app/Contents/jbr/Contents/Home`) via `~/.zshrc` or `env` in `.claude/settings.local.json`. Without it every Gradle command fails with "Unable to locate a Java Runtime": report the check as `Not run` with that reason and tell the user, never as a pass. `/validate-workspace` checks it. |
+| Where | Run every command from the repo root (`cd repos/MyIsn.Android && ./gradlew …`). The commands come from `docs/BEST_PRACTICES.md`, the repo's agents and the build files; the repo's `CLAUDE.md` lists none. |
 | Lint | `./gradlew ktlintCheck detekt` |
 | Lint fix | `./gradlew ktlintFormat` (no post-edit hook exists; run it after edits) |
 | Unit tests | `./gradlew :app:testInternalDebugUnitTest :data:testInternalDebugUnitTest` |
@@ -83,7 +85,7 @@ Invoke the repo skill instead of hand-writing the pattern.
 | `unit-tests` | `add-tests` | Changed testable files vs `master` |
 | `test-fixtures` | — | Test mocks come from `add-api-call` |
 | `feature-flag` | `feature-flag` | 9 files; for both apps use the hub's `add-cross-platform-feature-flag` |
-| `figma-ui` | `figma-to-compose` | Needs the claude.ai Figma connector |
+| `figma-ui` | `figma-to-compose` | Needs the claude.ai Figma connector authorized (claude.ai → connector settings). Without it, stop and tell the user; never hand-write the layout instead |
 | `translations` | — | Rule only: all 8 locales in the same PR; use Figma translations, otherwise ask; never empty entries |
 | `design-system-migration` | `figma-to-compose` | "Migrating a legacy component" section |
 | `component-audit` | — | |

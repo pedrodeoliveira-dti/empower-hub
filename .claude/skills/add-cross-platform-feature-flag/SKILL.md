@@ -33,7 +33,7 @@ Read `workspace.config.json`, confirm the repo for this session's platform is pr
 ## Step 3 — This session's platform
 
 1. Check `git -C <repo path> branch --show-current` — the hub's convention (`feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>`); confirm with the user if it doesn't match, and refuse on a protected branch (constitution §4).
-2. Invoke that repo's `feature-flag` skill (`MyIsn.Android:feature-flag` or `MyIsn.iOS:feature-flag`), giving it the flag's purpose and the agreed Remote Config key.
+2. Run that repo's `feature-flag` skill, giving it the flag's purpose and the agreed Remote Config key. A hub session doesn't register a product repo's skills, so read `<repo path>/.claude/skills/feature-flag/SKILL.md` and follow it (use the Skill tool only if `feature-flag` is listed as available). Hub rules still apply: skip any commit/stage step, and leave builds and tests to whoever the stack profile says runs them.
 3. Report what it changed (files touched).
 4. **Second-session run only:** read the other app's flag file (read-only) and confirm the same key is there. A mismatch is reported, never fixed here.
 
