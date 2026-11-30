@@ -108,7 +108,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 
 ## Commands
 
-Slash commands live in `.claude/commands/`; skills that are invoked as `/<name>` are listed under [Skills](#skills). Everything produced is English.
+Every slash command is a skill in `.claude/skills/<name>/SKILL.md` (the former `.claude/commands/` folder was merged into skills, as Claude Code now recommends). This section covers the ones you type; skills that load automatically when relevant are under [Skills](#skills). Everything produced is English.
 
 ### Fast path and discovery
 
@@ -301,9 +301,8 @@ empower/
 │   └── features/                 one page per product feature
 ├── specs/                        legacy layout (po/ drafts); work items now live in docs/pbis/ and docs/bugs/
 ├── .claude/
-│   ├── commands/                 validate-workspace, sync-context, quick-fix, bug-report, observability-review
 │   ├── agents/                   *.agent.md + agents.md catalog
-│   ├── skills/                   <name>/SKILL.md
+│   ├── skills/                   <name>/SKILL.md — every slash command and method skill
 │   ├── hooks/                    enforce-one-repo, check-upstream, token-log-*
 │   └── settings.json             permissions + hooks (settings.local.json is yours, uncommitted)
 ├── .ai/                          LLM navigation index (repo.yaml, symbols.yaml)

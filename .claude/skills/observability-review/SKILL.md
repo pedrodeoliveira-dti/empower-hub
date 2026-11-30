@@ -12,7 +12,7 @@ Reports on whether the logging, crash reporting, and analytics in a given scope 
 ## Step 1 — Scope and baseline
 
 - Ask what to review if unclear: a diff (`git -C <path> diff <base>...HEAD`), a feature area, or specific files. Resolve repo paths from `workspace.config.json` and `ls` each; list uncloned repos under **Not Checked**.
-- Read [`misc/observability.md`](../../misc/observability.md) first. It owns the conventions (Timber / `os.Logger` + `PersistentLogger`, Crashlytics, Firebase Analytics, Chucker, Wormholy) and the already-known risks. Do not restate them; report only what is new or still present in scope.
+- Read [`misc/observability.md`](../../../misc/observability.md) first. It owns the conventions (Timber / `os.Logger` + `PersistentLogger`, Crashlytics, Firebase Analytics, Chucker, Wormholy) and the already-known risks. Do not restate them; report only what is new or still present in scope.
 - If `<repo>/graphify-out/graph.json` exists, use `graphify query` first (see hub `CLAUDE.md`), then Read the exact lines.
 
 ## Step 2 — Checks

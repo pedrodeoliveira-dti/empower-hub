@@ -93,7 +93,5 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 | `docs/features/` | One page per product feature |
 | `misc/adr/` | Architecture Decision Records for cross-repo decisions |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |
-| `.claude/commands/` | Utility slash commands (`/validate-workspace`, `/sync-context`, `/quick-fix`, `/bug-report`, `/observability-review`) |
 | `.claude/agents/` | Specialized sub-agents |
-| `.claude/skills/` | Orchestration and cross-platform methodology |
-</content>
+| `.claude/skills/` | Every slash command — the `speckit-*` flow, orchestration and utilities (`/validate-workspace`, `/sync-context`, `/quick-fix`, `/bug-report`, `/observability-review`) — plus methodology skills loaded when relevant. There is no `.claude/commands/` folder |

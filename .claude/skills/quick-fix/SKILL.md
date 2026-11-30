@@ -7,7 +7,7 @@ allowed-tools: Read, Glob, Grep, Edit, Bash(ls:*), Bash(git -C * branch:*), Bash
 
 # quick-fix
 
-A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny, well-understood fixes, so none of the three formal gates in [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md#6-formal-human-gates) are touched or satisfied by it. The hub holds no product code: edits happen only inside the one child repo.
+A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny, well-understood fixes, so none of the three formal gates in [`constitution/hub/hub-constitution.md`](../../../constitution/hub/hub-constitution.md#6-formal-human-gates) are touched or satisfied by it. The hub holds no product code: edits happen only inside the one child repo.
 
 ## Step 1 — Resolve repo and branch
 

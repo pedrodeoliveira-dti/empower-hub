@@ -9,13 +9,13 @@ across files. Prefer concise tables and checklists over prose. Do not
 create large documentation trees for a small workflow change. Ask before
 large changes.
 
-This applies to every `speckit.*` command, every skill, and every ad hoc
+This applies to every skill (including the slash commands), and every ad hoc
 hub change — not just this policy's own creation.
 
 ## Artifact Minimalism
 
 Hub workflows generate **one primary artifact per workflow step** by
-default (`spec.md`, `plan.md`, `tasks.md`, `pr-evidence.md`). A second file
+default (`spec.md`, `plan.md`, `tasks.md`, `finish.md`). A second file
 is created only when it meets one of these:
 
 - it has a different audience (human reviewer vs. Claude execution context)
@@ -48,14 +48,12 @@ why) and ask for approval before editing.
 
 ## Duplication Rules
 
-Do not repeat the same full explanation across `CLAUDE.md`, `README.md`,
-a command file, and a skill file. Each artifact type owns one kind of
-content:
+Do not repeat the same full explanation across `CLAUDE.md`, `README.md`
+and skill files. Each artifact type owns one kind of content:
 
 | Artifact | Owns |
 |---|---|
-| Command file (`.claude/commands/speckit.*.md`) | Operational behavior for that stage |
-| Skill file (`.claude/skills/*/SKILL.md`) | Reusable, cross-command rules |
+| Skill file (`.claude/skills/*/SKILL.md`) | A slash command's procedure (e.g. one Spec Kit stage), or reusable rules that other skills and agents load |
 | `misc/*.md` | Product/cross-platform reference material |
 | `constitution/hub/hub-current-decisions.md` | At-a-glance ledger of current decisions (index only) |
 | `constitution/hub/*.md` | Non-negotiable hub rules and the reasoning behind them |

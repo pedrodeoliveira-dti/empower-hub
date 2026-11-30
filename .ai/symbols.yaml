@@ -1,27 +1,27 @@
-# Machine-generated index of hub commands, agents, skills, and ADRs.
+# Machine-generated index of hub skills (including slash commands), agents, and ADRs.
 # Source of truth stays in each file's own frontmatter; this only lists and points.
 
 symbols:
-  # Commands
+  # Utility skills (slash commands; moved from .claude/commands/)
   - name: "bug-report"
-    kind: command
-    path: .claude/commands/bug-report.md
+    kind: skill
+    path: .claude/skills/bug-report/SKILL.md
     description: "Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as docs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps."
   - name: "observability-review"
-    kind: command
-    path: .claude/commands/observability-review.md
+    kind: skill
+    path: .claude/skills/observability-review/SKILL.md
     description: "Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against misc/observability.md — PII masking, analytics parity, no sec"
   - name: "quick-fix"
-    kind: command
-    path: .claude/commands/quick-fix.md
+    kind: skill
+    path: .claude/skills/quick-fix/SKILL.md
     description: "Short path for a broken test, simple build error, or narrow bug in ONE child repo, without the full spec flow. Refuses and redirects anything larger."
   - name: "sync-context"
-    kind: command
-    path: .claude/commands/sync-context.md
+    kind: skill
+    path: .claude/skills/sync-context/SKILL.md
     description: "Audit the hub for drift — docs vs. real code, and hub files vs. each other and the governance ledger — then apply only the fixes the user approves."
   - name: "validate-workspace"
-    kind: command
-    path: .claude/commands/validate-workspace.md
+    kind: skill
+    path: .claude/skills/validate-workspace/SKILL.md
     description: "Check that the child repos (MyIsn.Android, MyIsn.iOS, Mockoon) are cloned, on a sane branch, and clean — before any spec, plan, or implementation work."
   # Agents
   - name: "code-refactor-planner"

@@ -36,4 +36,4 @@ reference_docs:
   - misc/style-guide.md
 
 indexes:
-  symbols: .ai/symbols.yaml   # commands, agents, skills, governance files
+  symbols: .ai/symbols.yaml   # agents, skills (including slash commands), governance files

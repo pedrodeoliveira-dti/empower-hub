@@ -7,7 +7,7 @@ allowed-tools: Read, Glob, Grep, Write, Bash(ls:*)
 
 # bug-report
 
-Drafts a single Bug from whatever the user pastes (description, repro steps, logs, screenshots, error text). Output is a local file only. **Publishing to Azure DevOps is a separate step**, handled by the `po-work-item-publish` skill ([`.claude/skills/po-work-item-publish/SKILL.md`](../skills/po-work-item-publish/SKILL.md)) — this command never calls Azure DevOps and never duplicates that skill's rules.
+Drafts a single Bug from whatever the user pastes (description, repro steps, logs, screenshots, error text). Output is a local file only. **Publishing to Azure DevOps is a separate step**, handled by the `po-work-item-publish` skill ([`.claude/skills/po-work-item-publish/SKILL.md`](../po-work-item-publish/SKILL.md)) — this command never calls Azure DevOps and never duplicates that skill's rules.
 
 ## Step 1 — Gather context
 
@@ -62,7 +62,7 @@ Only if supported by the pasted evidence; label as a hypothesis.
 
 - Exactly one Bug per run. If the context describes several problems, draft the main one and list the others as suggested follow-up bugs in chat.
 - Never invent repro steps, versions, or log lines. Missing data is `TBD`.
-- Redact secrets and PII from anything pasted (see [`misc/observability.md`](../../misc/observability.md)).
+- Redact secrets and PII from anything pasted (see [`misc/observability.md`](../../../misc/observability.md)).
 - Do not create the item in Azure DevOps, do not update an existing one (that is `po-pbi-sync`).
 - Do not commit or push.
 

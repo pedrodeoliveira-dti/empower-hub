@@ -14,7 +14,7 @@ Drift-control command. **Audit first: every run produces a drift report and stop
 - `constitution/hub/hub-current-decisions.md` — the ledger everything else is checked against
 - `constitution/**/*.md` (hub and per-stack), `CLAUDE.md`, `README.md`
 - `docs/*.md` (`product-overview`, `architecture`, `cross-platform-flows`, `api-contracts`, `observability`, `style-guide`, `features/`)
-- `.claude/commands/`, `.claude/agents/` (+ `agents.md`), `.claude/skills/*/SKILL.md`, `.claude/hooks/`
+- `.claude/agents/` (+ `agents.md`), `.claude/skills/*/SKILL.md`, `.claude/hooks/`
 - `workspace.config.json`
 - Product repos (read-only, paths from `workspace.config.json`; use `graphify query` first when `<repo>/graphify-out/graph.json` exists) — only to verify `docs/` claims
 
@@ -30,7 +30,7 @@ If an argument is given, audit only that area.
 | Catalog vs. disk | an agent, skill, or command exists but is missing from `agents.md` / `README.md` / `CLAUDE.md` — or listed but absent |
 | Release notes | a command/agent/skill/hook exists with no `misc/release-notes.md` entry |
 | Ledger vs. rules | a rule in the ledger contradicts the constitution, a command, or a hook |
-| Duplicated rules | the same governance rule is restated in full in more than one file (the owning file per [`lean-artifact-policy.md`](../../misc/lean-artifact-policy.md) keeps it; others should link) |
+| Duplicated rules | the same governance rule is restated in full in more than one file (the owning file per [`lean-artifact-policy.md`](../../../misc/lean-artifact-policy.md) keeps it; others should link) |
 | Workflow consistency | `CLAUDE.md` workflow steps, gate names, or branch convention differ from the `speckit.*` command files |
 | Language | a hub artifact is not in English |
 
