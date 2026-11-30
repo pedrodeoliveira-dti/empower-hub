@@ -1,11 +1,11 @@
 ---
 name: document-projects
-description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate the hub's reference docs (misc/) and per-stack baselines (docs/governance/<stack>/current-state.md) from the real code. Run after cloning a repo for the first time, after a repo has changed significantly, or whenever docs/ feels stale or empty."
+description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate the hub's reference docs (misc/) and per-stack baselines (constitution/<stack>/<stack>-current-state.md) from the real code. Run after cloning a repo for the first time, after a repo has changed significantly, or whenever docs/ feels stale or empty."
 ---
 
 # document-projects
 
-Answers "look at what's actually in this folder and give me the fullest possible context in `misc/` and `docs/governance/`." This is a **read-only investigation of the child repos** followed by writes only inside the hub's own `misc/` and `docs/governance/` — it never edits code, config, or anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/`.
+Answers "look at what's actually in this folder and give me the fullest possible context in `misc/` and the per-stack baselines." This is a **read-only investigation of the child repos** followed by writes only inside the hub's own `misc/` and `constitution/<stack>/<stack>-current-state.md` — never the hub constitution, principles or ledger, nor the stack profiles or stack constitutions next to the baselines. It never edits code, config, or anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/`.
 
 It is meant to be re-run over time (a new screen shipped, a new mock endpoint added, a new SDK integrated) — each run regenerates the docs listed in Step 3 from a fresh read of the code, it doesn't just append to stale ones. The hub is a git repo, so `git diff` shows what a re-run changed; suggest committing or stashing hub changes before a re-run; don't do it yourself unless asked.
 
@@ -62,15 +62,15 @@ Overwrite each file below in full from what Steps 1–2 actually found (this is 
 - **`misc/observability.md`** — per platform: logging framework, analytics SDK + where events fire, anything Step 1.7 flagged as a possible PII/secret logging risk (call these out explicitly as risks to verify, not as confirmed bugs).
 - **`misc/style-guide.md`** — colors, typography, spacing, and reusable components actually found per platform (Step 1.8). If a value couldn't be confirmed from code, mark it `TBD` in a "Known Gaps" section — never invent a hex value or type scale.
 
-Do **not** touch `misc/release-notes.md`, `misc/lean-artifact-policy.md` or the stack profiles (`docs/governance/<stack>/speckit-profile.md`) in this step — those are hub-governance docs (tooling change log and file-count policy), not something derived from the product repos. If either is missing, note that as a gap in your final report instead of fabricating hub policy from app code.
+Do **not** touch `misc/release-notes.md`, `misc/lean-artifact-policy.md`, the stack profiles (`constitution/<stack>/<stack>-speckit-profile.md`) or stack constitutions (`constitution/<stack>/<stack>-constitution.md`) in this step — those are hub-governance docs (tooling change log and file-count policy), not something derived from the product repos. If either is missing, note that as a gap in your final report instead of fabricating hub policy from app code.
 
 ## Step 4 — Write the per-stack baselines
 
 Create (or refresh) one grounding doc per repo, so future `speckit-*` and `/orchestrate-*` work starts from a real snapshot instead of cold:
 
-- `docs/governance/android/current-state.md`
-- `docs/governance/ios/current-state.md`
-- `docs/governance/mockoon/current-state.md`
+- `constitution/android/android-current-state.md`
+- `constitution/ios/ios-current-state.md`
+- `constitution/mockoon/mockoon-current-state.md`
 
 Each file:
 
@@ -89,11 +89,11 @@ Each file:
 ## Known gaps
 ```
 
-If the file already exists from a prior run, replace its content — it's a snapshot, not a history log. Then make sure the work item roots exist for every stack (create with `.gitkeep` if missing, never touch existing content): `<pbiRoot>/<stack>/` and `<bugRoot>/<stack>/` from `workspace.config.json`. If a baseline contradicts the stack's `speckit-profile.md`, list the contradiction in the report; the profile is updated only through `/speckit-constitution`.
+If the file already exists from a prior run, replace its content — it's a snapshot, not a history log. Then make sure the work item roots exist for every stack (create with `.gitkeep` if missing, never touch existing content): `<pbiRoot>/<stack>/` and `<bugRoot>/<stack>/` from `workspace.config.json`. If a baseline contradicts the stack's `<stack>-speckit-profile.md`, list the contradiction in the report; the profile is updated only through `/speckit-constitution`.
 
 ## Step 5 — Report back
 
-Show the user a short summary: which repos were analyzed vs. skipped (and why), which `misc/` and `docs/governance/` files were written, and the most notable gaps/risks surfaced (missing PII masking, an app endpoint with no matching Mockoon route, a design token that couldn't be confirmed, etc.). Don't dump the full file contents into the chat — the user can open the files.
+Show the user a short summary: which repos were analyzed vs. skipped (and why), which `misc/` and `constitution/<stack>/<stack>-current-state.md` files were written, and the most notable gaps/risks surfaced (missing PII masking, an app endpoint with no matching Mockoon route, a design token that couldn't be confirmed, etc.). Don't dump the full file contents into the chat — the user can open the files.
 
 ## Rules
 

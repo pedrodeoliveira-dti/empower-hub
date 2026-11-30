@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-Durable records of architecturally significant decisions, so future engineers and AI agents know *why* something was built a certain way. Implements "decisions and context must be persisted" from [`constitution/ENGINEERING-PRINCIPLES.md`](../../constitution/ENGINEERING-PRINCIPLES.md#principle-7-decisions-and-context-must-be-persisted).
+Durable records of architecturally significant decisions, so future engineers and AI agents know *why* something was built a certain way. Implements "decisions and context must be persisted" from [`constitution/hub/hub-engineering-principles.md`](../../constitution/hub/hub-engineering-principles.md#principle-7-decisions-and-context-must-be-persisted).
 
 ## When to write one
 

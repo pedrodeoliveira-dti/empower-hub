@@ -12,18 +12,18 @@ empower/
 
 **`workspace.config.json`** is the authoritative source for every repo's real path — every command/agent here resolves paths from it instead of hardcoding `../<repo>`. Whether a repo is actually cloned is checked live with `ls <path>` — never invent output for a repo that isn't present on disk.
 
-Read `constitution/EMPOWER-HUB-CONSTITUTION.md` and
-`constitution/ENGINEERING-PRINCIPLES.md` before doing substantive work here — they are the governing rules and the why behind every `speckit-*` skill and agent in this repository.
+Read `constitution/hub/hub-constitution.md` and
+`constitution/hub/hub-engineering-principles.md` before doing substantive work here — they are the governing rules and the why behind every `speckit-*` skill and agent in this repository.
 
 **Lean Artifact Policy**: This hub is lean by default. Prefer fewer files, shorter files, less duplication, and proposal-before-bulk-editing. Ask before creating or updating more than 2 files unless the user explicitly requested a broad update. See `misc/lean-artifact-policy.md`.
 
-**Artifact Minimalism**: One primary artifact per workflow step by default; a second file only when the policy's criteria are met. Current governance decisions at a glance: `constitution/current-hub-decisions.md`.
+**Artifact Minimalism**: One primary artifact per workflow step by default; a second file only when the policy's criteria are met. Current governance decisions at a glance: `constitution/hub/hub-current-decisions.md`.
 
 **Hub Release Notes**: Whenever a new hub command, agent, skill, workflow, or major capability is created, update `misc/release-notes.md` in the same change — Date, Functionality, Created By, and a Documentation link. Skip it for typo fixes or wording-only edits.
 
 ## Workspace Rules
 
-- **Hard rules** (full text and reasoning: `constitution/EMPOWER-HUB-CONSTITUTION.md` §4–§5): no product source code in this hub; no deploy; no commit, push, or PR as a side effect of a workflow step (committing and opening PRs are separate, explicit user actions); no changes to CI/CD, signing, infrastructure, secrets, or release configuration; hub artifacts in English; missing information goes to Open Questions, never guessed; product code never references the hub.
+- **Hard rules** (full text and reasoning: `constitution/hub/hub-constitution.md` §4–§5): no product source code in this hub; no deploy; no commit, push, or PR as a side effect of a workflow step (committing and opening PRs are separate, explicit user actions); no changes to CI/CD, signing, infrastructure, secrets, or release configuration; hub artifacts in English; missing information goes to Open Questions, never guessed; product code never references the hub.
 
 - **Do not make cross-repository changes without a plan.** Run `/orchestrate-feature` before editing code in more than one repo for the same piece of work.
 - Prefer small, incremental, backward-compatible changes. Additive third-party contract changes over breaking ones.
@@ -50,10 +50,10 @@ For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same 
         ⏸ human gate — a `Ready for PR` verdict before `/speckit-pull-request`
 9. `/speckit-pull-request` — create the draft PR after confirmation, then hand off the commit of the hub's work item files (the user commits and merges the hub branch)
 
-Everything stack-specific (rules, commands, repo skills, conventions) comes from `docs/governance/<stack>/speckit-profile.md`.
+Everything stack-specific (rules, commands, repo skills, conventions) comes from `constitution/<stack>/<stack>-speckit-profile.md`.
 
 These three gates are the hub's only formal human gates — see
-`constitution/EMPOWER-HUB-CONSTITUTION.md` Section 6.
+`constitution/hub/hub-constitution.md` Section 6.
 
 Specs, plans, tasks, and PR evidence for a work item live **once, in this hub** (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/ADO-<id>-<slug>/`). Repo-local code changes stay in their own repos and their own branches.
 
@@ -86,10 +86,10 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 
 | Path | Purpose |
 |---|---|
-| `constitution/` | Governing rules and principles, and the decisions ledger (`current-hub-decisions.md`) |
+| `constitution/hub/` | Hub-wide rules: the hub constitution, engineering principles and the decisions ledger (`hub-current-decisions.md`) |
+| `constitution/<stack>/` | Per-stack rules, one folder per `stack` in `workspace.config.json` (`ios`, `android`, `mockoon`): the Spec Kit profile, the stack constitution when it has one (iOS), and the generated current-state baseline |
 | `misc/` | Product and cross-platform reference material (the Sources of Truth above), lean policy, release notes |
 | `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
-| `docs/governance/<stack>/` | Per-stack Spec Kit profile, current-state baseline, and constitution (iOS) |
 | `docs/features/` | One page per product feature |
 | `misc/adr/` | Architecture Decision Records for cross-repo decisions |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |

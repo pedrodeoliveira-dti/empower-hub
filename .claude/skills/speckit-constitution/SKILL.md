@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-constitution
 
-Ported from the `speckit-constitution` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). There it amends the iOS repo's own constitution. Here it amends the **hub's** governance, the stack profiles and the stack constitutions that every `speckit-*` skill reads. Product repos own their in-repo rules (`AGENTS.md`, Android's `.claude/rules`…); this skill never edits them. A stack constitution kept in the hub (`docs/governance/<stack>/constitution.md`, iOS today) belongs to that stack's team: its tech lead is the approver.
+Ported from the `speckit-constitution` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). There it amends the iOS repo's own constitution. Here it amends the **hub's** governance, the stack profiles and the stack constitutions that every `speckit-*` skill reads. Product repos own their in-repo rules (`AGENTS.md`, Android's `.claude/rules`…); this skill never edits them. A stack constitution kept in the hub (`constitution/<stack>/<stack>-constitution.md`, iOS today) belongs to that stack's team: its tech lead is the approver.
 
 Changes to governing documents are deliberate and visible, never silent edits in passing (constitution §12). Until an owner is defined, an amendment needs explicit sign-off from whoever owns the hub initiative (§12 Open Question).
 
@@ -15,11 +15,11 @@ Changes to governing documents are deliberate and visible, never silent edits in
 
 | Target | File | Versioned? |
 |---|---|---|
-| Hub constitution | `constitution/EMPOWER-HUB-CONSTITUTION.md` | Yes (semver) |
-| Engineering principles | `constitution/ENGINEERING-PRINCIPLES.md` | Yes (semver) |
-| Decisions ledger | `constitution/current-hub-decisions.md` | No; it's an index and must match the documents above |
-| Stack profile | `docs/governance/<stack>/speckit-profile.md` | No; update its "Facts read … on <date>" line |
-| Stack constitution | `docs/governance/<stack>/constitution.md` | Yes (semver per its own Governance section) |
+| Hub constitution | `constitution/hub/hub-constitution.md` | Yes (semver) |
+| Engineering principles | `constitution/hub/hub-engineering-principles.md` | Yes (semver) |
+| Decisions ledger | `constitution/hub/hub-current-decisions.md` | No; it's an index and must match the documents above |
+| Stack profile | `constitution/<stack>/<stack>-speckit-profile.md` | No; update its "Facts read … on <date>" line |
+| Stack constitution | `constitution/<stack>/<stack>-constitution.md` | Yes (semver per its own Governance section) |
 
 - **Profile change driven by a repo change:** cite the repo file and commit it came from (`git -C <repo> show origin/<default>:<path>`).
 - **Repo rule wrong at the source:** say so and stop. The fix belongs to that repo's team.
@@ -89,7 +89,7 @@ Then ask for explicit sign-off: who approves, and "Apply this amendment? (yes/no
 
 | iOS `speckit-constitution` | Here | Why |
 |---|---|---|
-| Amends the iOS repo's `.specify/memory/constitution.md` | Amends the hub constitution, principles, ledger, stack profiles and stack constitutions (the iOS one now lives at `docs/governance/ios/constitution.md`) | The hub's flow is governed by these; repos own their in-repo rules |
+| Amends the iOS repo's `.specify/memory/constitution.md` | Amends the hub constitution, principles, ledger, stack profiles and stack constitutions (the iOS one now lives at `constitution/ios/ios-constitution.md`) | The hub's flow is governed by these; repos own their in-repo rules |
 | Fills an unratified template | Amendments only; adds a version line on first use | The hub constitution already exists |
 | Dependent list = iOS speckit skills, `AGENTS.md`, `README.md` | Hub skills, agents, hook, ledger, README, `CLAUDE.md`, the profile format | Hub-wide consistency |
 | Applies directly | Explicit sign-off with a named approver | Constitution §12 |

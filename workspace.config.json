@@ -5,19 +5,19 @@
       "path": "repos/MyIsn.Android",
       "platform": "android",
       "stack": "android",
-      "profile": "docs/governance/android/speckit-profile.md"
+      "profile": "constitution/android/android-speckit-profile.md"
     },
     "MyIsn.iOS": {
       "path": "repos/MyIsn.iOS",
       "platform": "ios",
       "stack": "ios",
-      "profile": "docs/governance/ios/speckit-profile.md"
+      "profile": "constitution/ios/ios-speckit-profile.md"
     },
     "Mockoon": {
       "path": "repos/Mockoon",
       "platform": "mock-backend",
       "stack": "mockoon",
-      "profile": "docs/governance/mockoon/speckit-profile.md"
+      "profile": "constitution/mockoon/mockoon-speckit-profile.md"
     }
   },
   "artifacts": {

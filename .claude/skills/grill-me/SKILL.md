@@ -42,7 +42,7 @@ These rules add to the method above; they do not replace it.
 - **Subject.** When `/speckit-clarify` hands over (or the hub is on a work item branch `<type>/ADO-<id>-<slug>`), the subject is that work item's `description/spec.md`, located as in [`speckit-specify`](../speckit-specify/SKILL.md#folder-contract-shared-with-the-later-spec-kit-skills). Start the tree from the spec's Open Questions, remaining `[NEEDS CLARIFICATION]` markers, and the categories `/speckit-clarify` reported as Deferred or Outstanding. Otherwise the subject is whatever the user names.
 - **Facts.** Look things up before asking, in this order:
   1. `description/pbi.md`, including its comments and history.
-  2. The hub's `docs/features/` and `docs/governance/<stack>/`.
+  2. The hub's `docs/features/` and `constitution/<stack>/`.
   3. The stack repo's code. Run `graphify query` from inside the repo first when `graphify-out/graph.json` exists, per `CLAUDE.md`.
 
   Sub-agents for this are read-only (`Explore`). Never edit code, `pbi.md` or Azure DevOps during a session.

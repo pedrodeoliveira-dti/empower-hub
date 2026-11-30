@@ -30,7 +30,7 @@ never write speculative analysis about a repo that isn't present.
 - workflow orchestration (`.claude/commands/speckit.*`, `.claude/skills/`)
 - durable artifacts (`specs/pbis/`, `specs/features/`, `specs/bugs/`)
 - cross-platform documentation (`docs/`)
-- this constitution and `ENGINEERING-PRINCIPLES.md`
+- this constitution and `hub-engineering-principles.md`
 
 The Hub does **not** own: product source code, deployment, CI/CD, secrets,
 infrastructure, release approval, or a repository's own code-review
@@ -200,7 +200,7 @@ Every implementation belongs to a repo: `MyIsn.Android`, `MyIsn.iOS`, or
 ## 12. Amendment and Precedence
 
 This constitution and
-[`ENGINEERING-PRINCIPLES.md`](ENGINEERING-PRINCIPLES.md) govern how work is
+[`hub-engineering-principles.md`](hub-engineering-principles.md) govern how work is
 done in this hub. Changes to either should be deliberate and visible, not
 silent edits made in passing during unrelated work.
 
@@ -216,7 +216,7 @@ silent edits made in passing during unrelated work.
   ([Section 6](#6-formal-human-gates)) is the one exception already built
   into the workflow, and even that gets recorded, never silently applied.
 
-[`docs/governance/current-hub-decisions.md`](../docs/governance/current-hub-decisions.md)
+[`docs/governance/hub-current-decisions.md`](../docs/governance/hub-current-decisions.md)
 is the day-to-day ledger this constitution is checked against by
 `/sync-context`; a change here keeps the ledger consistent in the same pass.
 Cross-repo architectural decisions that outlive one PBI are recorded as ADRs

@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Ported from the `speckit-clarify` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.clarify` command and the `pbi-clarification` method skill, so the steps and the method now live in one place. Differences are listed at the end.
 
-Clarification adds no approval step. The formal gates stay those in [constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates). Unknowns are recorded, never guessed (constitution §5).
+Clarification adds no approval step. The formal gates stay those in [constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates). Unknowns are recorded, never guessed (constitution §5).
 
 ## Step 1 — Locate the work item
 
@@ -47,7 +47,7 @@ A category earns a question only if a different answer would change scope, an ac
 For every candidate, try to settle it without the user first:
 
 1. `pbi.md`: description, acceptance criteria, **comments and history**.
-2. Hub docs: `docs/features/<journey>.md`, `docs/governance/<stack>/current-state.md`.
+2. Hub docs: `docs/features/<journey>.md`, `constitution/<stack>/<stack>-current-state.md`.
 3. The stack repo's code. If `<repo>/graphify-out/graph.json` exists, run `graphify query` from inside the repo before grepping. Read-only, and never touch another stack's repo.
 
 What you find becomes one of two things:

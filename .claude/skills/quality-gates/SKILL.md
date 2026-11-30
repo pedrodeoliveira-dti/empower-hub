@@ -5,7 +5,7 @@ description: Reference for what evidence each workflow stage needs (spec, plan, 
 
 # Quality Gates (evidence guide)
 
-**This skill adds no formal gate.** The hub has exactly three human gates (plan approval, tasks approval, review verdict) defined in [Constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates), and no others may be introduced. What follows is advisory: what good evidence looks like at each stage, so the three real gates are decided on facts. A "not ready" finding here is reported to the user and recorded in the artifact; it is never a new blocker.
+**This skill adds no formal gate.** The hub has exactly three human gates (plan approval, tasks approval, review verdict) defined in [Constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates), and no others may be introduced. What follows is advisory: what good evidence looks like at each stage, so the three real gates are decided on facts. A "not ready" finding here is reported to the user and recorded in the artifact; it is never a new blocker.
 
 ## Evidence by stage
 
@@ -35,13 +35,13 @@ When a change touches one of these, plan validation explicitly with the Evidence
 ## Evidence checklist
 
 - [ ] Each acceptance criterion maps to a test or a manual step with a result
-- [ ] Commands were actually run and output kept; nothing is reported passed that did not run ([Constitution §5](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#5-operational-invariants))
+- [ ] Commands were actually run and output kept; nothing is reported passed that did not run ([Constitution §5](../../../constitution/hub/hub-constitution.md#5-operational-invariants))
 - [ ] Unhappy paths covered for high-risk flows: denied permission, offline, expired session, server error
 - [ ] Per-platform proof; Android evidence never covers iOS
 - [ ] Mockoon routes validated (valid JSON, starts, expected response) when touched
 - [ ] Security considerations marked verified / not verified / unable to verify ([`security-review`](../security-review/SKILL.md))
 - [ ] Steps that could not run are recorded as manual follow-ups, never faked
-- [ ] Decisions and risk acceptances written into the owning artifact ([Constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates))
+- [ ] Decisions and risk acceptances written into the owning artifact ([Constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates))
 
 ## Rules
 

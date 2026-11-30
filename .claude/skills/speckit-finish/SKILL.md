@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-finish
 
-Ported from the `speckit-finish` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.review` command. Its verdict is the hub's third formal gate ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)), now recorded in `finish.md` instead of living only in chat. Every stack-specific value comes from the stack profile. Differences are listed at the end.
+Ported from the `speckit-finish` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.review` command. Its verdict is the hub's third formal gate ([constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates)), now recorded in `finish.md` instead of living only in chat. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
 **This skill never edits product code.** Fixes go through `/speckit-addition`.
 

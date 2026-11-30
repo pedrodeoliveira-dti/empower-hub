@@ -5,7 +5,7 @@ description: Methodology for verifying an implementation actually satisfies its 
 
 # QA Review
 
-The method behind the `qa-reviewer` agent. It checks that "review is against artifacts, not preference" actually held — see [`constitution/ENGINEERING-PRINCIPLES.md`](../../../constitution/ENGINEERING-PRINCIPLES.md).
+The method behind the `qa-reviewer` agent. It checks that "review is against artifacts, not preference" actually held — see [`constitution/hub/hub-engineering-principles.md`](../../../constitution/hub/hub-engineering-principles.md).
 
 ## 1. Trace, don't sample
 

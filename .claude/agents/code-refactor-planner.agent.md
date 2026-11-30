@@ -10,7 +10,7 @@ You are the **refactor planner** for the Empower hub. Given a refactoring goal i
 ## Read first
 
 1. [`.claude/skills/safe-refactoring/SKILL.md`](../skills/safe-refactoring/SKILL.md) — the rules every step of your plan must satisfy.
-2. The target repo's own `CLAUDE.md` / `AGENTS.md` and docs — its architecture and lint rules override generic advice ([`ENGINEERING-PRINCIPLES.md`](../../constitution/ENGINEERING-PRINCIPLES.md) Principle 6). Resolve its path from `workspace.config.json` and confirm it is cloned.
+2. The target repo's own `CLAUDE.md` / `AGENTS.md` and docs — its architecture and lint rules override generic advice ([`hub-engineering-principles.md`](../../constitution/hub/hub-engineering-principles.md) Principle 6). Resolve its path from `workspace.config.json` and confirm it is cloned.
 3. If `<repo>/graphify-out/graph.json` exists, use `graphify query` / `graphify path` to find callers and dependents before reading source.
 4. The existing tests around the code, and `misc/api-contracts.md` if networking is involved.
 
@@ -46,5 +46,5 @@ Suggested verification per step: <the repo's own build/test/lint commands from i
 - Steps are small and ordered so the repo builds and tests pass after each one; tests come before the code they protect.
 - No contract, UI, copy, analytics, or storage-format change. If one is unavoidable, flag it as a separate change that needs its own spec.
 - One repo per plan; a refactor in both apps is two plans (Constitution §11).
-- The plan feeds `plan.md` / `tasks.md` and their approval gates; it is not itself an approval, and it adds no gate ([Constitution §6](../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)).
+- The plan feeds `plan.md` / `tasks.md` and their approval gates; it is not itself an approval, and it adds no gate ([Constitution §6](../../constitution/hub/hub-constitution.md#6-formal-human-gates)).
 - Read-only. No commit, push, or product code in the hub.

@@ -64,11 +64,11 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 /speckit-pull-request                shows the draft, asks before creating it; hub-files commit hand-off
 ```
 
-- The three gates are the hub's **only** formal human gates ([constitution §6](constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). Chaining commands never skips them.
+- The three gates are the hub's **only** formal human gates ([constitution §6](constitution/hub/hub-constitution.md#6-formal-human-gates)). Chaining commands never skips them.
 - Checklist, analyze, converge, smoke tests and addition are *stages*, not gates.
-- Each work item has one stack; everything stack-specific comes from `docs/governance/<stack>/speckit-profile.md`.
+- Each work item has one stack; everything stack-specific comes from `constitution/<stack>/<stack>-speckit-profile.md`.
 - Specs, plans, tasks, and PR evidence live **once, here in the hub** (`docs/pbis/<stack>/` and, for bugs, `docs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch (`spike/ADO-<task-id>-<slug>` for an iOS Spike).
-- Multi-repo change? One work item per stack, each through its own flow; a plan lists what it needs from other repos under Cross-Stack Dependencies ([constitution §11](constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy)).
+- Multi-repo change? One work item per stack, each through its own flow; a plan lists what it needs from other repos under Cross-Stack Dependencies ([constitution §11](constitution/hub/hub-constitution.md#11-platform-autonomy)).
 
 ---
 
@@ -230,7 +230,7 @@ Catalog: [`.claude/agents/agents.md`](.claude/agents/agents.md). You rarely call
 | `code-reviewer` | `/speckit-finish` stage 2 | Diff review against artifacts, repo standards, style guide, observability, contracts |
 | `qa-reviewer` | `/speckit-finish` stage 3 | Criteria → evidence; security considerations verified / not verified; spec drift |
 | `cross-platform-reviewer` | `/speckit-finish` (sibling work item on another stack) | Android vs. iOS vs. Mockoon drift: behavior, flags, contract, analytics |
-| `current-state-analyzer` | `/speckit-plan` research; `docs/governance/<stack>/current-state.md` | How a feature is implemented today |
+| `current-state-analyzer` | `/speckit-plan` research; `constitution/<stack>/<stack>-current-state.md` | How a feature is implemented today |
 | `documentation-maintainer` | `/sync-context` | Deeper doc drift; proposes minimal fixes |
 | `code-refactor-planner` | `safe-refactoring` | Plans a behavior-preserving refactor |
 
@@ -267,9 +267,9 @@ Each rule has **one owning file**; everything else links to it (see [`misc/lean-
 
 | Topic | Owner |
 |---|---|
-| Hard rules, boundaries, the 3 gates, contract/security/platform rules, amendment | [`constitution/EMPOWER-HUB-CONSTITUTION.md`](constitution/EMPOWER-HUB-CONSTITUTION.md) (§1–§12) |
-| The *why*: 8 engineering principles | [`constitution/ENGINEERING-PRINCIPLES.md`](constitution/ENGINEERING-PRINCIPLES.md) |
-| Current decisions at a glance (index only) | [`constitution/current-hub-decisions.md`](constitution/current-hub-decisions.md) |
+| Hard rules, boundaries, the 3 gates, contract/security/platform rules, amendment | [`constitution/hub/hub-constitution.md`](constitution/hub/hub-constitution.md) (§1–§12) |
+| The *why*: 8 engineering principles | [`constitution/hub/hub-engineering-principles.md`](constitution/hub/hub-engineering-principles.md) |
+| Current decisions at a glance (index only) | [`constitution/hub/hub-current-decisions.md`](constitution/hub/hub-current-decisions.md) |
 | File-count limits, artifact minimalism, Lean Mode | [`misc/lean-artifact-policy.md`](misc/lean-artifact-policy.md) |
 | Cross-repo architecture decisions | [`misc/adr/`](misc/adr/README.md) (use `ADR-Template.md`; never edit history — supersede) |
 | New capability log | [`misc/release-notes.md`](misc/release-notes.md) |
@@ -289,12 +289,15 @@ empower/
 ├── CLAUDE.md                     entry point for Claude (pointers, not restatements)
 ├── README.md                     this guide
 ├── workspace.config.json         repo paths (single source of truth)
-├── constitution/                 EMPOWER-HUB-CONSTITUTION.md, ENGINEERING-PRINCIPLES.md, current-hub-decisions.md
+├── constitution/                 one folder per scope
+│   ├── hub/                      hub-constitution.md, hub-engineering-principles.md, hub-current-decisions.md
+│   ├── ios/                      ios-constitution.md, ios-speckit-profile.md, ios-current-state.md
+│   ├── android/                  android-speckit-profile.md, android-current-state.md
+│   └── mockoon/                  mockoon-speckit-profile.md, mockoon-current-state.md
 ├── misc/                         product & cross-platform reference, lean policy, release notes (see below)
 │   └── adr/                      ADR README + ADR-Template.md
 ├── docs/
 │   ├── pbis/, bugs/              one folder per work item (see below)
-│   ├── governance/<stack>/       speckit-profile.md, current-state.md, constitution.md (iOS)
 │   └── features/                 one page per product feature
 ├── specs/                        legacy layout (po/ drafts); work items now live in docs/pbis/ and docs/bugs/
 ├── .claude/
@@ -304,7 +307,6 @@ empower/
 │   ├── hooks/                    enforce-one-repo, check-upstream, token-log-*
 │   └── settings.json             permissions + hooks (settings.local.json is yours, uncommitted)
 ├── .ai/                          LLM navigation index (repo.yaml, symbols.yaml)
-├── .github/                      copilot-instructions.md, instructions/mermaid.instructions.md
 └── repos/                        Mockoon/, MyIsn.Android/, MyIsn.iOS/ — child repos (not tracked here)
 ```
 
@@ -320,7 +322,7 @@ empower/
 | `style-guide.md` | **Any** UI-visible change in Android or iOS — colors, typography, spacing, components, icons, logos |
 | `docs/features/*.md` | You need a feature's behavior (login/onboarding, visits, courses/LMS, ISN ID wallet, hazard assistant, quick check, toolbox talks, and more — index in `docs/features/README.md`) |
 | `lean-artifact-policy.md` | Before creating or updating more than 2 files here |
-| `constitution/current-hub-decisions.md` | You want the current rules at a glance |
+| `constitution/hub/hub-current-decisions.md` | You want the current rules at a glance |
 | `release-notes.md` | You add a new command/agent/skill/capability |
 | `improvements.md` | You have an idea to improve the hub |
 | `hub-gap-analysis.md` | You want to know what was adopted from the Potbelly hub and what was left out |
@@ -337,7 +339,6 @@ docs/bugs/<android|ios|mockoon>/ADO-<id>-<slug>/     Bug work items
 docs/pbis/<stack>/technical-refinement/              /technical-refinement archives
 docs/pbis/_sprint-pulls/                             /pull-sprint-pbis history
 docs/bugs/<stack>/drafts/                            /bug-report drafts (no ADO id yet)
-docs/governance/<stack>/                             current-state.md baseline, speckit-profile.md
 specs/po/<feature-slug>/                             PO flow drafts (before a work item exists)
 ```
 
@@ -349,10 +350,10 @@ specs/po/<feature-slug>/                             PO flow drafts (before a wo
 
 | Task | How |
 |---|---|
-| Docs feel stale, or a repo was just cloned or changed a lot | `/document-projects` — read-only over the child repos; **regenerates** `misc/` and the `docs/governance/<stack>/current-state.md` baselines from the real code (not append-only; this hub's docs have no undo beyond git), so review the diff |
+| Docs feel stale, or a repo was just cloned or changed a lot | `/document-projects` — read-only over the child repos; **regenerates** `misc/` and the `constitution/<stack>/<stack>-current-state.md` baselines from the real code (not append-only; this hub's docs have no undo beyond git), so review the diff |
 | Check hub files and docs for drift | `/sync-context` (audit first, then approve fixes) |
 | Added a command, agent, skill, or ADR | Add the `misc/release-notes.md` row; add it to `.claude/agents/agents.md` if an agent; extend `.ai/symbols.yaml` |
-| Changed a governance rule | Edit the **owning** file only, then keep `current-hub-decisions.md` consistent |
+| Changed a governance rule | Edit the **owning** file only, then keep `hub-current-decisions.md` consistent |
 | Code exploration in a child repo | If `<repo>/graphify-out/graph.json` exists, run `graphify query "<question>"` (or `path` / `explain`) from inside that repo before grepping. A hub session doesn't inherit a child repo's own hooks, so the hub `CLAUDE.md` asks for this explicitly |
 | Mock backend | `repos/Mockoon/` has its own README; environments are merged from `mockoon-configs/` (`scripts/merge-configs.js`) |
 

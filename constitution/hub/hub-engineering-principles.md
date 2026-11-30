@@ -3,7 +3,7 @@
 ## Purpose
 
 These principles translate
-[`EMPOWER-HUB-CONSTITUTION.md`](EMPOWER-HUB-CONSTITUTION.md) into what a
+[`hub-constitution.md`](hub-constitution.md) into what a
 `speckit.*` command actually does at each stage — not general engineering
 advice. Each principle names the commands that enforce it and the
 artifacts it produces or checks. Repository-specific engineering
@@ -88,7 +88,7 @@ personal preference for how the problem could have been solved.
 **How to apply:** every acceptance criterion in `spec.md` traces to
 evidence in `pr-evidence.md`; every task in `tasks.md` is marked done; any
 🔴 Must Fix finding blocks the `Ready for PR` verdict (Gate 3) — see
-[`EMPOWER-HUB-CONSTITUTION.md` Section 6](EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates).
+[`hub-constitution.md` Section 6](hub-constitution.md#6-formal-human-gates).
 
 ## Principle 6: Repository conventions override hub assumptions
 

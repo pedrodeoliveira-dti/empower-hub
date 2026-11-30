@@ -1,7 +1,7 @@
 # Spec Kit profile — Mockoon
 
-Read by every `speckit-*` skill for work items whose stack is `mockoon`. Format: [`speckit-specify` → Stack profile](../../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
-Facts read from `repos/Mockoon` at `master` on 2026-11-27. The repo's own documentation wins on conflict (constitution §4).
+Read by every `speckit-*` skill for work items whose stack is `mockoon`. Format: [`speckit-specify` → Stack profile](../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
+Facts read from `repos/Mockoon` at `master` on 2026-11-27. The repo's own documentation wins on conflict (hub constitution §4).
 
 ## Identity
 
@@ -20,16 +20,16 @@ Facts read from `repos/Mockoon` at `master` on 2026-11-27. The repo's own docume
 3. `docs/mobile-login-levers.md`, `docs/kiosk-levers.md` — request-driven scenario levers.
 4. `specs/VMS-Kiosk/VmsKiosk_v1.yaml` — kiosk contract.
 5. `scripts/merge-configs.js` — the merge the pipeline runs.
-6. Hub: [`docs/governance/mockoon/current-state.md`](current-state.md) (route counts are stale, see Open questions) and [`misc/api-contracts.md`](../../../misc/api-contracts.md).
+6. Hub: [`constitution/mockoon/mockoon-current-state.md`](mockoon-current-state.md) (route counts are stale, see Open questions) and [`misc/api-contracts.md`](../../misc/api-contracts.md).
 
 ## Quality gates
 
 1. Every changed environment file is valid JSON.
 2. `merge-configs.js` exits 0 (no duplicate UUID across files, URL-safe folder names) and introduces no new duplicate `METHOD endpoint` warning.
 3. The changed environment starts with the Mockoon CLI.
-4. The changed route returns the shape stated in the spec's Third-Party Contract Impact, for every scenario the spec names; the mock mirrors the real contract (constitution §9).
+4. The changed route returns the shape stated in the spec's Third-Party Contract Impact, for every scenario the spec names; the mock mirrors the real contract (hub constitution §9).
 5. A new lever is documented in the matching `docs/*-levers.md`.
-6. No change to `azure-pipelines.yml` or `Dockerfile` (constitution §5).
+6. No change to `azure-pipelines.yml` or `Dockerfile` (hub constitution §5).
 
 ## Architecture and layer order
 
@@ -87,7 +87,7 @@ Nothing documented. Hub rules apply.
 ## Open questions
 
 - `empower.json` (the main mobile mock) has no lever document; scenarios there need temporary edits.
-- The hub's `current-state.md` route counts are stale (it says 133 routes in `empower.json`; there are 140).
+- The hub's `mockoon-current-state.md` route counts are stale (it says 133 routes in `empower.json`; there are 140).
 - No commit-message convention is documented.
 - No app consumer of `isn-mobile.json` has been confirmed.
 - There is an uncommitted change on `master` in `mockoon-configs/empower/empower.json` (profile `isEmailVerified`); smoke tests must not mistake it for a baseline.

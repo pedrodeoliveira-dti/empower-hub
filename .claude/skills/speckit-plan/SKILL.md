@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Ported from the `speckit-plan` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.plan` and `/speckit.validation-plan` commands. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
-`plan.md`'s **Approval Status** is the hub's first formal gate ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). This skill never implements anything and never edits a product repo.
+`plan.md`'s **Approval Status** is the hub's first formal gate ([constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates)). This skill never implements anything and never edits a product repo.
 
 ## Step 1 — Locate and load
 
@@ -104,7 +104,7 @@ Use [`templates/plan-template.md`](templates/plan-template.md). Keep section ord
 | iOS `speckit-plan` | Here | Why |
 |---|---|---|
 | `setup-plan.sh` + `.specify/feature.json` | Folder contract + `workspace.config.json` | No `.specify/` in the hub |
-| Constitution Check against `.specify/memory/constitution.md` | Rules Check against the stack profile's quality gates, the stack constitution when there is one (`docs/governance/ios/constitution.md`), and hub constitution rules | Works for Android and Mockoon, which have no constitution yet |
+| Constitution Check against `.specify/memory/constitution.md` | Rules Check against the stack profile's quality gates, the stack constitution when there is one (`constitution/ios/ios-constitution.md`), and hub constitution rules | Works for Android and Mockoon, which have no constitution yet |
 | Generic "Options" source tree in the template | Real paths only, grouped by module | Empower repos have fixed layouts |
 | Generic research agents | graphify + `current-state-analyzer` + `Explore`, read-only, with `file:line` | Reuse hub agents; ground decisions in code |
 | No approval | `Approval Status` block (gate 1), reset to `Pending` on material change | Constitution §6 |

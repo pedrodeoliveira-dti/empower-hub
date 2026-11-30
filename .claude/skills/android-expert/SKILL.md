@@ -24,7 +24,7 @@ A routing layer for hub sessions. `repos/MyIsn.Android/` holds the facts; this s
 
 ## Delegate to the repo skill
 
-Mapping owned by the stack profile, [`docs/governance/android/speckit-profile.md`](../../../docs/governance/android/speckit-profile.md) `## Repo skills`; summary, verified against the repo's skill folders:
+Mapping owned by the stack profile, [`constitution/android/android-speckit-profile.md`](../../../constitution/android/android-speckit-profile.md) `## Repo skills`; summary, verified against the repo's skill folders:
 
 | Task | Skill |
 |---|---|

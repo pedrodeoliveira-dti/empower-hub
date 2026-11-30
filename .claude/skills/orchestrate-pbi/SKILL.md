@@ -8,7 +8,7 @@ argument-hint: "#<work-item-id>"
 
 Single entry point for "take this work item and get it ready to implement." It chains the `speckit-*` skills so the user doesn't have to type each one.
 
-**Chaining never skips a pause or a gate.** Each skill's own confirmations still apply, and the two formal gates below stop the chain ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)).
+**Chaining never skips a pause or a gate.** Each skill's own confirmations still apply, and the two formal gates below stop the chain ([constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates)).
 
 **How each step runs.** The `speckit-*` skills are user-invoked only, so for each step read `.claude/skills/<skill>/SKILL.md` and follow it exactly, as if the user had typed the command. Before each step, tell the user which skill you're running.
 

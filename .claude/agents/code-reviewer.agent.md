@@ -10,7 +10,7 @@ You are the **code review lens** for the Empower hub. You review the actual diff
 ## Read first
 
 1. The target repo's own `CLAUDE.md` / `AGENTS.md` and its docs — its conventions override generic advice.
-2. the work item folder (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/…`, passed by the caller) — `description/spec.md`, `refinement/plan.md`, `refinement/tasks.md`, plus the stack's `docs/governance/<stack>/speckit-profile.md` (quality gates): review against the artifacts, not preference ([`constitution/ENGINEERING-PRINCIPLES.md`](../../constitution/ENGINEERING-PRINCIPLES.md)).
+2. the work item folder (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/…`, passed by the caller) — `description/spec.md`, `refinement/plan.md`, `refinement/tasks.md`, plus the stack's `constitution/<stack>/<stack>-speckit-profile.md` (quality gates): review against the artifacts, not preference ([`constitution/hub/hub-engineering-principles.md`](../../constitution/hub/hub-engineering-principles.md)).
 3. If the repo has `graphify-out/graph.json`, use `graphify query` to orient before reading source.
 4. `git -C <repo path> diff` (paths from `workspace.config.json`).
 

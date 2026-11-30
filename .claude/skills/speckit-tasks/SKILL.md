@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Ported from the `speckit-tasks` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.tasks` command. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
-`tasks.md`'s **Approval Status** is the hub's second formal gate ([constitution §6](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)).
+`tasks.md`'s **Approval Status** is the hub's second formal gate ([constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates)).
 
 ## Step 0 — Check gate 1
 

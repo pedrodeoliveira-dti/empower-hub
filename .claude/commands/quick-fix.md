@@ -7,7 +7,7 @@ allowed-tools: Read, Glob, Grep, Edit, Bash(ls:*), Bash(git -C * branch:*), Bash
 
 # quick-fix
 
-A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny, well-understood fixes, so none of the three formal gates in [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates) are touched or satisfied by it. The hub holds no product code: edits happen only inside the one child repo.
+A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny, well-understood fixes, so none of the three formal gates in [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md#6-formal-human-gates) are touched or satisfied by it. The hub holds no product code: edits happen only inside the one child repo.
 
 ## Step 1 — Resolve repo and branch
 
@@ -16,7 +16,7 @@ A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny,
 
 ## Step 2 — Read the repo's own guidance first
 
-1. The repo's `CLAUDE.md` and any repo-local skills relevant to the problem (invoke instead of hand-writing logic; the profile's `## Repo skills` in `docs/governance/<stack>/speckit-profile.md` maps them).
+1. The repo's `CLAUDE.md` and any repo-local skills relevant to the problem (invoke instead of hand-writing logic; the profile's `## Repo skills` in `constitution/<stack>/<stack>-speckit-profile.md` maps them).
 2. Per hub `CLAUDE.md` ("Code Exploration in Product Repos"): if `<repo>/graphify-out/graph.json` exists, run `graphify query "<question>"` from inside the repo before grepping. If absent, explore normally.
 3. Only the source/test files the problem implicates.
 

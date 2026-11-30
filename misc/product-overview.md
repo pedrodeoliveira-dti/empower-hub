@@ -38,7 +38,7 @@ Found as a distinct feature area in **both** apps (folder names in `repos/MyIsn.
 
 ## Functional documentation
 
-Each domain above has its own functional doc — purpose, real user journey, business rules found in code, platform parity, and open questions for a PO — under [`docs/features/`](features/README.md).
+Each domain above has its own functional doc — purpose, real user journey, business rules found in code, platform parity, and open questions for a PO — under [`docs/features/`](../docs/features/README.md).
 
 ## Known gaps
 

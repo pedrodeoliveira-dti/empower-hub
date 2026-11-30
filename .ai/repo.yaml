@@ -1,5 +1,5 @@
 # AI navigation entry point. Read this first.
-# Human docs remain the source of truth: CLAUDE.md, docs/, constitution/.
+# Human docs remain the source of truth: CLAUDE.md, constitution/, misc/, docs/.
 # This file only references; it never duplicates prose from those sources.
 
 project:
@@ -20,9 +20,10 @@ project:
       platform: mock-backend
 
 governance:
-  constitution: constitution/EMPOWER-HUB-CONSTITUTION.md
-  principles: constitution/ENGINEERING-PRINCIPLES.md
-  decisions_ledger: constitution/current-hub-decisions.md
+  constitution: constitution/hub/hub-constitution.md
+  principles: constitution/hub/hub-engineering-principles.md
+  decisions_ledger: constitution/hub/hub-current-decisions.md
+  stacks: constitution/<stack>/   # <stack>-speckit-profile.md, <stack>-constitution.md (iOS), <stack>-current-state.md; <stack> from workspace.config.json
   lean_policy: misc/lean-artifact-policy.md
   adrs: misc/adr/README.md
 

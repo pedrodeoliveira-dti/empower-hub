@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Edit|Write|MultiEdit) — mechanically enforces this hub's
-# "one product repo per session" rule (constitution/EMPOWER-HUB-CONSTITUTION.md
+# "one product repo per session" rule (constitution/hub/hub-constitution.md
 # Section 11; .claude/skills/speckit-implement/SKILL.md) instead of relying only on
 # prompt instructions.
 #
@@ -52,6 +52,6 @@ if [ -f "$switch_file" ]; then
   exit 0
 fi
 
-reason="Hub rule (constitution/EMPOWER-HUB-CONSTITUTION.md Section 11, .claude/skills/speckit-implement/SKILL.md): one product repo per session. This session already wrote inside ${locked_repo}; blocking this write inside ${repo}. If the user has explicitly confirmed switching repos for this task, run this exact command, then retry the edit: mkdir -p ${state_dir} && touch ${switch_file}"
+reason="Hub rule (constitution/hub/hub-constitution.md Section 11, .claude/skills/speckit-implement/SKILL.md): one product repo per session. This session already wrote inside ${locked_repo}; blocking this write inside ${repo}. If the user has explicitly confirmed switching repos for this task, run this exact command, then retry the edit: mkdir -p ${state_dir} && touch ${switch_file}"
 
 jq -n --arg reason "$reason" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'

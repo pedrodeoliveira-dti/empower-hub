@@ -5,7 +5,7 @@ description: Create Mermaid diagrams of cross-repository flows and impact for Em
 
 # Architecture Diagrams
 
-The hub holds no product code, so a diagram here shows **flow and impact** at the level a spec or plan would describe it, never class or file structure lifted from source. Follow the repo-wide rules in [`.github/instructions/mermaid.instructions.md`](../../../.github/instructions/mermaid.instructions.md) for syntax and validation.
+The hub holds no product code, so a diagram here shows **flow and impact** at the level a spec or plan would describe it, never class or file structure lifted from source.
 
 ## When to use
 

@@ -15,7 +15,7 @@ concise.
 - Specs, plans, tasks, and PR evidence live once, in this hub
   (`specs/<type>/<task-id>-<slug>/`).
 
-See [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-CONSTITUTION.md).
+See [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md).
 
 ## Lean Artifacts
 
@@ -33,13 +33,13 @@ See [`misc/lean-artifact-policy.md`](../misc/lean-artifact-policy.md).
 
 - Everything stack-specific in the `speckit-*` skills (rule sources, quality
   gates, commands, repo skills, conventions, smoke-test recipes) comes from
-  `docs/governance/<stack>/speckit-profile.md`, registered in
+  `constitution/<stack>/<stack>-speckit-profile.md`, registered in
   `workspace.config.json`. The repo's own docs win on conflict (constitution §4).
 - Who runs builds and tests follows each repo: the user on iOS, the agent on
   Android and Mockoon. Results are recorded only when they actually ran or the
   user reported them (constitution §5).
 - A stack may have a versioned constitution next to its profile
-  (`docs/governance/<stack>/constitution.md`: iOS today, Android planned). The
+  (`constitution/<stack>/<stack>-constitution.md`: iOS today, Android planned). The
   `speckit-*` skills check its principles and Hard Constraints with the
   profile's quality gates. On conflict with the repo's own docs, the repo wins
   until the stack's tech lead amends it through `/speckit-constitution`.
@@ -53,7 +53,7 @@ See [`.claude/skills/speckit-specify/SKILL.md`](../.claude/skills/speckit-specif
   `Ready for PR` verdict before `/speckit.pull-request`.
 - Gates apply per repo when a change spans more than one.
 
-See [`constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates`](../../constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates).
+See [`constitution/hub/hub-constitution.md#6-formal-human-gates`](../../constitution/hub/hub-constitution.md#6-formal-human-gates).
 
 ## Cross-Repo Work
 
@@ -72,7 +72,7 @@ and [`README.md`](../../README.md#implementing-android-and-ios-in-parallel).
 - Security review is manual; the never-log list applies to hub artifacts too.
 - Cross-repo decisions that outlive one PBI are ADRs; ADRs are superseded, never edited.
 
-See [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-CONSTITUTION.md) §9–§11 and [`decisions/adr/README.md`](../../decisions/adr/README.md).
+See [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md) §9–§11 and [`decisions/adr/README.md`](../../decisions/adr/README.md).
 
 ## MCP and Tooling
 
@@ -80,13 +80,13 @@ See [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-
 - Work items are fetched with the `az boards` CLI and PRs created with `az repos pr create` (after explicit confirmation), not through an MCP server.
 - Azure DevOps MCP, where a product repo registers one, is for ad hoc manual queries unless the user asks for a specific run. Skills that already use it (`technical-refinement`, `po-*`, `pull-sprint-pbis`) do so only when the user invokes them. `/speckit-specify` requires it explicitly (hub `.mcp.json`, server `azure-devops`) and is user-invoked only.
 
-See [`constitution/EMPOWER-HUB-CONSTITUTION.md#8-mcp-and-external-tooling-boundaries`](../../constitution/EMPOWER-HUB-CONSTITUTION.md#8-mcp-and-external-tooling-boundaries).
+See [`constitution/hub/hub-constitution.md#8-mcp-and-external-tooling-boundaries`](../../constitution/hub/hub-constitution.md#8-mcp-and-external-tooling-boundaries).
 
 ## Repo Scope of Commands
 
 - `/speckit.implement`, `/speckit.validate`, and `/speckit.review` run on exactly one repo per invocation; multi-repo changes run once per repo.
 
-See [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-CONSTITUTION.md) §11.
+See [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md) §11.
 
 ## Code Exploration
 

@@ -194,18 +194,18 @@ symbols:
     path: .claude/skills/technical-refinement/SKILL.md
     description: "Validate a PBI, ground it in the real iOS/Android/Mockoon code, and draft the matching platform template as a starting direction on each of its child task work "
   # Governance
-  - name: "constitution"
+  - name: "hub-constitution"
     kind: governance
-    path: constitution/EMPOWER-HUB-CONSTITUTION.md
-  - name: "engineering-principles"
+    path: constitution/hub/hub-constitution.md
+  - name: "hub-engineering-principles"
     kind: governance
-    path: constitution/ENGINEERING-PRINCIPLES.md
-  - name: "current-hub-decisions"
+    path: constitution/hub/hub-engineering-principles.md
+  - name: "hub-current-decisions"
     kind: ledger
-    path: constitution/current-hub-decisions.md
+    path: constitution/hub/hub-current-decisions.md
   - name: "adr"
     kind: adr-folder
     path: misc/adr/README.md
   - name: "speckit-profiles"
     kind: governance
-    path: docs/governance/<stack>/speckit-profile.md
+    path: constitution/<stack>/<stack>-speckit-profile.md

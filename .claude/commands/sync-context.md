@@ -11,8 +11,8 @@ Drift-control command. **Audit first: every run produces a drift report and stop
 
 ## What it reads
 
-- `constitution/current-hub-decisions.md` — the ledger everything else is checked against
-- `constitution/*.md`, `CLAUDE.md`, `README.md`
+- `constitution/hub/hub-current-decisions.md` — the ledger everything else is checked against
+- `constitution/**/*.md` (hub and per-stack), `CLAUDE.md`, `README.md`
 - `docs/*.md` (`product-overview`, `architecture`, `cross-platform-flows`, `api-contracts`, `observability`, `style-guide`, `features/`)
 - `.claude/commands/`, `.claude/agents/` (+ `agents.md`), `.claude/skills/*/SKILL.md`, `.claude/hooks/`
 - `workspace.config.json`
@@ -41,7 +41,7 @@ If an argument is given, audit only that area.
 | `misc/architecture.md`, `cross-platform-flows.md`, `docs/features/*` | they describe modules, screens, or flows that the product repos no longer have — or omit ones they now have |
 | `misc/api-contracts.md` | an endpoint or mock contract differs from `repos/Mockoon/mockoon-configs` or the app clients |
 | `misc/style-guide.md` | tokens differ from the Android/iOS design-token files |
-| `docs/governance/*/current-state.md`, `docs/governance/*/speckit-profile.md` | older than the repo's recent commits (`git -C <path> log -1 --format=%cd`) |
+| `constitution/*/*-current-state.md`, `constitution/*/*-speckit-profile.md` | older than the repo's recent commits (`git -C <path> log -1 --format=%cd`) |
 
 Classify every finding **Stale** (says something now false) or **Incomplete** (true but missing something). Do not report stylistic differences.
 

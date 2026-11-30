@@ -5,7 +5,7 @@ description: Reusable method for assessing how a change affects MyIsn.Android, M
 
 # Cross-Platform Impact
 
-The method for the impact question; [`orchestrate-feature`](../orchestrate-feature/SKILL.md) and the `product-orchestrator` agent decide *when* to ask it, [`product-context`](../product-context/SKILL.md) holds the short checklist. Rules on contracts and clients live in [Constitution §9](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#9-api-compatibility-and-client-impact) and [§11](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy); do not restate them, apply them.
+The method for the impact question; [`orchestrate-feature`](../orchestrate-feature/SKILL.md) and the `product-orchestrator` agent decide *when* to ask it, [`product-context`](../product-context/SKILL.md) holds the short checklist. Rules on contracts and clients live in [Constitution §9](../../../constitution/hub/hub-constitution.md#9-api-compatibility-and-client-impact) and [§11](../../../constitution/hub/hub-constitution.md#11-platform-autonomy); do not restate them, apply them.
 
 ## 1. Ground it
 

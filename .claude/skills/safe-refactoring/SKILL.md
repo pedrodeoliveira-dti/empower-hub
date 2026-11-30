@@ -5,7 +5,7 @@ description: Rules for behavior-preserving refactors in the Kotlin/Jetpack Compo
 
 # Safe Refactoring
 
-A refactor changes structure, never behavior. The `code-refactor-planner` agent plans with these rules; `/speckit-implement` and `/speckit-finish` hold the change to them. The target repo's own `CLAUDE.md` and conventions win over anything generic here ([`ENGINEERING-PRINCIPLES.md`](../../../constitution/ENGINEERING-PRINCIPLES.md) Principle 6).
+A refactor changes structure, never behavior. The `code-refactor-planner` agent plans with these rules; `/speckit-implement` and `/speckit-finish` hold the change to them. The target repo's own `CLAUDE.md` and conventions win over anything generic here ([`hub-engineering-principles.md`](../../../constitution/hub/hub-engineering-principles.md) Principle 6).
 
 ## 1. Pin behavior before touching code
 
@@ -19,7 +19,7 @@ One mechanical move per step (extract, rename, move, inline). The repo builds, l
 
 | Must not change | Because |
 |---|---|
-| Third-party contract (request/response shape, headers, status handling) | Older installed versions and Mockoon depend on it ([Constitution §9](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#9-api-compatibility-and-client-impact)) |
+| Third-party contract (request/response shape, headers, status handling) | Older installed versions and Mockoon depend on it ([Constitution §9](../../../constitution/hub/hub-constitution.md#9-api-compatibility-and-client-impact)) |
 | Visible UI, copy, accessibility labels | A visual change is a feature; see [`misc/style-guide.md`](../../../misc/style-guide.md) |
 | Analytics event names/params, feature-flag keys | Downstream reporting and Remote Config |
 | Persisted formats, keychain / secure storage keys, DB schema | Upgrades must keep reading old data |

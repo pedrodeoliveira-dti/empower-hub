@@ -6,7 +6,7 @@
 **Approval Notes**:
 
 **Work Item**: [ADO-[ID]](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/[ID]) · **Stack**: [ios | android | mockoon] · **Branch**: `[feature|bugfix|spike]/ADO-[ID]-[slug]`
-**Spec**: [../description/spec.md](../description/spec.md) · **Profile**: [`docs/governance/[stack]/speckit-profile.md`] · **Date**: [DATE]
+**Spec**: [../description/spec.md](../description/spec.md) · **Profile**: [`constitution/[stack]/[stack]-speckit-profile.md`] · **Date**: [DATE]
 
 ## Summary
 
@@ -31,7 +31,7 @@
 | Rule | Source | Status | How this plan complies |
 |---|---|---|---|
 | [Profile quality gate N] | [profile / repo file] | ✅ / ⚠️ justified / ❌ | [...] |
-| [Stack constitution principle touched / Hard Constraints — only when the stack has one] | `docs/governance/[stack]/constitution.md` | | |
+| [Stack constitution principle touched / Hard Constraints — only when the stack has one] | `constitution/[stack]/[stack]-constitution.md` | | |
 | Observability and never-log list | constitution §7, `misc/observability.md` | | |
 | Contract compatibility and older app versions | constitution §9 | | |
 | Security and privacy | constitution §10 | | |
