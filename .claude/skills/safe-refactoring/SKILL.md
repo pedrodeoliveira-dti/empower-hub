@@ -20,7 +20,7 @@ One mechanical move per step (extract, rename, move, inline). The repo builds, l
 | Must not change | Because |
 |---|---|
 | Third-party contract (request/response shape, headers, status handling) | Older installed versions and Mockoon depend on it ([Constitution §9](../../../constitution/hub/hub-constitution.md#9-api-compatibility-and-client-impact)) |
-| Visible UI, copy, accessibility labels | A visual change is a feature; see [`misc/style-guide.md`](../../../misc/style-guide.md) |
+| Visible UI, copy, accessibility labels | A visual change is a feature; see [`docs/engineering/style-guide.md`](../../../docs/engineering/style-guide.md) |
 | Analytics event names/params, feature-flag keys | Downstream reporting and Remote Config |
 | Persisted formats, keychain / secure storage keys, DB schema | Upgrades must keep reading old data |
 | Public module APIs used across modules or targets | Wider blast radius than the task |

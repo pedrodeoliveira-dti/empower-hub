@@ -9,7 +9,7 @@
 # MyIsn.Android, one on MyIsn.iOS, both working off the same approved
 # tasks.md) never see each other's lock — each session gets its own.
 #
-# A hub-level file (docs/, misc/, .claude/, etc.) is never gated — this only
+# A hub-level file (docs/, constitution/, .claude/, etc.) is never gated — this only
 # fires once a write targets something inside repos/MyIsn.Android/ or
 # repos/MyIsn.iOS/ (paths per workspace.config.json).
 set -euo pipefail

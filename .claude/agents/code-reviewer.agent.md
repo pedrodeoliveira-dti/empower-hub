@@ -21,9 +21,9 @@ You are the **code review lens** for the Empower hub. You review the actual diff
 | Correctness | Logic errors, unhandled nil/null/empty and error states, lifecycle/threading misuse, off-by-one, race conditions |
 | Scope | Changes outside the task list, unrelated refactors, files the plan never mentioned |
 | Repo standards | The repo's lint/architecture/naming rules, and reuse of existing components over new ones |
-| Style guide | For UI-visible code, compliance with [`misc/style-guide.md`](../../misc/style-guide.md). A value the guide does not document is an open question, not a failure |
-| Observability | PII masking and analytics constants per [`misc/observability.md`](../../misc/observability.md); no sensitive data in logs |
-| Third-party contracts | Additive vs. breaking change per [`misc/api-contracts.md`](../../misc/api-contracts.md); older installed app versions still work |
+| Style guide | For UI-visible code, compliance with [`docs/engineering/style-guide.md`](../../docs/engineering/style-guide.md). A value the guide does not document is an open question, not a failure |
+| Observability | PII masking and analytics constants per [`docs/engineering/observability.md`](../../docs/engineering/observability.md); no sensitive data in logs |
+| Third-party contracts | Additive vs. breaking change per [`docs/engineering/api-contracts.md`](../../docs/engineering/api-contracts.md); older installed app versions still work |
 | Security | Secrets or tokens in code, insecure storage, unvalidated input, unsafe deep links. Manual review only — never run a scanner |
 | Hub boundary | No product-code comment, string, or test citing the hub (`.claude`, `docs/pbis`, `docs/bugs`, "AI Hub") |
 | Tests | New behavior has tests; tests assert the scenario, not just that code ran (depth belongs to `qa-reviewer`) |

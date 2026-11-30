@@ -18,7 +18,7 @@ A routing layer for hub sessions. `repos/MyIsn.Android/` holds the facts; this s
 1. `repos/MyIsn.Android/CLAUDE.md` - module graph (`:app`, `:data`, `:compose`, `build-logic/`), Repository/UseCase rules, naming, commands.
 2. `repos/MyIsn.Android/docs/` - `BEST_PRACTICES.md`, `KOIN_GUIDE.md`, `DYNAMIC_LINKS.md`, `LOCAL_ENVIRONMENT.md`, `MSAL_AUTHENTICATION_GUIDE.md`, `PIPELINE_INFO.md`. Read only those relevant to the change. There is no `docs/architecture.md` in the repo; its architecture lives in `CLAUDE.md`.
 3. `repos/MyIsn.Android/.claude/rules/*.md` (composable, viewmodel, navigation, networking, testing-*, ...) matching the files being touched. The same rules are mirrored in `.github/instructions/`.
-4. Design tokens, only for UI work: `repos/MyIsn.Android/compose/src/main/java/com/isn/empower/compose/resources/` (`IsnColors.kt`, `Typography.kt`, `Spacing.kt`, `Dimens.kt`, `Radius.kt`, `Shadows.kt`, `Theme.kt`), plus the hub's `misc/style-guide.md` (mandatory before UI changes).
+4. Design tokens, only for UI work: `repos/MyIsn.Android/compose/src/main/java/com/isn/empower/compose/resources/` (`IsnColors.kt`, `Typography.kt`, `Spacing.kt`, `Dimens.kt`, `Radius.kt`, `Shadows.kt`, `Theme.kt`), plus the hub's `docs/engineering/style-guide.md` (mandatory before UI changes).
 5. Graphify: `ls repos/MyIsn.Android/graphify-out/graph.json`. If present, run `graphify query "<question>"` from inside the repo before grepping. If absent (true at the time of writing), explore normally.
 6. Repo skill catalog: `repos/MyIsn.Android/.claude/skills/`. Re-list it, since it changes.
 

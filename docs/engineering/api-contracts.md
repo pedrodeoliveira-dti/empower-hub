@@ -2,21 +2,9 @@
 
 **Real API documentation:** the ISN Stoplight project — <https://isnetworld.stoplight.io/docs/isn-empower/docs/empower/project-empower-apis>. It is the authoritative contract for the real backend; requires ISN access and is not readable by Claude from this hub (no Stoplight connector), so paste the relevant endpoint spec into the session when a task depends on it.
 
-**Mocked routes:** `repos/Mockoon/mockoon-configs/` — this repo has no app code, only Mockoon mock-server environment exports. Real backend hostnames were not discoverable from either client repo (they come from remote config at runtime — see `misc/architecture.md`), so Mockoon's routes are the most concrete *in-workspace* contract, but they can drift from Stoplight — Stoplight wins on conflict.
+**Mocked routes:** `repos/Mockoon/mockoon-configs/` — this repo has no app code, only Mockoon mock-server environment exports. Real backend hostnames were not discoverable from either client repo (they come from remote config at runtime — see [architecture](architecture.md)), so Mockoon's routes are the most concrete *in-workspace* contract, but they can drift from Stoplight — Stoplight wins on conflict.
 
-## Running against Mockoon
-
-- **Works today:** Mockoon + Charles Proxy (`Map Remote` of `https://*apim.isnetworld.com` → `http://localhost:3000`, with the Charles root CA installed on the emulator/device). Setup steps: `repos/MyIsn.Android/docs/LOCAL_ENVIRONMENT.md`.
-- **Android's built-in "Mocking" environment** is documented as usable with Mockoon, but in practice it does **not** work fully without a certificate that ISN shares per dev/QA via LastPass. `TBD` — confirm with ISN how to obtain it; until then treat Mockoon + Charles as the supported path.
-
-## How environment selection actually works
-
-Not native Mockoon multi-environment selection — a **custom build-time merge**:
-
-1. `repos/Mockoon/scripts/merge-configs.js` reads `mockoon-configs/_base.json` for shared server settings (port, hostname, CORS, headers), then discovers every other `*.json` under `mockoon-configs/` (`default.json`, `empower/empower.json`), derives a **route prefix from each file's folder path** (`empower/empower.json` → prefix `empower/`; `default.json` at root → no prefix), and concatenates all routes into one `merged.json`.
-2. The Docker image (`FROM mockoon/cli:latest`) always serves this single merged file on port 8080 (hardcoded in the `Dockerfile` `CMD` — note `.github/copilot-instructions.md` in that repo incorrectly claims the port is configurable via a `PORT` env var; it isn't, per the actual Dockerfile).
-3. **Practical effect**: every route from every config file is always present simultaneously in one server, distinguished only by path prefix. A client's configured base URL must already include the right prefix (e.g. `.../empower/`) — the client's own relative request paths (e.g. `v1/hazard-assistant/config`) do **not** repeat that prefix themselves. This is exactly what `MyIsn.Android`'s `docs/LOCAL_ENVIRONMENT.md` means by "requires an `empower` prefix under Mockoon's API URL settings."
-4. `_base.json` itself defines **no routes** — it's a settings template only consumed by the merge script, not a live "extends" reference.
+How the mock server is built (one merged file, routes prefixed by folder) and how to point each app at it: [architecture → Local development with Mockoon](architecture.md#local-development-with-mockoon). Which features use which domain, per platform: the parity table in [`docs/product/README.md`](../product/README.md#features-and-platform-parity).
 
 ## Environment: `default.json` (no prefix)
 
@@ -24,7 +12,7 @@ Not native Mockoon multi-environment selection — a **custom build-time merge**
 |---|---|---|---|
 | GET | `/health` | 200 `{"status":"ok"}` | Infra/health check — not called by either app's endpoint list |
 
-## Environment: `empower/empower.json` (prefix `empower/`) — 133 routes, 27 folders
+## Environment: `empower/empower.json` (prefix `empower/`) — 140 routes, 27 folders (counted 2026-11-30)
 
 This is the environment both `MyIsn.Android` (`IsnService.kt`, 118 endpoints) and `MyIsn.iOS` (`Endpoint.swift`, ~90 endpoints) actually target — nearly every domain below has a same-domain match in both apps' own endpoint lists (confirmed at the domain level; not every individual route was cross-checked one-by-one).
 
@@ -45,7 +33,7 @@ This is the environment both `MyIsn.Android` (`IsnService.kt`, 118 endpoints) an
 | Notifications (v1/v2) | `GET /v2/notifications`, `POST /v2/notifications/acknowledgments`, `POST /notifications/push-registrations`, `POST /notifications/{id}` | Android, iOS |
 | Documents (v1) | `GET/PATCH/DELETE /documents/{id}`, `POST /documents`, `GET /documents/images/{id}` | Android, iOS |
 | Folders | `GET/POST/PATCH/DELETE /folders`, `/folders/{id}` | Android, iOS |
-| Bookmarks (v2) | `GET/POST/DELETE /v2/bookmarks` | Android confirmed; iOS not confirmed in Step 1 (see `misc/cross-platform-flows.md`) |
+| Bookmarks (v2) | `GET/POST/DELETE /v2/bookmarks` | Android, iOS (`case bookmarks` in `Endpoint.swift`) |
 | Wallet | `POST/PUT /v2/wallets/apple-passes/isn-id-cards` | **iOS only, confirmed.** Android calls `wallets/google-passes/isn-id-cards` for the same feature (Google Wallet) — **no matching Mockoon route found for the Android path.** This is a real local-dev gap: add a `google-passes` route to `empower/empower.json` if Android needs to mock this flow locally. |
 | WorkReadyProfile (v1) | `GET/POST/DELETE /work-ready-profile/*` (job-titles, skills, experiences) | Not independently confirmed against either app's endpoint list — worth verifying |
 | Emergency Notifications | `GET /emergency/active`, `POST /emergency/{id}/status` | Not independently confirmed against either app's endpoint list — worth verifying |

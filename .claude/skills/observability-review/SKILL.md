@@ -1,6 +1,6 @@
 ---
 name: observability-review
-description: Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against misc/observability.md — PII masking, analytics parity, no secrets in logs.
+description: Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against docs/engineering/observability.md — PII masking, analytics parity, no secrets in logs.
 argument-hint: <repo|both> [area, file path, or branch/diff to review]
 allowed-tools: Read, Glob, Grep, Bash(ls:*), Bash(git -C * diff:*), Bash(git -C * log:*), Bash(git -C * branch:*), Bash(graphify:*)
 ---
@@ -12,7 +12,7 @@ Reports on whether the logging, crash reporting, and analytics in a given scope 
 ## Step 1 — Scope and baseline
 
 - Ask what to review if unclear: a diff (`git -C <path> diff <base>...HEAD`), a feature area, or specific files. Resolve repo paths from `workspace.config.json` and `ls` each; list uncloned repos under **Not Checked**.
-- Read [`misc/observability.md`](../../../misc/observability.md) first. It owns the conventions (Timber / `os.Logger` + `PersistentLogger`, Crashlytics, Firebase Analytics, Chucker, Wormholy) and the already-known risks. Do not restate them; report only what is new or still present in scope.
+- Read [`docs/engineering/observability.md`](../../../docs/engineering/observability.md) first. It owns the conventions (Timber / `os.Logger` + `PersistentLogger`, Crashlytics, Firebase Analytics, Chucker, Wormholy) and the already-known risks. Do not restate them; report only what is new or still present in scope.
 - If `<repo>/graphify-out/graph.json` exists, use `graphify query` first (see hub `CLAUDE.md`), then Read the exact lines.
 
 ## Step 2 — Checks
@@ -44,7 +44,7 @@ Reports on whether the logging, crash reporting, and analytics in a given scope 
 |---|---|---|---|
 
 ## Already-Known Risks Touched
-- Items from `misc/observability.md` that this scope relates to (link, do not repeat)
+- Items from `docs/engineering/observability.md` that this scope relates to (link, do not repeat)
 
 ## Not Checked
 - ...

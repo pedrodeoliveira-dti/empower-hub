@@ -13,7 +13,7 @@ Drafts a single Bug from whatever the user pastes (description, repro steps, log
 
 Use only what is in the conversation. If critical facts are missing, ask at most 3 short questions: platform (Android / iOS / Mockoon — one per draft; for both apps, draft one bug per stack), app version or build variant, and exact repro steps. Everything else becomes `TBD` rather than a guess.
 
-Optionally ground the report in the product docs (`misc/cross-platform-flows.md`, `misc/api-contracts.md`) to name the affected journey. Do not investigate or fix the code here.
+Optionally ground the report in the product docs (`docs/product/README.md`, `docs/engineering/api-contracts.md`) to name the affected journey. Do not investigate or fix the code here.
 
 ## Step 2 — Write the draft
 
@@ -62,7 +62,7 @@ Only if supported by the pasted evidence; label as a hypothesis.
 
 - Exactly one Bug per run. If the context describes several problems, draft the main one and list the others as suggested follow-up bugs in chat.
 - Never invent repro steps, versions, or log lines. Missing data is `TBD`.
-- Redact secrets and PII from anything pasted (see [`misc/observability.md`](../../../misc/observability.md)).
+- Redact secrets and PII from anything pasted (see [`docs/engineering/observability.md`](../../../docs/engineering/observability.md)).
 - Do not create the item in Azure DevOps, do not update an existing one (that is `po-pbi-sync`).
 - Do not commit or push.
 

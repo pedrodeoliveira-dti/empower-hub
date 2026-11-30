@@ -1,6 +1,25 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version: 1.0.1 → 1.0.2 (PATCH — paths only, no rule change)
+  Approved by: Wagner Duarte, in chat, 2026-11-30
+  Modified: §3 and §4 name docs/product/ and docs/engineering/ (misc/ is
+    gone); §7 points to docs/engineering/api-contracts.md and the parity
+    table in docs/product/README.md (cross-platform-flows.md was merged
+    into it); §7 observability link follows the move.
+-->
+<!--
+  SYNC IMPACT REPORT (1.0.1)
+  ==================
+  Version: 1.0.0 → 1.0.1 (PATCH — paths only, no rule change)
+  Approved by: Wagner Duarte, in chat, 2026-11-30
+  Modified: §3 lists the lean artifact policy and ADRs under
+    constitution/hub/; §5 and §12 links follow them there
+    (hub-lean-artifact-policy.md, adr/hub-adr-process.md).
+-->
+<!--
+  SYNC IMPACT REPORT (1.0.0)
+  ==================
   Version: unversioned → 1.0.0 (first version line; aligns the text with
     the speckit-* skills, the constitution/ layout and the misc/ paths)
   Approved by: Wagner Duarte, in chat, 2026-11-30
@@ -55,10 +74,11 @@ never write speculative analysis about a repo that isn't present.
 
 - workflow orchestration (`.claude/skills/`, which holds every slash command)
 - durable artifacts (`docs/pbis/`, `docs/bugs/`: one folder per work item)
-- cross-platform documentation (`misc/`, `docs/features/`)
-- governance: this constitution, `hub-engineering-principles.md` and the
-  decisions ledger in `constitution/hub/`, and each stack's profile and
-  constitution in `constitution/<stack>/`
+- product and engineering documentation (`docs/product/`, `docs/engineering/`)
+- governance: this constitution, `hub-engineering-principles.md`, the
+  decisions ledger, the lean artifact policy and the ADRs (`adr/`) in
+  `constitution/hub/`, and each stack's profile and constitution in
+  `constitution/<stack>/`
 
 The Hub does **not** own: product source code, deployment, CI/CD, secrets,
 infrastructure, release approval, or a repository's own code-review
@@ -85,7 +105,7 @@ tasks; it does not replace a repository's own review conventions.
   short contextual excerpt needed to explain a finding — never whole files.
 - **Product code never references the hub.** No comment, string, test name,
   or doc file in `MyIsn.Android`, `MyIsn.iOS`, or `Mockoon` may cite the hub,
-  `.claude`, `docs/`, `misc/` or `constitution/` of this hub, or a hub
+  `.claude`, `docs/` or `constitution/` of this hub, or a hub
   plan/spec/task/review artifact. Product code must stand on its own; hub
   artifacts may reference product repositories, never the reverse.
   `/speckit-implement` and `/speckit-finish` check this.
@@ -126,7 +146,7 @@ When a command refuses, it says so explicitly and names what's missing —
 it does not fail silently or produce a degraded artifact instead.
 
 **The Hub must not create excessive artifacts by default.** See
-[`misc/lean-artifact-policy.md`](../../misc/lean-artifact-policy.md).
+[`constitution/hub/hub-lean-artifact-policy.md`](hub-lean-artifact-policy.md).
 
 ## 6. Formal Human Gates
 
@@ -149,10 +169,11 @@ ambiguity resolution in the spec's Open Questions.
 ## 7. Third-Party Contracts, Observability, and Security
 
 Third-party contract shape and cross-platform consistency rules live in
-[`misc/api-contracts.md`](../../misc/api-contracts.md) and
-[`misc/cross-platform-flows.md`](../../misc/cross-platform-flows.md) — not
+[`docs/engineering/api-contracts.md`](../../docs/engineering/api-contracts.md) and
+the parity table in
+[`docs/product/README.md`](../../docs/product/README.md#features-and-platform-parity) — not
 restated here, and never fabricated here either: the concrete providers
-this product integrates with are whatever `misc/api-contracts.md` actually
+this product integrates with are whatever `docs/engineering/api-contracts.md` actually
 documents (see the `/document-projects` skill, which derives it from the
 real code and from Mockoon's mocked routes). `/speckit-plan` and
 `/speckit-finish` must treat a breaking third-party contract change as
@@ -160,7 +181,7 @@ materially different from an additive one, and must flag it explicitly
 rather than leaving it implied.
 
 Observability conventions (logging, analytics events, PII masking) live in
-[`misc/observability.md`](../../misc/observability.md). Never log passwords,
+[`docs/engineering/observability.md`](../../docs/engineering/observability.md). Never log passwords,
 OTP codes, tokens, Authorization headers, payment data, secrets, or
 sensitive PII — in product code or in a hub artifact's own examples.
 
@@ -264,7 +285,7 @@ silent edits made in passing during unrelated work.
 is the day-to-day ledger this constitution is checked against by
 `/sync-context`; a change here keeps the ledger consistent in the same pass.
 Cross-repo architectural decisions that outlive one PBI are recorded as ADRs
-in [`misc/adr/`](../../misc/adr/README.md) — never edited after the
+in [`constitution/hub/adr/`](adr/hub-adr-process.md) — never edited after the
 fact, only superseded.
 
 > **Open Question:** No owner or approval authority is defined yet for
@@ -272,4 +293,4 @@ fact, only superseded.
 > change to governing documents as requiring explicit sign-off from whoever
 > owns the Empower hub initiative.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30
+**Version**: 1.0.2 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30

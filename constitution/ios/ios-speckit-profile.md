@@ -23,7 +23,7 @@ Read in this order before planning, implementing or reviewing:
 2. `AGENTS.md` — single source of truth: pre-work protocol, MVVM screen layout, navigation registration, Swift Testing rules, SwiftLint, secrets, commit messages.
 3. `README.md` — build prerequisites (SwiftLint, Mockoon), simulator setup.
 4. [`ios-constitution.md`](ios-constitution.md) (in the hub, next to this profile) — the iOS team's constitution: principles I–X and the Hard Constraints that the `speckit-*` skills check. Where it disagrees with `AGENTS.md`, `AGENTS.md` wins until the constitution is amended (see Open questions). The repo's own `.specify/memory/constitution.md`, if a machine still has one, is superseded.
-5. UI work only: `StyleKit/` and the hub's [`misc/style-guide.md`](../../misc/style-guide.md).
+5. UI work only: `StyleKit/` and the hub's [`docs/engineering/style-guide.md`](../../docs/engineering/style-guide.md).
 
 ## Quality gates
 
@@ -45,7 +45,7 @@ Read in this order before planning, implementing or reviewing:
 ## Architecture and layer order
 
 - SwiftUI app, iOS 17 minimum, Xcode 26. MVVM; navigation centralized in `NavigationState` + `AppRoute` + `AppRouteViewBuilder`.
-- Screens: `Empower/Screens/<Feature>/`. Shared UI: `Empower/Shared/`. Networking: `Empower/Networking/Services/<Feature>/`, endpoints in `Endpoint.swift`. Design system: `StyleKit` package.
+- Screens: `Empower/Screens/<Feature>/`. Shared UI: `Empower/Shared/`. Networking: `Empower/Networking/Services/<Feature>/`, endpoints in `Endpoint.swift`. Design system: `StyleKit`, a local Xcode subproject (`StyleKit/StyleKit.xcodeproj`).
 - Task order inside a user story: Schemas/models → Service + `Endpoint` cases → ViewModel (`+Requests`, `+Alerts`) → Views → navigation registration → localization keys → tests (after the test gate).
 
 ## Build, lint and test

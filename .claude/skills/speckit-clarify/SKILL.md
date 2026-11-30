@@ -29,12 +29,12 @@ Mark each category **Clear**, **Partial** or **Missing**. Keep the map internal;
 |---|---|
 | Scope & behavior | Core goals, explicit out-of-scope, user roles (worker, supervisor, contractor…) |
 | Domain & data | Entities, identity rules, lifecycle/state transitions, volume assumptions |
-| UX flow & states | Critical journeys; loading, **empty, offline, unauthenticated, permission denied, server error**; values `misc/style-guide.md` doesn't document |
+| UX flow & states | Critical journeys; loading, **empty, offline, unauthenticated, permission denied, server error**; values `docs/engineering/style-guide.md` doesn't document |
 | Accessibility & localization | VoiceOver/TalkBack, Dynamic Type/font scale; new copy in the 8 app locales (pt is pt-BR) |
 | Third-party contract | Before/after shape, additive vs. breaking, **app versions in the field still on the old shape**, Mockoon route that must mirror it (constitution §9) |
 | Flags & rollout | Remote Config flag? default per environment? older-version behavior? |
 | Sensitive flows & security | Login/Jumio, ISN ID wallet, geolocation, certificates, worker forms: what must never be shown, stored or logged (see `security-review`) |
-| Observability | New analytics events, parity with the other platform's events, PII that needs masking (`misc/observability.md`) |
+| Observability | New analytics events, parity with the other platform's events, PII that needs masking (`docs/engineering/observability.md`) |
 | Parity | Whether the other platform already has this behavior, and whether this one must match it or differ on purpose |
 | Edge cases & failures | Negative paths, retries, timeouts, concurrent edits |
 | Terminology | Canonical terms; synonyms used for the same thing |
@@ -47,7 +47,7 @@ A category earns a question only if a different answer would change scope, an ac
 For every candidate, try to settle it without the user first:
 
 1. `pbi.md`: description, acceptance criteria, **comments and history**.
-2. Hub docs: `docs/features/<journey>.md`, `constitution/<stack>/<stack>-current-state.md`.
+2. Hub docs: `docs/product/features/<journey>.md`, `docs/engineering/<stack>-current-state.md`.
 3. The stack repo's code. If `<repo>/graphify-out/graph.json` exists, run `graphify query` from inside the repo before grepping. Read-only, and never touch another stack's repo.
 
 What you find becomes one of two things:

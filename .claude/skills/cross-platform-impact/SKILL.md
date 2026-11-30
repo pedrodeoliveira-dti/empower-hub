@@ -9,7 +9,7 @@ The method for the impact question; [`orchestrate-feature`](../orchestrate-featu
 
 ## 1. Ground it
 
-Resolve repo paths from `workspace.config.json` and confirm each is cloned (`ls`); a missing repo is `not cloned`, not analyzed. Check the journey in [`misc/cross-platform-flows.md`](../../../misc/cross-platform-flows.md) and [`misc/api-contracts.md`](../../../misc/api-contracts.md). Read each repo's own `CLAUDE.md` first; use `graphify query` when a graph exists.
+Resolve repo paths from `workspace.config.json` and confirm each is cloned (`ls`); a missing repo is `not cloned`, not analyzed. Check the journey in [`docs/product/README.md`](../../../docs/product/README.md#features-and-platform-parity) and [`docs/engineering/api-contracts.md`](../../../docs/engineering/api-contracts.md). Read each repo's own `CLAUDE.md` first; use `graphify query` when a graph exists.
 
 ## 2. Classify impact per repo
 
@@ -45,4 +45,4 @@ Order by dependency: confirm the contract, then Mockoon, then clients; a client 
 
 ## 7. Record
 
-Output a per-repo table (impact level, reason, evidence, additive/breaking, older-version risk, Mockoon change, order) plus Risks and Open Questions into the spec or `plan.md`'s Cross-Platform Summary section. No separate file ([`misc/lean-artifact-policy.md`](../../../misc/lean-artifact-policy.md)).
+Output a per-repo table (impact level, reason, evidence, additive/breaking, older-version risk, Mockoon change, order) plus Risks and Open Questions into the spec or `plan.md`'s Cross-Platform Summary section. No separate file ([`constitution/hub/hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md)).

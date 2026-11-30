@@ -1,11 +1,11 @@
 ---
 name: document-projects
-description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate the hub's reference docs (misc/) and per-stack baselines (constitution/<stack>/<stack>-current-state.md) from the real code. Run after cloning a repo for the first time, after a repo has changed significantly, or whenever docs/ feels stale or empty."
+description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate the hub's product and engineering reference docs (docs/product/README.md, docs/engineering/) and the per-stack baselines (docs/engineering/<stack>-current-state.md) from the real code. Run after cloning a repo for the first time, after a repo has changed significantly, or whenever docs/ feels stale or empty."
 ---
 
 # document-projects
 
-Answers "look at what's actually in this folder and give me the fullest possible context in `misc/` and the per-stack baselines." This is a **read-only investigation of the child repos** followed by writes only inside the hub's own `misc/` and `constitution/<stack>/<stack>-current-state.md` — never the hub constitution, principles or ledger, nor the stack profiles or stack constitutions next to the baselines. It never edits code, config, or anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/`.
+Answers "look at what's actually in this folder and give me the fullest possible context in `docs/product/` and `docs/engineering/`." This is a **read-only investigation of the child repos** followed by writes only to the hub files listed in Steps 3 and 4 — never `constitution/` (hub rules, stack profiles, stack constitutions), never the feature docs in `docs/product/features/`, never work items. It never edits code, config, or anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/`.
 
 It is meant to be re-run over time (a new screen shipped, a new mock endpoint added, a new SDK integrated) — each run regenerates the docs listed in Step 3 from a fresh read of the code, it doesn't just append to stale ones. The hub is a git repo, so `git diff` shows what a re-run changed; suggest committing or stashing hub changes before a re-run; don't do it yourself unless asked.
 
@@ -51,26 +51,25 @@ From the three reports, work out:
 
 If a repo wasn't present in Step 0, its rows in every table below get a `not cloned` note instead of being fabricated or omitted silently — the reader needs to know the gap exists.
 
-## Step 3 — Write the hub reference docs (`misc/`)
+## Step 3 — Write the hub reference docs (`docs/product/README.md`, `docs/engineering/`)
 
 Overwrite each file below in full from what Steps 1–2 actually found (this is meant to be re-run, so stale content should not survive a fresh run). Every file should read like documentation, not like an agent transcript — synthesize, don't paste the raw per-repo reports.
 
-- **`misc/product-overview.md`** — what the product actually is (name, purpose, primary users) as evidenced by the repos (app name, package/bundle id, onboarding/login flow found), the platforms it ships on, and the main user journeys found in Step 1.3.
-- **`misc/architecture.md`** — one section per repo: tech stack, architecture pattern, module/target graph, DI. Then a short "how the pieces fit together" section: which repos are clients, which is the mock backend, how local dev points a client at Mockoon vs. a real backend (if findable).
-- **`misc/cross-platform-flows.md`** — a table: flow/feature | Android | iOS | notes on divergence. Only include a flow if it was actually found in at least one platform.
-- **`misc/api-contracts.md`** — one section per Mockoon environment (`default`, `empower`, `mobile`, etc.): a table of method + path + short response description, cited from the actual environment JSON file. Add a short "consumed by" note per route where Step 2 could match it to an app call; leave it blank rather than guessing when it couldn't.
-- **`misc/observability.md`** — per platform: logging framework, analytics SDK + where events fire, anything Step 1.7 flagged as a possible PII/secret logging risk (call these out explicitly as risks to verify, not as confirmed bugs).
-- **`misc/style-guide.md`** — colors, typography, spacing, and reusable components actually found per platform (Step 1.8). If a value couldn't be confirmed from code, mark it `TBD` in a "Known Gaps" section — never invent a hex value or type scale.
+- **`docs/product/README.md`** — what the product actually is (name, purpose, primary users) as evidenced by the repos (app name, package/bundle id, onboarding/login flow found) and the platforms it ships on. Then **Features and platform parity**: one table per feature group, one row per feature found in at least one platform — feature (linked to its `features/<feature>.md` doc when one exists) | what it is | Android | iOS | divergence. Keep the recurring feature flags and known gaps sections. Don't rewrite the feature docs themselves.
+- **`docs/engineering/architecture.md`** — how the repos fit together (which are clients, which is the mock backend, how the real backend URLs are configured, auth, design-system source), then **Local development with Mockoon**: how the mock server is built and how each app is pointed at it. Link each app's baseline instead of repeating its architecture here.
+- **`docs/engineering/api-contracts.md`** — the Stoplight link, then one section per Mockoon environment (`default`, `empower`, `mobile`, etc.): a table of method + path + short response description, cited from the actual environment JSON file. Add a short "consumed by" note per route where Step 2 could match it to an app call; leave it blank rather than guessing when it couldn't. How the server is built belongs in `architecture.md`, not here.
+- **`docs/engineering/observability.md`** — per platform: logging framework, analytics SDK + where events fire, anything Step 1.7 flagged as a possible PII/secret logging risk (call these out explicitly as risks to verify, not as confirmed bugs).
+- **`docs/engineering/style-guide.md`** — colors, typography, spacing, and reusable components actually found per platform (Step 1.8). If a value couldn't be confirmed from code, mark it `TBD` in a "Known Gaps" section — never invent a hex value or type scale.
 
-Do **not** touch `misc/release-notes.md`, `misc/lean-artifact-policy.md`, the stack profiles (`constitution/<stack>/<stack>-speckit-profile.md`) or stack constitutions (`constitution/<stack>/<stack>-constitution.md`) in this step — those are hub-governance docs (tooling change log and file-count policy), not something derived from the product repos. If either is missing, note that as a gap in your final report instead of fabricating hub policy from app code.
+Do **not** touch `CHANGELOG.md`, `constitution/hub/hub-lean-artifact-policy.md`, the stack profiles (`constitution/<stack>/<stack>-speckit-profile.md`) or stack constitutions (`constitution/<stack>/<stack>-constitution.md`) in this step — those are hub-governance docs (tooling change log and file-count policy), not something derived from the product repos. If either is missing, note that as a gap in your final report instead of fabricating hub policy from app code.
 
 ## Step 4 — Write the per-stack baselines
 
 Create (or refresh) one grounding doc per repo, so future `speckit-*` and `/orchestrate-*` work starts from a real snapshot instead of cold:
 
-- `constitution/android/android-current-state.md`
-- `constitution/ios/ios-current-state.md`
-- `constitution/mockoon/mockoon-current-state.md`
+- `docs/engineering/android-current-state.md`
+- `docs/engineering/ios-current-state.md`
+- `docs/engineering/mockoon-current-state.md`
 
 Each file:
 
@@ -93,12 +92,12 @@ If the file already exists from a prior run, replace its content — it's a snap
 
 ## Step 5 — Report back
 
-Show the user a short summary: which repos were analyzed vs. skipped (and why), which `misc/` and `constitution/<stack>/<stack>-current-state.md` files were written, and the most notable gaps/risks surfaced (missing PII masking, an app endpoint with no matching Mockoon route, a design token that couldn't be confirmed, etc.). Don't dump the full file contents into the chat — the user can open the files.
+Show the user a short summary: which repos were analyzed vs. skipped (and why), which `docs/product/`, `docs/engineering/` and `<stack>-current-state.md` files were written, and the most notable gaps/risks surfaced (missing PII masking, an app endpoint with no matching Mockoon route, a design token that couldn't be confirmed, etc.). Don't dump the full file contents into the chat — the user can open the files.
 
 ## Rules
 
 - Never modify anything inside `repos/MyIsn.Android/`, `repos/MyIsn.iOS/`, or `repos/Mockoon/` — read-only there, always.
 - Never fabricate a library, endpoint, color value, or architecture claim that Step 1 didn't actually find in a real file — write "not found"/`TBD` instead.
 - Never silently skip a repo that's present, and never write content for one that isn't (`ls` said so in Step 0).
-- Don't touch `misc/release-notes.md`, `misc/lean-artifact-policy.md` or the stack profiles — out of scope for this skill.
-- This hub isn't version-controlled today — mention that to the user once if they haven't been told, since re-running this skill overwrites the `docs/` files above with no built-in undo.
+- Don't touch `CHANGELOG.md`, `constitution/hub/hub-lean-artifact-policy.md` or the stack profiles — out of scope for this skill.
+- Re-running this skill overwrites the files above. The hub is a git repo, so review `git diff` afterwards and suggest committing first if there are uncommitted hub changes.

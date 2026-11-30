@@ -79,7 +79,7 @@ Use [`templates/tasks-template.md`](templates/tasks-template.md). Tasks must be 
    - `data-model.md` is the source of truth. Cite it; don't copy the constraint into the task.
    - State a constraint in the task only when the task narrows or adds to it, and never contradict it.
    - Before saving, check that every constrained field has a citation, and add the missing ones.
-9. **Hub updates:** `[HUB]` tasks to update `misc/api-contracts.md` or `misc/cross-platform-flows.md`, only when the plan changes a contract or flow they document. `/speckit-implement` does them with the Polish phase.
+9. **Hub updates:** `[HUB]` tasks to update `docs/engineering/api-contracts.md` or the parity table in `docs/product/README.md`, only when the plan changes a contract or flow they document. `/speckit-implement` does them with the Polish phase.
 10. **Cross-stack dependencies** from the plan are not tasks here. List them in the Dependencies section with their work item.
 11. **Closing sections:** dependencies and execution order, parallel opportunities, MVP and incremental strategy.
 

@@ -10,7 +10,7 @@ symbols:
   - name: "observability-review"
     kind: skill
     path: .claude/skills/observability-review/SKILL.md
-    description: "Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against misc/observability.md — PII masking, analytics parity, no sec"
+    description: "Read-only review of logging and analytics in a change or area of MyIsn.Android / MyIsn.iOS against docs/engineering/observability.md — PII masking, analytics parity, no sec"
   - name: "quick-fix"
     kind: skill
     path: .claude/skills/quick-fix/SKILL.md
@@ -72,7 +72,7 @@ symbols:
   - name: "commit-message"
     kind: skill
     path: .claude/skills/commit-message/SKILL.md
-    description: "Print a ready-to-paste commit title and body for the current changes in one product repo, following that repo's commit convention from its Spec Kit stack profil"
+    description: "Print a ready-to-paste commit title and body for the current changes in one product repo (its profile's convention) or in the hub itself (the hub convention). Never stages or commits."
   - name: "cross-platform-impact"
     kind: skill
     path: .claude/skills/cross-platform-impact/SKILL.md
@@ -80,7 +80,7 @@ symbols:
   - name: "document-projects"
     kind: skill
     path: .claude/skills/document-projects/SKILL.md
-    description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate the hub's reference docs (misc/) and per-stack baseli"
+    description: "Analyze every repo actually cloned in this hub and (re)generate docs/product/README.md, the docs/engineering/ reference docs and the per-stack baselines (docs/engineering/<stack>-current-state.md) from the real code."
   - name: "drawio-diagram-generation"
     kind: skill
     path: .claude/skills/drawio-diagram-generation/SKILL.md
@@ -205,7 +205,7 @@ symbols:
     path: constitution/hub/hub-current-decisions.md
   - name: "adr"
     kind: adr-folder
-    path: misc/adr/README.md
+    path: constitution/hub/adr/hub-adr-process.md
   - name: "speckit-profiles"
     kind: governance
     path: constitution/<stack>/<stack>-speckit-profile.md

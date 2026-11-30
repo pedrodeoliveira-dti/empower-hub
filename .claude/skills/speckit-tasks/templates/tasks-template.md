@@ -57,7 +57,7 @@
 
 <!-- Done by /speckit-implement with the Polish phase, in the hub; committed with the hub's work item files. -->
 
-- [ ] T0xx [HUB] Update `misc/api-contracts.md` / `misc/cross-platform-flows.md` (only if the plan changes a contract or flow they document)
+- [ ] T0xx [HUB] Update `docs/engineering/api-contracts.md` / the parity table in `docs/product/README.md` (only if the plan changes a contract or flow they document)
 
 ## Dependencies & execution order
 

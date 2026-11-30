@@ -20,7 +20,7 @@ Facts read from `repos/Mockoon` at `master` on 2026-11-27. The repo's own docume
 3. `docs/mobile-login-levers.md`, `docs/kiosk-levers.md` — request-driven scenario levers.
 4. `specs/VMS-Kiosk/VmsKiosk_v1.yaml` — kiosk contract.
 5. `scripts/merge-configs.js` — the merge the pipeline runs.
-6. Hub: [`constitution/mockoon/mockoon-current-state.md`](mockoon-current-state.md) (route counts are stale, see Open questions) and [`misc/api-contracts.md`](../../misc/api-contracts.md).
+6. Hub: [`docs/engineering/mockoon-current-state.md`](../../docs/engineering/mockoon-current-state.md) and [`docs/engineering/api-contracts.md`](../../docs/engineering/api-contracts.md).
 
 ## Quality gates
 
@@ -87,7 +87,6 @@ Nothing documented. Hub rules apply.
 ## Open questions
 
 - `empower.json` (the main mobile mock) has no lever document; scenarios there need temporary edits.
-- The hub's `mockoon-current-state.md` route counts are stale (it says 133 routes in `empower.json`; there are 140).
 - No commit-message convention is documented.
 - No app consumer of `isn-mobile.json` has been confirmed.
 - There is an uncommitted change on `master` in `mockoon-configs/empower/empower.json` (profile `isEmailVerified`); smoke tests must not mistake it for a baseline.

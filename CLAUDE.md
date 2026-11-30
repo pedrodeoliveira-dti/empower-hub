@@ -15,11 +15,11 @@ empower/
 Read `constitution/hub/hub-constitution.md` and
 `constitution/hub/hub-engineering-principles.md` before doing substantive work here — they are the governing rules and the why behind every `speckit-*` skill and agent in this repository.
 
-**Lean Artifact Policy**: This hub is lean by default. Prefer fewer files, shorter files, less duplication, and proposal-before-bulk-editing. Ask before creating or updating more than 2 files unless the user explicitly requested a broad update. See `misc/lean-artifact-policy.md`.
+**Lean Artifact Policy**: This hub is lean by default. Prefer fewer files, shorter files, less duplication, and proposal-before-bulk-editing. Ask before creating or updating more than 2 files unless the user explicitly requested a broad update. See `constitution/hub/hub-lean-artifact-policy.md`.
 
 **Artifact Minimalism**: One primary artifact per workflow step by default; a second file only when the policy's criteria are met. Current governance decisions at a glance: `constitution/hub/hub-current-decisions.md`.
 
-**Hub Release Notes**: Whenever a new hub command, agent, skill, workflow, or major capability is created, update `misc/release-notes.md` in the same change — Date, Functionality, Created By, and a Documentation link. Skip it for typo fixes or wording-only edits.
+**Hub Release Notes**: Whenever a new hub command, agent, skill, workflow, or major capability is created, update `CHANGELOG.md` in the same change — Date, Functionality, Created By, and a Documentation link. Skip it for typo fixes or wording-only edits.
 
 ## Workspace Rules
 
@@ -61,13 +61,12 @@ Specs, plans, tasks, and PR evidence for a work item live **once, in this hub** 
 
 Before any non-trivial analysis or change, read what's relevant:
 
-- `misc/product-overview.md` — product (brands, users, journeys)
-- `misc/architecture.md` — cross-platform architecture
-- `misc/cross-platform-flows.md` — per-journey platform behaviors and third-party deps
-- `misc/api-contracts.md` — third-party contracts and breaking changes
-- `misc/observability.md` — logging/analytics conventions
-- `misc/style-guide.md` — design system (colors, typography, spacing, components). **Mandatory** before UI changes.
-- `misc/lean-artifact-policy.md` — file-count limits and artifact-minimalism rules for this hub
+- `docs/product/README.md` — product (users, platforms), every feature with its Android/iOS parity, and links to each feature doc in `docs/product/features/`
+- `docs/engineering/architecture.md` — how the repos fit together and how to run the apps against Mockoon; each app's own architecture is in `docs/engineering/<stack>-current-state.md`
+- `docs/engineering/api-contracts.md` — third-party contracts and breaking changes
+- `docs/engineering/observability.md` — logging/analytics conventions
+- `docs/engineering/style-guide.md` — design system (colors, typography, spacing, components). **Mandatory** before UI changes.
+- `constitution/hub/hub-lean-artifact-policy.md` — file-count limits and artifact-minimalism rules for this hub
 - `README.md` — practical walkthrough of commands/agents/skills
 
 ## Code Exploration in Product Repos
@@ -86,12 +85,12 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 
 | Path | Purpose |
 |---|---|
-| `constitution/hub/` | Hub-wide rules: the hub constitution, engineering principles and the decisions ledger (`hub-current-decisions.md`) |
-| `constitution/<stack>/` | Per-stack rules, one folder per `stack` in `workspace.config.json` (`ios`, `android`, `mockoon`): the Spec Kit profile, the stack constitution when it has one (iOS), and the generated current-state baseline |
-| `misc/` | Product and cross-platform reference material (the Sources of Truth above), lean policy, release notes |
+| `constitution/hub/` | Hub-wide rules: the hub constitution, engineering principles, decisions ledger (`hub-current-decisions.md`), lean artifact policy, and Architecture Decision Records for cross-repo decisions (`adr/`) |
+| `constitution/<stack>/` | Per-stack rules, one folder per `stack` in `workspace.config.json` (`ios`, `android`, `mockoon`): the Spec Kit profile, and the stack constitution when it has one (iOS) |
+| `docs/product/` | What the product is and does: `README.md` (users, platforms, every feature with its Android/iOS parity) and `features/<feature>.md` |
+| `docs/engineering/` | How it's built and run: architecture, API contracts, observability, style guide, and one generated `<stack>-current-state.md` baseline per repo |
 | `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
-| `docs/features/` | One page per product feature |
-| `misc/adr/` | Architecture Decision Records for cross-repo decisions |
+| `CHANGELOG.md` | Hub release notes (see Hub Release Notes above) |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |
 | `.claude/agents/` | Specialized sub-agents |
 | `.claude/skills/` | Every slash command — the `speckit-*` flow, orchestration and utilities (`/validate-workspace`, `/sync-context`, `/quick-fix`, `/bug-report`, `/observability-review`) — plus methodology skills loaded when relevant. There is no `.claude/commands/` folder |

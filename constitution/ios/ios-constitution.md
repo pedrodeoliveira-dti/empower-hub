@@ -1,6 +1,24 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version change: 2.0.0 → 2.0.1 (PATCH — factual correction, no rule
+    change)
+  Amended: 2026-11-30, requested by Wagner Duarte in chat; iOS tech
+    lead to confirm. StyleKit is a local Xcode subproject
+    (StyleKit/StyleKit.xcodeproj, built as StyleKit.framework), not an
+    SPM package; the app uses SPM only for third-party dependencies.
+  Modified: VII. Design System First; Technology Stack & Constraints
+    (Design System, Package Manager).
+  Dependent files (Empower hub):
+    ✅ constitution/ios/ios-speckit-profile.md — architecture line
+  Follow-up TODOs (carried from 2.0.0):
+    - Principle VIII still requires SSL pinning, which AGENTS.md
+      forbids (security decision MOB-I-01). AGENTS.md wins until the
+      iOS lead amends VIII.
+-->
+<!--
+  SYNC IMPACT REPORT (2.0.0)
+  ==================
   Version change: 1.0.0 → 2.0.0 (MAJOR — rules in principles II and
     III and in Branching & Commits redefined incompatibly)
   Amended: 2026-11-30, from the iOS tech lead's review. Adopted into
@@ -179,8 +197,10 @@ ensures consistency across environments.
 All UI MUST use StyleKit tokens — hardcoded colors, fonts, or
 spacing values are FORBIDDEN.
 
-- `StyleKit` is a separate SPM package (colors in xcassets,
-  custom fonts, button styles, shadow styles, utilities).
+- `StyleKit` is a local Xcode subproject
+  (`StyleKit/StyleKit.xcodeproj`, built as `StyleKit.framework`):
+  colors in xcassets, custom fonts, button styles, shadow styles,
+  utilities.
 - Registered in `AppDelegate` on launch via
   `StyleKit.initialize()`.
 - Localized strings referenced as `Text(.General.someKey)` or
@@ -268,14 +288,15 @@ compounds into unmanageable cognitive load.
 - **Feature Flags**: Firebase Remote Config
 - **Networking**: Custom `ApiClient` protocol → `APIBackendService`
 - **Caching**: `CacheManager<T>` (MemoryStorage + DiskStorage)
-- **Design System**: StyleKit (SPM package)
+- **Design System**: StyleKit (local Xcode subproject,
+  `StyleKit.framework`)
 - **Linting**: SwiftLint (line length 240, force_unwrapping
   enabled, file_name enforced, modifier_order enforced)
 - **Testing**: Swift Testing (struct @Suite, parameterized,
   @MainActor)
 - **CI**: Azure Pipelines (`azure-pipelines.yml`)
-- **Package Manager**: Xcode project (xcodeproj), SPM for
-  StyleKit
+- **Package Manager**: Xcode project (xcodeproj) with SPM for
+  third-party dependencies; StyleKit is a local subproject
 - **Simulator**: iPhone 17 / iOS 26, English (US)
 
 ## Development Workflow & Quality Gates
@@ -359,4 +380,4 @@ and process decisions in the MyIsn iOS codebase.
   PR description with explicit justification. The exception
   does NOT modify the constitution.
 
-**Version**: 2.0.0 | **Ratified**: 2026-05-27 | **Last Amended**: 2026-11-30
+**Version**: 2.0.1 | **Ratified**: 2026-05-27 | **Last Amended**: 2026-11-30

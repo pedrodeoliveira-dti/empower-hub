@@ -46,4 +46,4 @@ When a change touches one of these, plan validation explicitly with the Evidence
 ## Rules
 
 - Do not restate gate definitions; link to the constitution.
-- Keep evidence in the existing artifacts (`smoke-tests.md`, `finish.md`); do not create extra files for it ([`misc/lean-artifact-policy.md`](../../../misc/lean-artifact-policy.md)).
+- Keep evidence in the existing artifacts (`smoke-tests.md`, `finish.md`); do not create extra files for it ([`constitution/hub/hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md)).

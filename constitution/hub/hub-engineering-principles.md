@@ -1,6 +1,14 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version: 1.0.0 → 1.0.1 (PATCH — paths only)
+  Approved by: Wagner Duarte, in chat, 2026-11-30
+  Modified: Principles 1 and 6 name docs/product/ and docs/engineering/
+    instead of misc/.
+-->
+<!--
+  SYNC IMPACT REPORT (1.0.0)
+  ==================
   Version: unversioned → 1.0.0 (first version line)
   Approved by: Wagner Duarte, in chat, 2026-11-30
   Modified: skill names (speckit.* commands → speckit-* skills,
@@ -36,7 +44,7 @@ silently papered over.
 **Artifact application:** `spec.md`'s Open Questions, `plan.md`'s Risks.
 
 **How to apply:** when a command needs a fact it cannot confirm from the
-user, the target repo's own docs, or `misc/*.md` in this hub, it records
+user, the target repo's own docs, or `docs/product/` and `docs/engineering/` in this hub, it records
 that gap rather than inventing a plausible-sounding default.
 
 ## Principle 2: Specification before implementation
@@ -106,7 +114,7 @@ evidence in `finish.md`; every task in `tasks.md` is marked done; any
 
 ## Principle 6: Repository conventions override hub assumptions
 
-Anything this hub says about a repository (its `CLAUDE.md`, `misc/`,
+Anything this hub says about a repository (its `CLAUDE.md`, `docs/engineering/`,
 `constitution/<stack>/`, `.claude/agents/product-orchestrator.agent.md`) is a snapshot — useful as a
 starting point, dangerous as a substitute for reading the real thing.
 
@@ -144,7 +152,7 @@ hub is lean by default.
 **Command application:** every `speckit-*` skill.
 
 **Artifact application:** every hub artifact; see
-[`misc/lean-artifact-policy.md`](../../misc/lean-artifact-policy.md) for
+[`constitution/hub/hub-lean-artifact-policy.md`](hub-lean-artifact-policy.md) for
 file-count limits and duplication rules.
 
 **How to apply:** one primary artifact per workflow step by default; ask
@@ -162,6 +170,6 @@ before touching more than 5.
 | 5. Review is against artifacts, not preference | `/speckit-finish` | `finish.md` |
 | 6. Repository conventions override hub assumptions | `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-finish` | repo `CLAUDE.md` |
 | 7. Decisions and context must be persisted | every `speckit-*` skill | `spec.md`, `plan.md`, `finish.md` |
-| 8. Prefer reviewable artifacts over exhaustive artifacts | every `speckit-*` skill | `misc/lean-artifact-policy.md` |
+| 8. Prefer reviewable artifacts over exhaustive artifacts | every `speckit-*` skill | `constitution/hub/hub-lean-artifact-policy.md` |
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30
+**Version**: 1.0.1 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30

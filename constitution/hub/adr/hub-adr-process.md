@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-Durable records of architecturally significant decisions, so future engineers and AI agents know *why* something was built a certain way. Implements "decisions and context must be persisted" from [`constitution/hub/hub-engineering-principles.md`](../../constitution/hub/hub-engineering-principles.md#principle-7-decisions-and-context-must-be-persisted).
+Durable records of architecturally significant decisions, so future engineers and AI agents know *why* something was built a certain way. Implements "decisions and context must be persisted" from [`constitution/hub/hub-engineering-principles.md`](../hub-engineering-principles.md#principle-7-decisions-and-context-must-be-persisted).
 
 ## When to write one
 
@@ -10,7 +10,7 @@ Typically produced during `/speckit-plan`, but any stage may produce one. Candid
 
 ## Naming
 
-`misc/adr/<NNNN>-<slug>.md` — zero-padded sequence in creation order, never reused (even if later superseded or rejected). Start from [`ADR-Template.md`](ADR-Template.md).
+`constitution/hub/adr/hub-adr-<NNNN>-<slug>.md` — zero-padded sequence in creation order, never reused (even if later superseded or rejected). Start from [`hub-adr-template.md`](hub-adr-template.md).
 
 ## Rule: never edit history
 

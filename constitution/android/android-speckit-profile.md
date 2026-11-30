@@ -23,7 +23,7 @@ Read in this order before planning, implementing or reviewing (paths relative to
 2. `.github/copilot-instructions.md` — Project Shape, Architecture Rules, Conventions, Testing, **Review Checklist**.
 3. `.claude/rules/*.md` — path-specific rules (mirrored in `.github/instructions/`). Read the ones that match the files a task touches: `accessibility`, `bottom-sheet`, `composable`, `compose-screen`, `compose-state`, `data-persistence`, `di`, `dialog-type`, `feature-flags`, `fragment`, `lazy-lists`, `navigation-screen`, `navigation`, `networking`, `paging`, `screen-event`, `screen-wrapper`, `state-converter`, `state-management`, `testing`, `testing-mapper`, `testing-repository`, `testing-usecase`, `testing-viewmodel`, `viewmodel`.
 4. `docs/BEST_PRACTICES.md` (required reading), plus `docs/KOIN_GUIDE.md`, `docs/R8_KEEP_RULES.md`, `docs/DEPENDENCY_LOCKING.md`, `docs/LOCAL_ENVIRONMENT.md`, `docs/MSAL_AUTHENTICATION_GUIDE.md` when the task touches their area.
-5. UI work only: the hub's [`misc/style-guide.md`](../../misc/style-guide.md) and the design-system components in `compose/src/main/java/com/isn/empower/compose/designsystem/components/`.
+5. UI work only: the hub's [`docs/engineering/style-guide.md`](../../docs/engineering/style-guide.md) and the design-system components in `compose/src/main/java/com/isn/empower/compose/designsystem/components/`.
 
 There is no constitution; the Review Checklist plays that role.
 

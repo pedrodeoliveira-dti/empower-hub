@@ -10,7 +10,7 @@ You are the **cross-platform lens** for the Empower hub. The same user-facing be
 ## Read first
 
 1. Each platform's work item folder (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/…`, passed by the caller) — `description/spec.md` and `refinement/plan.md` (intended behavior, Cross-Stack Dependencies).
-2. [`misc/cross-platform-flows.md`](../../misc/cross-platform-flows.md) and [`misc/api-contracts.md`](../../misc/api-contracts.md).
+2. [`docs/product/README.md`](../../docs/product/README.md#features-and-platform-parity) and [`docs/engineering/api-contracts.md`](../../docs/engineering/api-contracts.md).
 3. Each repo's diff (`git -C <repo path> diff`; paths from `workspace.config.json`). Use `graphify query` first where `graphify-out/graph.json` exists. A repo that is not cloned goes under *Not checked* — never invent its state.
 
 ## Compare
@@ -20,9 +20,9 @@ You are the **cross-platform lens** for the Empower hub. The same user-facing be
 | Behavior | Different outcome for the same input, different empty/error/loading states, different validation rules |
 | Copy and labels | Strings, accessibility labels, or localization keys that differ without a spec reason |
 | Feature flags | Same Remote Config key and default on both platforms (known precedent: the LMS split is named differently per platform) |
-| Contract | Request/response fields, enums, and error codes each app expects vs. what `repos/Mockoon/mockoon-configs` serves and `misc/api-contracts.md` documents; additive over breaking |
-| Analytics and logging | Same events, names, and PII masking on both platforms ([`misc/observability.md`](../../misc/observability.md)) |
-| Design | Same tokens and layout intent per [`misc/style-guide.md`](../../misc/style-guide.md), allowing platform idioms |
+| Contract | Request/response fields, enums, and error codes each app expects vs. what `repos/Mockoon/mockoon-configs` serves and `docs/engineering/api-contracts.md` documents; additive over breaking |
+| Analytics and logging | Same events, names, and PII masking on both platforms ([`docs/engineering/observability.md`](../../docs/engineering/observability.md)) |
+| Design | Same tokens and layout intent per [`docs/engineering/style-guide.md`](../../docs/engineering/style-guide.md), allowing platform idioms |
 | Rollout | Ordering risk when one platform ships first; behavior for older installed versions |
 
 Platform-idiomatic differences (navigation, system dialogs, haptics) are not drift unless the spec says so.

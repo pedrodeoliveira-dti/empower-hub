@@ -24,7 +24,7 @@ It sits between `/speckit-implement` and `/speckit-smoke-tests`, and can be run 
    - **plan:** technical decisions, Project Structure and Implementation Sequence (the files and components it names), Third-Party Contract Changes, Observability.
    - **tasks:** every task with its ID, phase, file paths and Skills & Gates block, whatever its checkbox says.
    - **`data-model.md`, `contracts/`**, when present.
-   - **Rules:** the profile's `## Quality gates` and the `## Rule sources` that match the files in scope; the stack constitution's principles and Hard Constraints, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)); hub constitution §4, §7, §9, §10; for UI, `misc/style-guide.md`.
+   - **Rules:** the profile's `## Quality gates` and the `## Rule sources` that match the files in scope; the stack constitution's principles and Hard Constraints, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)); hub constitution §4, §7, §9, §10; for UI, `docs/engineering/style-guide.md`.
 
 ## Step 2 — Build the intent inventory
 

@@ -48,7 +48,7 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 - **Quality gates:** check every item of the profile's `## Quality gates`, as PASS or FAIL with `file:line` evidence.
 - **Stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): check every Hard Constraint the same way. A broken Hard Constraint or NON-NEGOTIABLE principle is a 🔴 Must Fix.
 - **Repo skills:** check that tasks listed in the Skills & Gates block went through their repo skill.
-- **UI changes:** check them against the hub's `misc/style-guide.md`. A value the guide doesn't document is an open question, not a failure.
+- **UI changes:** check them against the hub's `docs/engineering/style-guide.md`. A value the guide doesn't document is an open question, not a failure.
 - **Sort the findings:** 🔴 Must Fix · 🟡 Should Fix · 🟢 Looks Good.
 
 ## Step 4 — Stage 3: QA and spec

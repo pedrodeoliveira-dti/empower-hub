@@ -29,7 +29,7 @@ See [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitu
   only when it has content; they meet the policy's "too large" and "reused
   independently" criteria (later skills read them).
 
-See [`misc/lean-artifact-policy.md`](../../misc/lean-artifact-policy.md).
+See [`constitution/hub/hub-lean-artifact-policy.md`](hub-lean-artifact-policy.md).
 
 ## Stack Profiles
 
@@ -74,7 +74,7 @@ and [`README.md`](../../README.md#implementing-android-and-ios-in-parallel).
 - Security review is manual; the never-log list applies to hub artifacts too.
 - Cross-repo decisions that outlive one PBI are ADRs; ADRs are superseded, never edited.
 
-See [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md) §9–§11 and [`misc/adr/README.md`](../../misc/adr/README.md).
+See [`constitution/hub/hub-constitution.md`](../../constitution/hub/hub-constitution.md) §9–§11 and [`constitution/hub/adr/hub-adr-process.md`](adr/hub-adr-process.md).
 
 ## MCP and Tooling
 
@@ -102,9 +102,9 @@ See [`CLAUDE.md`](../../CLAUDE.md#code-exploration-in-product-repos).
 ## Release Notes
 
 - New command, agent, skill, workflow, or major capability →
-  entry in `misc/release-notes.md` in the same change.
+  entry in `CHANGELOG.md` in the same change.
 
-See [`misc/release-notes.md`](../../misc/release-notes.md).
+See [`CHANGELOG.md`](../../CHANGELOG.md).
 
 ## Deferred Decisions
 

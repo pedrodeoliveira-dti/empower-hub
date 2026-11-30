@@ -75,7 +75,7 @@ Fill in each heading, only as far as the PBI's description/acceptance criteria p
 
 - **Task Description** — one sentence, derived from what the PBI asks for on this platform. If Step 4 grounding surfaced a genuine hard constraint (a shared file that must not be touched, a build/CI file that's out of scope), append one more sentence naming it and why — e.g. "Do not modify `<file>` — it's shared by `<other consumer>`." Don't add this sentence speculatively; only when grounding actually found the constraint.
 - **Subtasks** — for iOS/Android, under each existing module heading, replace the generic `Create/Update X` bullets with the specific thing that needs to change, naming the real file/class/component found in Step 4 where possible (file/component/function-level, not implementation detail); delete a module subsection entirely if Step 4 found no evidence for it. For **Mockoon**, there's no fixed heading list — create one heading per environment file Step 4 actually found needing a change (e.g. `mockoon-configs/mobile/`), naming the real route method + path.
-- **Mapped Risks / External Dependencies (Libs) / External Tools / Unit Tests / Documentation / Additional Notes** — fill only if the PBI actually mentions something relevant (e.g. a specific third-party SDK named in `misc/api-contracts.md` is touched → name it under External Tools). Otherwise **delete the whole heading and its line** from what you write — an empty section that doesn't apply shouldn't appear in the final task at all. For **Mockoon Unit Tests**, there's no automated suite — note manual validation of the environment JSON instead (see `/speckit.review`'s Mockoon stage) or delete the heading.
+- **Mapped Risks / External Dependencies (Libs) / External Tools / Unit Tests / Documentation / Additional Notes** — fill only if the PBI actually mentions something relevant (e.g. a specific third-party SDK named in `docs/engineering/api-contracts.md` is touched → name it under External Tools). Otherwise **delete the whole heading and its line** from what you write — an empty section that doesn't apply shouldn't appear in the final task at all. For **Mockoon Unit Tests**, there's no automated suite — note manual validation of the environment JSON instead (see `/speckit.review`'s Mockoon stage) or delete the heading.
 - **Code Examples for Implementation** — leave empty; it's for whoever picks up the task.
 
 Keep it terse. This is a direction to start the task, not the finished implementation plan — that's what `/speckit-plan` and `/speckit-tasks` are for once real spec work begins.
@@ -125,7 +125,7 @@ Keep it terse. This is a direction to start the task, not the finished implement
 ---
 
 ## External Tools
-*Name any third-party SDK/tool actually touched, per misc/api-contracts.md (if any).*
+*Name any third-party SDK/tool actually touched, per docs/engineering/api-contracts.md (if any).*
 
 ---
 
@@ -190,7 +190,7 @@ Keep it terse. This is a direction to start the task, not the finished implement
 ---
 
 ## External Tools
-*Name any third-party SDK/tool actually touched, per misc/api-contracts.md (if any).*
+*Name any third-party SDK/tool actually touched, per docs/engineering/api-contracts.md (if any).*
 
 ---
 
@@ -249,7 +249,7 @@ Keep it terse. This is a direction to start the task, not the finished implement
 ---
 
 ## Documentation
-- [ ] Update `misc/api-contracts.md` in this hub if the route's shape changed.
+- [ ] Update `docs/engineering/api-contracts.md` in this hub if the route's shape changed.
 
 ---
 

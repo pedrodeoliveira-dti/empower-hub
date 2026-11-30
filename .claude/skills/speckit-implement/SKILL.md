@@ -41,7 +41,7 @@ If `<refinementDir>/checklists/` exists:
 
 - **Required:** `tasks.md` and `plan.md`.
 - **Per phase, not up front:** the parts of `research.md`, `data-model.md`, `contracts/` and `quickstart.md` that the current phase's tasks cite or whose files they touch. Loading them all for the whole run fills the context in the longest session of the flow.
-- **The whole profile.** Also read its `## Rule sources` that match the files the tasks touch; for UI work that includes the hub's `misc/style-guide.md`.
+- **The whole profile.** Also read its `## Rule sources` that match the files the tasks touch; for UI work that includes the hub's `docs/engineering/style-guide.md`.
 - **The stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): code written here never breaks a principle or Hard Constraint. A task that would is reported, not implemented around.
 - **The profile's `## Agent protocol`:** follow it in the repo, e.g. continue or create its `.ai-logs/` entry through shell redirection.
 
@@ -57,7 +57,7 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 - **Figma:** when the profile's `figma-ui` skill is mandatory for a view with a Figma spec, invoke it before writing that view; ask for the URL if it isn't in the artifacts.
 - **Strings:** user-facing text follows the profile's `## Localization`; never hardcode it.
 - **No hub references:** product code never references the hub — no comment, string, test name or doc pointing at `.claude`, `docs/pbis`, specs or tasks (constitution §4).
-- **`[HUB]` tasks** (the `## Hub updates` section) run with the Polish phase: edit only the `misc/` file the task names, from the plan's contract or flow change. They are not part of the product repo's commit message; they're committed with the hub's work item files (`/speckit-pull-request` hand-off).
+- **`[HUB]` tasks** (the `## Hub updates` section) run with the Polish phase: edit only the hub doc the task names (`docs/engineering/api-contracts.md`, or the parity table in `docs/product/README.md`), from the plan's contract or flow change. They are not part of the product repo's commit message; they're committed with the hub's work item files (`/speckit-pull-request` hand-off).
 - **Progress:** mark each finished task `[X]` in the hub's `tasks.md`.
 - **Failures:** if a non-parallel task fails, stop and report. If a `[P]` task fails, continue with the others and report it.
 - **Plan turns out wrong:** stop and report. Don't improvise a different approach; the fix is `/speckit-plan` (and `/speckit-tasks`) or `/speckit-addition`.

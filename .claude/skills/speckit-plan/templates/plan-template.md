@@ -32,10 +32,10 @@
 |---|---|---|---|
 | [Profile quality gate N] | [profile / repo file] | ✅ / ⚠️ justified / ❌ | [...] |
 | [Stack constitution principle touched / Hard Constraints — only when the stack has one] | `constitution/[stack]/[stack]-constitution.md` | | |
-| Observability and never-log list | constitution §7, `misc/observability.md` | | |
+| Observability and never-log list | constitution §7, `docs/engineering/observability.md` | | |
 | Contract compatibility and older app versions | constitution §9 | | |
 | Security and privacy | constitution §10 | | |
-| Style guide (UI work only) | `misc/style-guide.md` | | |
+| Style guide (UI work only) | `docs/engineering/style-guide.md` | | |
 | Product code never references the hub | constitution §4 | | |
 
 **Post-design re-check**: [✅ still passes / what changed]

@@ -15,7 +15,7 @@ empower/                    # you are here (the hub)
 This README is the practical guide: what exists, when to use it, and how. The rules live in [`CLAUDE.md`](CLAUDE.md) and [`constitution/`](constitution/).
 
 **Contents**
-[Quick start](#quick-start) · [Workflow at a glance](#workflow-at-a-glance) · [Which command do I use?](#which-command-do-i-use) · [Commands](#commands) · [Skills](#skills) · [Agents](#agents) · [Hooks](#hooks) · [Governance](#governance) · [Repository layout](#repository-layout) · [misc/](#misc-and-docsfeatures--when-to-read-each-one) · [Work items](#docspbis-and-docsbugs--where-work-lives) · [Maintenance](#maintenance) · [FAQ](#frequently-asked-questions)
+[Quick start](#quick-start) · [Workflow at a glance](#workflow-at-a-glance) · [Which command do I use?](#which-command-do-i-use) · [Commands](#commands) · [Skills](#skills) · [Agents](#agents) · [Hooks](#hooks) · [Governance](#governance) · [Repository layout](#repository-layout) · [docs/](#docsproduct-and-docsengineering--when-to-read-each-one) · [Work items](#docspbis-and-docsbugs--where-work-lives) · [Maintenance](#maintenance) · [FAQ](#frequently-asked-questions)
 
 ---
 
@@ -92,7 +92,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 | Apply a small follow-up fix | `/speckit-addition "<change>"` |
 | Gate a change before PR | `/speckit-finish` |
 | Open the PR | `/speckit-pull-request` |
-| Get a commit message for my changes | `/commit-message` |
+| Get a commit message for my changes | `/commit-message` (a product repo, or `hub` for the hub itself) |
 | Fix a broken test / tiny bug without the whole flow | `/quick-fix <repo> "<problem>"` |
 | Draft a Bug for Azure DevOps from pasted context | `/bug-report` |
 | Check logging, analytics, and PII masking | `/observability-review` |
@@ -174,8 +174,8 @@ To proceed past a gate without approval, say so explicitly; the override is reco
 | `/validate-workspace` | Read-only: each repo present? branch (flags protected)? clean/dirty? behind upstream? graphify graph present? Verdict READY / WITH WARNINGS / NOT READY. Never fetches, pulls, or checks out |
 | `/quick-fix <repo> "<problem>"` | Fast lane for a broken test, simple build error, or narrow bug in **one** repo. Refuses (and redirects to `/orchestrate-pbi` or `/speckit-specify #<id>`) when it needs acceptance criteria, touches a contract/auth/CI/UI style, or the diff is large. Skips no gate because it uses none; writes no hub files |
 | `/bug-report` | Turns pasted bug context (description, repro, logs, screenshots) into ONE Azure DevOps-ready Bug draft at `docs/bugs/<stack>/drafts/<slug>.md`, status Draft, no invented ID. Does not touch Azure DevOps — publish with `po-work-item-publish` |
-| `/observability-review <repo\|both> [scope]` | Read-only findings on logging/analytics in a diff or area: secrets/tokens in logs, PII masking, payload logging, build-variant exposure, analytics parity, crash reporting. Baseline is `misc/observability.md` |
-| `/sync-context [focus]` | Drift audit. Compares hub files with each other, the decisions ledger, and `misc/` + `docs/` with the real code. Produces a report and **stops**; applies only findings you approve. Never rewrites the constitution or past release notes |
+| `/observability-review <repo\|both> [scope]` | Read-only findings on logging/analytics in a diff or area: secrets/tokens in logs, PII masking, payload logging, build-variant exposure, analytics parity, crash reporting. Baseline is `docs/engineering/observability.md` |
+| `/sync-context [focus]` | Drift audit. Compares hub files with each other, the decisions ledger, and `docs/` with the real code. Produces a report and **stops**; applies only findings you approve. Never rewrites the constitution or past release notes |
 
 ---
 
@@ -230,7 +230,7 @@ Catalog: [`.claude/agents/agents.md`](.claude/agents/agents.md). You rarely call
 | `code-reviewer` | `/speckit-finish` stage 2 | Diff review against artifacts, repo standards, style guide, observability, contracts |
 | `qa-reviewer` | `/speckit-finish` stage 3 | Criteria → evidence; security considerations verified / not verified; spec drift |
 | `cross-platform-reviewer` | `/speckit-finish` (sibling work item on another stack) | Android vs. iOS vs. Mockoon drift: behavior, flags, contract, analytics |
-| `current-state-analyzer` | `/speckit-plan` research; `constitution/<stack>/<stack>-current-state.md` | How a feature is implemented today |
+| `current-state-analyzer` | `/speckit-plan` research; `docs/engineering/<stack>-current-state.md` | How a feature is implemented today |
 | `documentation-maintainer` | `/sync-context` | Deeper doc drift; proposes minimal fixes |
 | `code-refactor-planner` | `safe-refactoring` | Plans a behavior-preserving refactor |
 
@@ -263,22 +263,22 @@ The one-repo hook still keeps any single session out of the other app's repo.
 
 ## Governance
 
-Each rule has **one owning file**; everything else links to it (see [`misc/lean-artifact-policy.md`](misc/lean-artifact-policy.md)).
+Each rule has **one owning file**; everything else links to it (see [`constitution/hub/hub-lean-artifact-policy.md`](constitution/hub/hub-lean-artifact-policy.md)).
 
 | Topic | Owner |
 |---|---|
 | Hard rules, boundaries, the 3 gates, contract/security/platform rules, amendment | [`constitution/hub/hub-constitution.md`](constitution/hub/hub-constitution.md) (§1–§12) |
 | The *why*: 8 engineering principles | [`constitution/hub/hub-engineering-principles.md`](constitution/hub/hub-engineering-principles.md) |
 | Current decisions at a glance (index only) | [`constitution/hub/hub-current-decisions.md`](constitution/hub/hub-current-decisions.md) |
-| File-count limits, artifact minimalism, Lean Mode | [`misc/lean-artifact-policy.md`](misc/lean-artifact-policy.md) |
-| Cross-repo architecture decisions | [`misc/adr/`](misc/adr/README.md) (use `ADR-Template.md`; never edit history — supersede) |
-| New capability log | [`misc/release-notes.md`](misc/release-notes.md) |
+| File-count limits, artifact minimalism, Lean Mode | [`constitution/hub/hub-lean-artifact-policy.md`](constitution/hub/hub-lean-artifact-policy.md) |
+| Cross-repo architecture decisions | [`constitution/hub/adr/`](constitution/hub/adr/hub-adr-process.md) (use `hub-adr-template.md`; never edit history — supersede) |
+| New capability log | [`CHANGELOG.md`](CHANGELOG.md) |
 
 **Hard rules in short** (full text in the constitution): no product code in the hub; no deploy; no commit/push/PR as a workflow side effect; no CI/CD, signing, infra, or secrets changes; artifacts in English; unknowns go to Open Questions, never guessed; product code never references the hub; never log passwords, OTPs, tokens, auth headers, payment data, secrets, or sensitive PII.
 
 **Lean by default:** up to 2 files without asking, 2–5 with a short plan, more than 5 stop and phase it. Lean Mode phrases you can use on any command: *"Run this in lean mode…"*, *"Proposal only. Do not edit files yet."*, *"Apply only the approved minimal changes."*
 
-**Release notes:** adding a command, agent, skill, workflow, or major capability? Add a row to `misc/release-notes.md` (Date, Functionality, Created By, Documentation link) in the same change. Skip typo/wording edits.
+**Release notes:** adding a command, agent, skill, workflow, or major capability? Add a row to `CHANGELOG.md` (Date, Functionality, Created By, Documentation link) in the same change. Skip typo/wording edits.
 
 ---
 
@@ -290,16 +290,18 @@ empower/
 ├── README.md                     this guide
 ├── workspace.config.json         repo paths (single source of truth)
 ├── constitution/                 one folder per scope
-│   ├── hub/                      hub-constitution.md, hub-engineering-principles.md, hub-current-decisions.md
-│   ├── ios/                      ios-constitution.md, ios-speckit-profile.md, ios-current-state.md
-│   ├── android/                  android-speckit-profile.md, android-current-state.md
-│   └── mockoon/                  mockoon-speckit-profile.md, mockoon-current-state.md
-├── misc/                         product & cross-platform reference, lean policy, release notes (see below)
-│   └── adr/                      ADR README + ADR-Template.md
+│   ├── hub/                      hub-constitution.md, hub-engineering-principles.md, hub-current-decisions.md,
+│   │                             hub-lean-artifact-policy.md
+│   │   └── adr/                  hub-adr-process.md, hub-adr-template.md, hub-adr-<NNNN>-<slug>.md
+│   ├── ios/                      ios-constitution.md, ios-speckit-profile.md
+│   ├── android/                  android-speckit-profile.md
+│   └── mockoon/                  mockoon-speckit-profile.md
 ├── docs/
-│   ├── pbis/, bugs/              one folder per work item (see below)
-│   └── features/                 one page per product feature
-├── specs/                        legacy layout (po/ drafts); work items now live in docs/pbis/ and docs/bugs/
+│   ├── product/                  README.md (product, features, parity) + features/<feature>.md
+│   ├── engineering/              architecture, api-contracts, observability, style-guide, <stack>-current-state.md
+│   └── pbis/, bugs/              one folder per work item (see below)
+├── CHANGELOG.md                  hub release notes
+├── specs/                        PO drafts (po/<feature-slug>/), created on first use of /po-functional-documentation
 ├── .claude/
 │   ├── agents/                   *.agent.md + agents.md catalog
 │   ├── skills/                   <name>/SKILL.md — every slash command and method skill
@@ -309,22 +311,20 @@ empower/
 └── repos/                        Mockoon/, MyIsn.Android/, MyIsn.iOS/ — child repos (not tracked here)
 ```
 
-## misc/ and docs/features — when to read each one
+## docs/product and docs/engineering — when to read each one
 
 | File | Read it when… |
 |---|---|
-| `product-overview.md` | You need business context: brands, users, main journeys |
-| `architecture.md` | You need the cross-platform architecture map before touching more than one repo |
-| `cross-platform-flows.md` | You're on a specific flow and want Android and iOS side by side |
-| `api-contracts.md` | The change touches a third-party or mock-backend contract |
-| `observability.md` | The change adds/alters logs, analytics events, or any PII field |
-| `style-guide.md` | **Any** UI-visible change in Android or iOS — colors, typography, spacing, components, icons, logos |
-| `docs/features/*.md` | You need a feature's behavior (login/onboarding, visits, courses/LMS, ISN ID wallet, hazard assistant, quick check, toolbox talks, and more — index in `docs/features/README.md`) |
-| `lean-artifact-policy.md` | Before creating or updating more than 2 files here |
+| `docs/product/README.md` | You need business context (users, platforms) or want a feature's Android vs iOS parity at a glance |
+| `docs/product/features/*.md` | You need a feature's behavior (login/onboarding, visits, courses/LMS, ISN ID wallet, hazard assistant, quick check, toolbox talks, and more) |
+| `docs/engineering/architecture.md` | You need how the repos fit together, or how to run an app against Mockoon |
+| `docs/engineering/<stack>-current-state.md` | You need one app's architecture, SDKs, testing and known gaps |
+| `docs/engineering/api-contracts.md` | The change touches a third-party or mock-backend contract |
+| `docs/engineering/observability.md` | The change adds/alters logs, analytics events, or any PII field |
+| `docs/engineering/style-guide.md` | **Any** UI-visible change in Android or iOS — colors, typography, spacing, components, icons, logos |
+| `constitution/hub/hub-lean-artifact-policy.md` | Before creating or updating more than 2 files here |
 | `constitution/hub/hub-current-decisions.md` | You want the current rules at a glance |
-| `release-notes.md` | You add a new command/agent/skill/capability |
-| `improvements.md` | You have an idea to improve the hub |
-| `hub-gap-analysis.md` | You want to know what was adopted from the Potbelly hub and what was left out |
+| `CHANGELOG.md` | You add a new command/agent/skill/capability |
 
 ## docs/pbis and docs/bugs — where work lives
 
@@ -349,9 +349,9 @@ specs/po/<feature-slug>/                             PO flow drafts (before a wo
 
 | Task | How |
 |---|---|
-| Docs feel stale, or a repo was just cloned or changed a lot | `/document-projects` — read-only over the child repos; **regenerates** `misc/` and the `constitution/<stack>/<stack>-current-state.md` baselines from the real code (not append-only; this hub's docs have no undo beyond git), so review the diff |
+| Docs feel stale, or a repo was just cloned or changed a lot | `/document-projects` — read-only over the child repos; **regenerates** `docs/product/README.md`, the `docs/engineering/` reference docs and the `<stack>-current-state.md` baselines from the real code (not append-only; this hub's docs have no undo beyond git), so review the diff |
 | Check hub files and docs for drift | `/sync-context` (audit first, then approve fixes) |
-| Added a command, agent, skill, or ADR | Add the `misc/release-notes.md` row; add it to `.claude/agents/agents.md` if an agent; extend `.ai/symbols.yaml` |
+| Added a command, agent, skill, or ADR | Add the `CHANGELOG.md` row; add it to `.claude/agents/agents.md` if an agent; extend `.ai/symbols.yaml` |
 | Changed a governance rule | Edit the **owning** file only, then keep `hub-current-decisions.md` consistent |
 | Code exploration in a child repo | If `<repo>/graphify-out/graph.json` exists, run `graphify query "<question>"` (or `path` / `explain`) from inside that repo before grepping. A hub session doesn't inherit a child repo's own hooks, so the hub `CLAUDE.md` asks for this explicitly |
 | Mock backend | `repos/Mockoon/` has its own README; environments are merged from `mockoon-configs/` (`scripts/merge-configs.js`) |
@@ -380,6 +380,3 @@ Never. Code is written only in the child repo, via `/speckit-implement`, `/speck
 
 **What if `/pull-sprint-pbis` finds nothing?**
 It loosens the filter (e.g. drops a keyword) before reporting zero results, and says it did.
-
-**Where do I put an idea for improving the hub?**
-`misc/improvements.md`.

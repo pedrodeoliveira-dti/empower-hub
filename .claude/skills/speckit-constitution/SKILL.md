@@ -49,7 +49,7 @@ Search the hub (excluding `repos/`) for every file that restates or relies on th
 | Gates (§6) | `speckit-plan`, `speckit-tasks`, `speckit-implement`, `speckit-finish`, `speckit-pull-request`, the ledger's Gates section, `README.md` |
 | MCP and tooling (§8) | `speckit-specify`, `technical-refinement`, `orchestrate-pbi`, `pull-sprint-pbis`, the ledger |
 | Platform autonomy (§11) | the one-repo hook, `speckit-implement`, `README.md` (parallel work) |
-| Lean policy | `misc/lean-artifact-policy.md`, the ledger, skills that write extra artifacts |
+| Lean policy | `constitution/hub/hub-lean-artifact-policy.md`, the ledger, skills that write extra artifacts |
 | A profile section's name or meaning | the profile format in `speckit-specify` (Folder contract → Stack profile) and every `speckit-*` skill citing that section |
 | A stack constitution's principle or Hard Constraint | that stack's profile (`## Rule sources`, `## Quality gates`, `## Open questions`) and its `<stack>-expert` skill |
 

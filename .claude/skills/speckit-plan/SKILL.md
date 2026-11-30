@@ -36,7 +36,7 @@ Fill the template's Technical Context from the profile (`## Identity`, `## Archi
 2. Build the Rules Check table:
    - one row per relevant item in the profile's `## Quality gates`;
    - when the stack has a [constitution](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills): one row per principle the spec touches, plus one row for its Hard Constraints;
-   - plus the hub rules: observability and the never-log list (§7, `misc/observability.md`), contract compatibility and older app versions (§9), security and privacy (§10, `security-review` skill), the style guide for UI work (`misc/style-guide.md`), and "product code never references the hub" (§4).
+   - plus the hub rules: observability and the never-log list (§7, `docs/engineering/observability.md`), contract compatibility and older app versions (§9), security and privacy (§10, `security-review` skill), the style guide for UI work (`docs/engineering/style-guide.md`), and "product code never references the hub" (§4).
 3. Mark each row ✅, ⚠️ justified, or ❌.
    - An unjustified ❌ stops the plan. Report it and ask the user to change the approach or the spec.
    - A justified deviation goes to Complexity Tracking.

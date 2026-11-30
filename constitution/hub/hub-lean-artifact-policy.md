@@ -54,10 +54,10 @@ and skill files. Each artifact type owns one kind of content:
 | Artifact | Owns |
 |---|---|
 | Skill file (`.claude/skills/*/SKILL.md`) | A slash command's procedure (e.g. one Spec Kit stage), or reusable rules that other skills and agents load |
-| `misc/*.md` | Product/cross-platform reference material |
+| `docs/product/`, `docs/engineering/` | Product and engineering reference material, including the generated `<stack>-current-state.md` baselines |
 | `constitution/hub/hub-current-decisions.md` | At-a-glance ledger of current decisions (index only) |
 | `constitution/hub/*.md` | Non-negotiable hub rules and the reasoning behind them |
-| `constitution/<stack>/` | Per-stack rules: the Spec Kit profile, the stack constitution (when the stack has one) and the generated current-state baseline |
+| `constitution/<stack>/` | Per-stack rules: the Spec Kit profile and the stack constitution (when the stack has one) |
 | `CLAUDE.md` | Entry point — pointers to the above, not a restatement |
 
 When two files would otherwise say the same thing, the owning file (per
@@ -70,7 +70,7 @@ Update a global file only when its specific trigger applies:
 | File | Update only if... |
 |---|---|
 | `README.md` | A command, agent, or skill was added, removed, or changed how it is used |
-| `misc/release-notes.md` | A new command, agent, skill, workflow, or major capability was created |
+| `CHANGELOG.md` | A new command, agent, skill, workflow, or major capability was created |
 | `constitution/hub/hub-current-decisions.md` | A governance decision changed |
 | `constitution/hub/hub-constitution.md` | A non-negotiable rule changed |
 | `constitution/hub/hub-engineering-principles.md` | An engineering principle changed |
@@ -94,7 +94,7 @@ files — this policy applies hub-wide by default.
 
 - Do not remove or weaken safety rules or approval gates for the sake of
   being lean — see
-  [`constitution/hub/hub-constitution.md`](../constitution/hub/hub-constitution.md#6-formal-human-gates).
+  [`constitution/hub/hub-constitution.md`](hub-constitution.md#6-formal-human-gates).
 - Do not duplicate this policy's content into other files — link to it.
 - Do not rewrite a file just to make its wording identical to another
   file; update only what actually changed.
