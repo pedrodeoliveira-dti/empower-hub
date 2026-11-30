@@ -33,6 +33,10 @@ symbols:
     kind: skill
     path: .claude/skills/cross-platform-impact/SKILL.md
     description: "Reusable method for assessing how a change affects MyIsn.Android, MyIsn.iOS, and Mockoon — classifying impact level per repo, additive vs. breaking contract change, older-installed-version risk, Mockoon mirroring, and sequencing. Use in /orchestrate-feature, product-orchestrator, and when writing plan.md."
+  - name: "cross-platform-translation"
+    kind: skill
+    path: .claude/skills/cross-platform-translation/SKILL.md
+    description: "Translate, add, review, or audit user-facing strings for MyIsn.Android and MyIsn.iOS so both apps say the same thing, correctly, in every supported language (en, pt-BR, es, fr, nl, de, it, nb). Reuses existing strings and translations across platforms, applies shared language rules (pt-BR, protected terms, register, placeholders, plurals), delegates iOS writes to MyIsn.iOS's own add-translation skill, and regenerates the Android-vs-iOS matrix in docs/translations/. Use for \"translate these strings\", \"add strings on both apps\", \"check translations\", \"compare Android and iOS translations\", \"update the translation sheets\". Not for date/number formatting, RTL, or pluralization logic."
   - name: "document-projects"
     kind: skill
     path: .claude/skills/document-projects/SKILL.md
