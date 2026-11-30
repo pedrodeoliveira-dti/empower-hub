@@ -21,8 +21,25 @@ See [`constitution/EMPOWER-HUB-CONSTITUTION.md`](../../constitution/EMPOWER-HUB-
 
 - One primary artifact per workflow step; ask before creating or updating
   more than 2 files; stop and ask above 5.
+- Spec Kit exception: under a work item's `refinement/`, `plan.md` may come
+  with `research.md`, `data-model.md`, `quickstart.md` and `contracts/`, and
+  smoke tests keep `smoke-tests.md` plus a screenshots folder. Each is written
+  only when it has content; they meet the policy's "too large" and "reused
+  independently" criteria (later skills read them).
 
-See [`docs/lean-artifact-policy.md`](../lean-artifact-policy.md).
+See [`misc/lean-artifact-policy.md`](../misc/lean-artifact-policy.md).
+
+## Stack Profiles
+
+- Everything stack-specific in the `speckit-*` skills (rule sources, quality
+  gates, commands, repo skills, conventions, smoke-test recipes) comes from
+  `docs/governance/<stack>/speckit-profile.md`, registered in
+  `workspace.config.json`. The repo's own docs win on conflict (constitution §4).
+- Who runs builds and tests follows each repo: the user on iOS, the agent on
+  Android and Mockoon. Results are recorded only when they actually ran or the
+  user reported them (constitution §5).
+
+See [`.claude/skills/speckit-specify/SKILL.md`](../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
 
 ## Gates
 
@@ -39,7 +56,7 @@ See [`constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates`](../../cons
 - One session edits only one of `MyIsn.Android` / `MyIsn.iOS`
   (enforced by a `PreToolUse` hook); parallel platforms use parallel
   sessions.
-- Branches: `feature/ADO-<task-id>-<slug>`, `fix/ADO-<task-id>-<slug>`, created with the same name in the hub and the stack repo by `/speckit-specify` (never pushed).
+- Branches: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>` (Android's convention, accepted by every repo), created with the same name in the hub and the stack repo by `/speckit-specify` (never pushed).
 
 See [`.claude/hooks/enforce-one-repo-per-session.sh`](../../.claude/hooks/enforce-one-repo-per-session.sh)
 and [`README.md`](../../README.md#implementing-android-and-ios-in-parallel).

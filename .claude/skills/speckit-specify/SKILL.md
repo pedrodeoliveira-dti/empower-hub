@@ -19,25 +19,52 @@ Read `workspace.config.json` at the hub root:
 
 | Key | Meaning |
 |---|---|
-| `artifacts.pbiRoot` | Root for work item folders (e.g. `docs/pbis`) |
+| `artifacts.pbiRoot` | Root for every work item folder except bugs (e.g. `docs/pbis`) |
+| `artifacts.bugRoot` | Root for `Bug` work item folders (e.g. `docs/bugs`) |
 | `artifacts.descriptionDir` | Subfolder for `pbi.md` + `spec.md` |
 | `artifacts.refinementDir` | Subfolder for every other Spec Kit artifact |
 | `repos.<name>.path` | Repo path; confirm presence with `ls` |
-| `repos.<name>.stack` | Stack id, which is also the folder name under `pbiRoot` |
+| `repos.<name>.stack` | Stack id, which is also the folder name under each root |
+| `repos.<name>.profile` | The stack's Spec Kit profile: rule sources, commands, repo skills, conventions |
 
-Below, `<pbiRoot>`, `<descriptionDir>`, `<refinementDir>` and `<stack>` mean these resolved values.
+Below, `<pbiRoot>`, `<bugRoot>`, `<descriptionDir>`, `<refinementDir>` and `<stack>` mean these resolved values. `<root>` is `<bugRoot>` for a `Bug` and `<pbiRoot>` for everything else.
 
 ### Folder contract (shared with the later Spec Kit skills)
 
 ```
-<pbiRoot>/<stack>/ADO-<id>-<slug>/
+<root>/<stack>/ADO-<id>-<slug>/
 ├── <descriptionDir>/pbi.md      verbatim copy of the work item
 ├── <descriptionDir>/spec.md     the specification
 └── <refinementDir>/             every other Spec Kit artifact for this work item only
     └── checklists/requirements.md
 ```
 
-The hub branch is `<type>/ADO-<id>-<slug>`. A later skill finds the folder by reading `<id>` from the current hub branch and globbing `<pbiRoot>/*/ADO-<id>-*/`. There is no "active feature" state file.
+The hub branch is `<prefix>/ADO-<id>-<slug>`. There is no "active feature" state file. Every later Spec Kit skill locates its work item the same way:
+
+1. Read `<id>` from the current hub branch. If the branch doesn't match `<prefix>/ADO-<id>-<slug>`, refuse and point to `/speckit-specify #<id>`.
+2. Glob `<pbiRoot>/*/ADO-<id>-*/` and `<bugRoot>/*/ADO-<id>-*/`. Exactly one folder must match across both roots; otherwise refuse and list what was found.
+3. The folder's parent name is `<stack>`. The repo is the one whose `stack` matches; read its `profile` before doing anything stack-specific.
+
+### Stack profile (shared with the later Spec Kit skills)
+
+Spec Kit skills stay stack-agnostic: every stack-specific rule, command, skill name or path comes from the stack's profile (`repos.<name>.profile`). Each profile uses these sections, in this order, so skills can cite them by name:
+
+| Section | Used for |
+|---|---|
+| `## Identity` | Default branch, hosting, PR tool and template, work-item linking |
+| `## Rule sources` | Files to read before planning, implementing or reviewing |
+| `## Quality gates` | The numbered rules checked by plan, analyze and finish |
+| `## Architecture and layer order` | Task ordering and plan structure |
+| `## Build, lint and test` | Who runs them (agent or user) and the exact commands |
+| `## Test policy` | Framework, location, naming, and when tests are written |
+| `## Repo skills` | Which repo skill covers each task type |
+| `## Localization`, `## Feature flags`, `## Commit messages` | Stack conventions |
+| `## Agent protocol` | Logs, hooks and pre-work the repo expects from agents |
+| `## Smoke-test recipes` | How to reach states manually, temporary-code marker, source roots |
+| `## Out-of-code checklist` | Changed paths that need an action outside the code |
+| `## Open questions` | Contradictions and unconfirmed facts; never resolve them by guessing |
+
+The repo's own documentation wins over the profile on conflict (constitution §4). A profile that looks stale is reported, not silently corrected.
 
 ## Step 1 — Preflight the hub (nothing is fetched or created yet)
 
@@ -59,14 +86,16 @@ If any call fails, report the error and stop. Never fill a gap from memory or as
 
 ## Step 3 — Classify type and stack
 
-**Type → branch prefix**
+**Type → branch prefix and root**
 
-| `System.WorkItemType` | Prefix |
-|---|---|
-| `Bug` | `fix` |
-| `Product Backlog Item`, `User Story`, `Spike`, `Task`, `Mobile Task` | `feature` |
-| `Feature`, `Epic` | Refuse: too large for one spec. Ask the user to run `/speckit-specify` on a child work item instead |
-| Anything else | Ask the user |
+| `System.WorkItemType` | Prefix | Root |
+|---|---|---|
+| `Bug` | `bugfix` | `<bugRoot>` |
+| `Product Backlog Item`, `User Story`, `Spike`, `Task`, `Mobile Task` | `feature` | `<pbiRoot>` |
+| `Feature`, `Epic` | Refuse: too large for one spec. Ask the user to run `/speckit-specify` on a child work item instead | — |
+| Anything else | Ask the user | — |
+
+The prefixes follow the Android repo's convention, which every repo accepts. Android's pre-commit hook allows only `feature|bugfix|release|hotfix|chore`, so `fix/` or `spike/` would block the first commit there.
 
 **Stack.** Stop at the first rule that gives exactly one stack. Matching ignores case.
 
@@ -83,11 +112,11 @@ Map the stack to the repo whose `stack` value matches in `workspace.config.json`
 
 1. **Stack repo**: resolve its default branch the same way as in Step 1. It must be checked out, with no tracked changes. Otherwise stop. Never stash on the user's behalf.
 2. **Fetch**: run `git -C <repo> fetch origin` for both the hub and the stack repo. This only updates remote-tracking refs. If the local default branch is ahead of `origin/<default>` in either repo, stop and ask, because those commits would not be on the new branch.
-3. **Slug**: build it from the title with the platform prefix removed. Lowercase it, transliterate accents, and turn every run of non-alphanumerics into `-`. Drop `a`, `an`, `the`, `of`, `for`, `to`, `in`, `on`, `and`, `with`. Keep at most 40 characters, cutting at a word boundary. The slug must stay descriptive: `fix-course-closing-on-connection-loss`, not `fix-bug`.
+3. **Slug**: build it from the title with the platform prefix removed. Lowercase it, transliterate accents, and turn every run of non-alphanumerics into `-`. Drop `a`, `an`, `the`, `of`, `for`, `to`, `in`, `on`, `and`, `with`. Keep at most 40 characters, cutting at a word boundary. The slug must stay descriptive: `course-closing-on-connection-loss`, not `bug`.
 4. **Names**:
-   - Branch: `<prefix>/ADO-<id>-<slug>`, identical in both repos.
-   - Folder: `<pbiRoot>/<stack>/ADO-<id>-<slug>/`.
-5. **Collisions**: stop and ask if the branch exists locally (`git rev-parse --verify --quiet refs/heads/<branch>`) or remotely (`refs/remotes/origin/<branch>`) in either repo. Do the same if any folder `<pbiRoot>/*/ADO-<id>-*/` already exists.
+   - Branch: `<prefix>/ADO-<id>-<slug>`, identical in both repos. It must match `^(feature|bugfix)/ADO-[0-9]+-[a-z0-9-]+$`.
+   - Folder: `<root>/<stack>/ADO-<id>-<slug>/`.
+5. **Collisions**: stop and ask if the branch exists locally (`git rev-parse --verify --quiet refs/heads/<branch>`) or remotely (`refs/remotes/origin/<branch>`) in either repo. Do the same if any folder `<pbiRoot>/*/ADO-<id>-*/` or `<bugRoot>/*/ADO-<id>-*/` already exists.
 
 ## Step 5 — Pause point (mandatory)
 
@@ -99,7 +128,7 @@ Title: <title>                     Type: <type> → <prefix>/
 State: <state>                     Stack: <stack> (from <title prefix | tags | child tasks | user>)
 Comments: <n>   Revisions: <n>   Related items: <n>
 Branch (hub + <repo>): <branch>
-Folder: <pbiRoot>/<stack>/ADO-<id>-<slug>/
+Folder: <root>/<stack>/ADO-<id>-<slug>/
 ```
 
 Offer three options: **Continue**, **Review data** (show every fetched field, then ask again), **Cancel** (nothing has been created). A different slug from the user counts as Continue with that slug; re-run the collision check first.
@@ -200,7 +229,7 @@ Write the checklist below, then check the spec against each item:
 - The three file paths.
 - Checklist result.
 - Counts copied into `pbi.md` (comments, revisions, redactions).
-- Next step: `/speckit.clarify` if Open Questions remain, otherwise `/speckit.plan`. Note that until those skills are migrated, they still target the old `specs/` layout.
+- Next step: `/speckit-clarify` if Open Questions remain, otherwise `/speckit-plan`.
 
 ## Rules
 
@@ -215,8 +244,8 @@ Write the checklist below, then check the spec against each item:
 |---|---|---|
 | Free text or a PBI reference | Exactly one `#<id>` | Every run is tied to a work item |
 | `.specify/scripts/bash/create-new-feature.sh`, `common.sh`, `.specify/feature.json` | No scripts and no state file; paths come from `workspace.config.json`; the folder is found from the branch's `ADO-<id>` | The hub has no `.specify/`, and the old scripts hardcoded `.specs/` |
-| `.specs/<short-name>/` (gitignored, no ID) | `<pbiRoot>/<stack>/ADO-<id>-<slug>/`, with `description/` and `refinement/` split | Versioned; spec next to its source |
-| Never creates branches (`AGENTS.md` does) | Creates `feature/` or `fix/ADO-<id>-<slug>` in the hub and the stack repo | Requested workflow |
+| `.specs/<short-name>/` (gitignored, no ID) | `<pbiRoot or bugRoot>/<stack>/ADO-<id>-<slug>/`, with `description/` and `refinement/` split | Versioned; spec next to its source; bugs kept apart |
+| Never creates branches (`AGENTS.md` does) | Creates `feature/` or `bugfix/ADO-<id>-<slug>` in the hub and the stack repo | Requested workflow; Android's pre-commit hook rejects other prefixes |
 | MCP `ado_with_filtered_domains` from the iOS `.mcp.json`; get + comments | Hub `azure-devops` MCP, pinned; get + comments + revisions + related items | Hub needs its own server; history required |
 | Fetched data only cited in the spec | Archived verbatim in `pbi.md` | Requested workflow |
 | "Change Model" option at the pause | Removed | A skill can't switch models; use `/model` |
