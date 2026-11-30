@@ -44,6 +44,7 @@ For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same 
    - `/speckit-analyze` (recommended) — read-only spec/plan/tasks consistency check
         ⏸ human gate — approve `tasks.md` before `/speckit-implement`
 6. `/speckit-implement` — implement in the stack repo, phase by phase (the user commits)
+   - `/speckit-converge` (recommended) — check the code against spec/plan/tasks; gaps become a Convergence phase for `/speckit-implement`
 7. `/speckit-smoke-tests` — plan and drive manual smoke tests; `/speckit-addition` for each fix
 8. `/speckit-finish` — mechanical checks + code review + QA, written to `finish.md`
         ⏸ human gate — a `Ready for PR` verdict before `/speckit-pull-request`

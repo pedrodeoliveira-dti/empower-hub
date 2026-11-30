@@ -51,6 +51,7 @@ Ask for explicit confirmation before implementing. This is the first step that t
 
 On "yes", follow [`speckit-implement`](../speckit-implement/SKILL.md). It stops after every phase and the user commits. Afterwards the next steps are the user's, one at a time:
 
+- `/speckit-converge` (recommended), then `/speckit-implement` on any Convergence phase it adds;
 - `/speckit-smoke-tests`;
 - `/speckit-addition` for fixes;
 - `/speckit-finish` (gate 3);

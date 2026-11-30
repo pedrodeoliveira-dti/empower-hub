@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # speckit-implement
 
-Ported from the `speckit-implement` skill in `MyIsn.iOS` (spec-kit 0.5.0; left unchanged there). It replaces the hub's former `/speckit.implement` command. Every stack-specific value comes from the stack profile. Differences are listed at the end.
+Ported from the `speckit-implement` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, untracked copy there that no longer exists). It replaces the hub's former `/speckit.implement` command. Every stack-specific value comes from the stack profile. Differences are listed at the end.
 
 This is the step that writes product code, only in the work item's stack repo, and only against an approved `tasks.md` (constitution §4).
 
@@ -32,8 +32,8 @@ This is the step that writes product code, only in the work item's stack repo, a
 ## Step 2 — Checklist gate
 
 If `<refinementDir>/checklists/` exists:
-1. Count the items in every file (`- [ ]`, `- [x]`, `- [X]`) and show a table: `| Checklist | Total | Done | Open | Status |`.
-2. If any item is open, stop and ask: "Some checklists are incomplete. Proceed with implementation anyway?"
+1. Count the items in every file (`- [ ]`, `- [x]`, `- [X]`) and show a table: `| Checklist | Total | Checked | Unchecked | Status |`. This gate only reads the boxes. Never change a checklist marker; the boxes belong to the reviewer (see `speckit-checklist`).
+2. If any item is unchecked, stop and ask: "Some checklists have unchecked items. Proceed with implementation anyway?"
    - "No" halts.
    - "Yes" is recorded in `tasks.md`'s Approval Notes.
 
@@ -80,7 +80,7 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 - Verify every task is `[X]` or explicitly deferred with a reason.
 - Check the implementation against the spec's acceptance scenarios and the plan.
 - Report: what was done, the test results as they actually ran or were reported, and anything deferred.
-- Next step: `/speckit-smoke-tests` to plan and run the manual checks. Recommend it; don't invoke it.
+- Next step: `/speckit-converge` to check the code against the spec, plan and tasks and turn any gap into new tasks; then `/speckit-smoke-tests` for the manual checks. Recommend them; don't invoke them.
 
 ## Rules
 
@@ -99,3 +99,4 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 | No approval or branch checks | Gate 2, protected-branch refusal, branch must match the hub's | Constitution §4–§6 |
 | `commit-description` (repo skill) | Hub `commit-message`, convention from the profile | One skill for every stack |
 | Extension hooks | Removed | No extension system in the hub |
+| Checklist gate table says Completed/Incomplete | Checked/Unchecked; the gate never changes a box | Adopted from upstream Spec Kit 1.4.5 |

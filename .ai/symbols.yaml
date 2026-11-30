@@ -157,6 +157,10 @@ symbols:
     kind: skill
     path: .claude/skills/speckit-constitution/SKILL.md
     description: "Propose, and only after explicit sign-off apply, an amendment to the hub's governance — the constitution, the engineering principles, the decisions ledger or a "
+  - name: "speckit-converge"
+    kind: skill
+    path: .claude/skills/speckit-converge/SKILL.md
+    description: "After /speckit-implement, check the stack repo's code against one work item's spec, plan and tasks — grading every gap as missing, partial, contradicts or unre"
   - name: "speckit-finish"
     kind: skill
     path: .claude/skills/speckit-finish/SKILL.md

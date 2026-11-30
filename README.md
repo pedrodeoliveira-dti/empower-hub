@@ -54,6 +54,8 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
         ↓
 /speckit-implement                   in the stack repo, phase by phase; the user commits
         ↓
+/speckit-converge ⇄ /speckit-implement   recommended — code vs. spec/plan/tasks; gaps become tasks
+        ↓
 /speckit-smoke-tests ⇄ /speckit-addition   manual smoke batches; small fixes
         ↓
 /speckit-finish                      mechanical → code review → QA → finish.md
@@ -63,7 +65,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 ```
 
 - The three gates are the hub's **only** formal human gates ([constitution §6](constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). Chaining commands never skips them.
-- Checklist, analyze, smoke tests and addition are *stages*, not gates.
+- Checklist, analyze, converge, smoke tests and addition are *stages*, not gates.
 - Each work item has one stack; everything stack-specific comes from `docs/governance/<stack>/speckit-profile.md`.
 - Specs, plans, tasks, and PR evidence live **once, here in the hub** (`docs/pbis/<stack>/` and, for bugs, `docs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch.
 - Multi-repo change? One work item per stack, each through its own flow; a plan lists what it needs from other repos under Cross-Stack Dependencies ([constitution §11](constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy)).
@@ -85,6 +87,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 | Break the plan into tasks | `/speckit-tasks` |
 | Check spec, plan and tasks agree before coding | `/speckit-analyze` |
 | Write the code in the stack repo | `/speckit-implement` |
+| Find what the code still misses (or does against the spec) | `/speckit-converge` |
 | Plan and run manual smoke tests | `/speckit-smoke-tests` |
 | Apply a small follow-up fix | `/speckit-addition "<change>"` |
 | Gate a change before PR | `/speckit-finish` |
@@ -156,6 +159,7 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 | `/speckit-tasks` *(skill)* | Refuses unless `plan.md` is `Approved`. Tasks by user story, in the profile's layer order, each code task with its file path, repo skill and a short before/after snippet; test policy and validation commands from the profile. Starts `Approval Status: Pending` | `refinement/tasks.md` |
 | `/speckit-analyze` *(skill)* | Read-only consistency check across spec, plan and tasks (coverage, ambiguity, rule violations, Evidence Matrix coverage) | nothing — chat report |
 | `/speckit-implement` *(skill)* | Refuses unless `tasks.md` is `Approved`; only the stack repo, never on a protected branch; delegates to the repo's own skills; stops after every phase for review and a commit message from `/commit-message` — **the user commits**. Builds/tests run by the agent (Android, Mockoon) or reported by the user (iOS) | code in the stack repo; `[X]` in `tasks.md` |
+| `/speckit-converge` *(skill)* | *Recommended* after implement. Reads the stack repo's code against the spec, plan, tasks and rules (a ticked task is not evidence); grades gaps as missing / partial / contradicts / unrequested; after you confirm, appends them as a `Phase N: Convergence` for `/speckit-implement`. Never edits code | a Convergence phase in `tasks.md` (+ Approval Notes line) |
 | `/speckit-smoke-tests` *(skill)* | Derives manual tests from the spec and quickstart; batches from least to most invasive (Mockoon levers and dev menus first, then temporary code marked `SMOKE-TEST-SETUP`, always reverted); you run the app, it records results and snapshots | `refinement/smoke-tests.md`, `smoke-tests-screenshots/` |
 | `/speckit-addition` *(skill)* | Small follow-up change: brief spec-impact check, exact spec/tasks edits for approval, focused implementation | `spec.md`, `tasks.md`, code |
 | `/speckit-finish` *(skill)* | Gate 3. Stage 1 mechanical (profile commands; real results only), Stage 2 code review (`code-reviewer`, profile quality gates), Stage 3 QA (`qa-reviewer`, smoke results, Evidence Matrix). Writes the verdict, an out-of-code checklist and the PR description; fixes become `/speckit-addition` prompts | `refinement/finish.md` |
