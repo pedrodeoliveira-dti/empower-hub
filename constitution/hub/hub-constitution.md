@@ -1,3 +1,29 @@
+<!--
+  SYNC IMPACT REPORT
+  ==================
+  Version: unversioned → 1.0.0 (first version line; aligns the text with
+    the speckit-* skills, the constitution/ layout and the misc/ paths)
+  Approved by: Wagner Duarte, in chat, 2026-11-30
+  Modified sections:
+    - §1, §3: speckit.* commands and specs/ paths → speckit-* skills,
+      docs/pbis|bugs/, misc/, constitution/hub/ and constitution/<stack>/
+    - §4: + /speckit-addition may edit the stack repo against an approved
+      tasks.md; + /speckit-smoke-tests may make temporary edits that are
+      approved per batch, marked, reverted and never committed
+    - §5, §6: new skill names; gate 3 = Ready for PR in finish.md; risk
+      acceptances in finish.md; PRs via gh (GitHub) or az (Mockoon)
+    - §7, §12: links to misc/, the ledger and misc/adr/
+    - §8: the hub's azure-devops MCP server; /speckit-specify requires it;
+      other Azure DevOps skills use it only when invoked; never silently
+    - §11: repo-scoped skills renamed; consistency checked by /speckit-finish
+  Added: version line · Removed: none
+  Dependent files:
+    ✅ constitution/hub/hub-engineering-principles.md — 1.0.0, same renames
+    ✅ constitution/hub/hub-current-decisions.md — gates, MCP, repo scope, links
+    ✅ .claude/skills/speckit-smoke-tests/SKILL.md — exception no longer pending
+  Deferred TODOs: RATIFICATION_DATE
+-->
+
 # Empower' Hub Constitution
 
 ## 1. Purpose
@@ -10,7 +36,7 @@ result, and a draft PR — coordinating three sibling repositories rather
 than replacing any of them.
 
 Nothing here is generic engineering advice — every rule exists to make a
-specific `speckit.*` command, agent, or artifact enforceable, not just
+specific `speckit-*` skill, agent, or artifact enforceable, not just
 aspirational.
 
 ## 2. Repository Scope
@@ -27,23 +53,31 @@ never write speculative analysis about a repo that isn't present.
 
 ## 3. What the Hub Owns
 
-- workflow orchestration (`.claude/commands/speckit.*`, `.claude/skills/`)
-- durable artifacts (`specs/pbis/`, `specs/features/`, `specs/bugs/`)
-- cross-platform documentation (`docs/`)
-- this constitution and `hub-engineering-principles.md`
+- workflow orchestration (`.claude/skills/`, which holds every slash command)
+- durable artifacts (`docs/pbis/`, `docs/bugs/`: one folder per work item)
+- cross-platform documentation (`misc/`, `docs/features/`)
+- governance: this constitution, `hub-engineering-principles.md` and the
+  decisions ledger in `constitution/hub/`, and each stack's profile and
+  constitution in `constitution/<stack>/`
 
 The Hub does **not** own: product source code, deployment, CI/CD, secrets,
 infrastructure, release approval, or a repository's own code-review
-process — `/speckit.review` checks an implementation against the spec/plan/
+process — `/speckit-finish` checks an implementation against the spec/plan/
 tasks; it does not replace a repository's own review conventions.
 
 ## 4. Repository Boundary
 
-- `/speckit.implement` may modify a product repository only when explicitly
-  invoked, naming exactly one repo, and only against an approved `tasks.md`
-  (see [Section 6](#6-formal-human-gates)).
-- `/speckit.implement` **must not** modify a product repository on a
-  protected branch. Protected branches: `main`, `master`, `develop`, `dev`.
+- `/speckit-implement` may modify a product repository only when explicitly
+  invoked, in exactly one repo (the work item's stack), and only against an
+  approved `tasks.md` (see [Section 6](#6-formal-human-gates)).
+  `/speckit-addition` may do the same for a small follow-up change, after
+  the user approves its `spec.md` and `tasks.md` edits.
+- `/speckit-smoke-tests` may make **temporary** edits in the work item's
+  stack repo (and Mockoon environment files) to reach a test state: each
+  batch approved by the user first, every app-code line marked with the
+  stack profile's marker, reverted before the next batch, never committed.
+- No skill modifies a product repository on a protected branch. Protected
+  branches: `main`, `master`, `develop`, `dev`.
 - A repository's own `CLAUDE.md` and documentation **override hub-level
   assumptions** — read it before a repository-specific recommendation or
   change; when the two disagree, follow the repository.
@@ -51,26 +85,26 @@ tasks; it does not replace a repository's own review conventions.
   short contextual excerpt needed to explain a finding — never whole files.
 - **Product code never references the hub.** No comment, string, test name,
   or doc file in `MyIsn.Android`, `MyIsn.iOS`, or `Mockoon` may cite the hub,
-  `.claude`, `specs/`, `docs/` of this hub, or a hub plan/spec/task/review
-  artifact. Product code must stand on its own; hub artifacts may reference
-  product repositories, never the reverse. `/speckit.implement` and
-  `/speckit.review` check this.
+  `.claude`, `docs/`, `misc/` or `constitution/` of this hub, or a hub
+  plan/spec/task/review artifact. Product code must stand on its own; hub
+  artifacts may reference product repositories, never the reverse.
+  `/speckit-implement` and `/speckit-finish` check this.
 
 ## 5. Operational Invariants
 
 Any command or skill **must refuse to proceed** when:
 
-- a required artifact is missing (e.g. `/speckit.tasks` asked to run
+- a required artifact is missing (e.g. `/speckit-tasks` asked to run
   without `plan.md`)
-- a required approval is missing (e.g. `/speckit.implement` asked to run
+- a required approval is missing (e.g. `/speckit-implement` asked to run
   while `tasks.md`'s Approval Status is `Pending`) — unless the user gives
   an explicit, in-the-moment override, which gets recorded in the
   artifact's Approval Notes, never silently applied
 - it would invent missing architecture, endpoints, copy, or business rules
   — the gap becomes an Open Question instead
-- `/speckit.implement` would modify a protected branch
-- `/speckit.pull-request` is requested without `/speckit.review` having
-  returned a `Ready for PR` verdict for that repo — the user may still
+- a skill would modify a protected branch
+- `/speckit-pull-request` is requested without a `Ready for PR` verdict in
+  that work item's `finish.md` (`/speckit-finish`) — the user may still
   choose to proceed, but only after being warned explicitly (see
   [Section 6](#6-formal-human-gates))
 - a validation result would be reported as passed without it actually
@@ -81,26 +115,26 @@ Any command or skill **must refuse to proceed** when:
   release configuration
 - a command would commit, push, deploy, or create a PR as a side effect of
   the workflow — those stay separate, explicit user actions
-  (`/speckit.pull-request` drafts a description and asks before it ever
-  calls `az repos pr create`)
+  (`/speckit-pull-request` shows the draft and asks before it runs
+  `gh pr create` or `az repos pr create`)
 - a command would run, invoke, or simulate an automated security scanner —
   security review here is manual, in the spec's considerations and in
-  `/speckit.review`
+  `/speckit-finish`
 - content would be generated in a language other than English
 
 When a command refuses, it says so explicitly and names what's missing —
 it does not fail silently or produce a degraded artifact instead.
 
 **The Hub must not create excessive artifacts by default.** See
-[`docs/lean-artifact-policy.md`](../docs/lean-artifact-policy.md).
+[`misc/lean-artifact-policy.md`](../../misc/lean-artifact-policy.md).
 
 ## 6. Formal Human Gates
 
 | Gate | Required Before | Artifact | Required Status |
 |---|---|---|---|
-| Plan approval | `/speckit.tasks` | `plan.md` | `Approval Status: Approved` |
-| Tasks approval | `/speckit.implement` | `tasks.md` | `Approval Status: Approved` |
-| Review verdict | `/speckit.pull-request` | `/speckit.review` output | `Ready for PR` |
+| Plan approval | `/speckit-tasks` | `plan.md` | `Approval Status: Approved` |
+| Tasks approval | `/speckit-implement` | `tasks.md` | `Approval Status: Approved` |
+| Review verdict | `/speckit-pull-request` | `finish.md` (`/speckit-finish`) | `Ready for PR` |
 
 **No other formal gates are introduced.** These three apply per repo when
 a change spans more than one — approving one repo's gate never approves
@@ -109,39 +143,46 @@ another's.
 A decision made outside these three gates is still recorded, inline, in
 whichever artifact it actually belongs to: a scope or approach decision in
 `plan.md`'s Approval Notes, a task-level decision in `tasks.md`'s Approval
-Notes, a review finding or risk acceptance in `pr-evidence.md`, a spec
+Notes, a review finding or risk acceptance in `finish.md`, a spec
 ambiguity resolution in the spec's Open Questions.
 
 ## 7. Third-Party Contracts, Observability, and Security
 
 Third-party contract shape and cross-platform consistency rules live in
-[`docs/api-contracts.md`](../docs/api-contracts.md) and
-[`docs/cross-platform-flows.md`](../docs/cross-platform-flows.md) — not
+[`misc/api-contracts.md`](../../misc/api-contracts.md) and
+[`misc/cross-platform-flows.md`](../../misc/cross-platform-flows.md) — not
 restated here, and never fabricated here either: the concrete providers
-this product integrates with are whatever `docs/api-contracts.md` actually
+this product integrates with are whatever `misc/api-contracts.md` actually
 documents (see the `/document-projects` skill, which derives it from the
-real code and from Mockoon's mocked routes). `/speckit.plan` and
-`/speckit.review` must treat a breaking third-party contract change as
+real code and from Mockoon's mocked routes). `/speckit-plan` and
+`/speckit-finish` must treat a breaking third-party contract change as
 materially different from an additive one, and must flag it explicitly
 rather than leaving it implied.
 
 Observability conventions (logging, analytics events, PII masking) live in
-[`docs/observability.md`](../docs/observability.md). Never log passwords,
+[`misc/observability.md`](../../misc/observability.md). Never log passwords,
 OTP codes, tokens, Authorization headers, payment data, secrets, or
 sensitive PII — in product code or in a hub artifact's own examples.
 
 ## 8. MCP and External Tooling Boundaries
 
-`MyIsn.Android` and `MyIsn.iOS` each already register their own Azure
-DevOps MCP server in their own `.mcp.json` (org `isnsoftware`) — this hub
-does not yet have its own. If one is added at the hub root, it is
-**optional, opt-in tooling** — no `speckit.*` command or skill requires or
-automatically calls it. `orchestrate-pbi` and `pull-sprint-pbis` fetch
-work items via the `az boards work-item show` CLI, and
-`/speckit.pull-request` creates PRs via `az repos pr create` — neither
-goes through an MCP server. An Azure DevOps MCP server may be used for ad
-hoc, manual chat queries only, never wired into the `speckit.*` workflow
-as a silent dependency.
+`MyIsn.Android` and `MyIsn.iOS` each register their own Azure DevOps MCP
+server in their own `.mcp.json` (org `isnsoftware`), and the hub registers
+its own `azure-devops` server in its `.mcp.json`, pinned to a package
+version. It is **opt-in tooling**: every use starts from a skill the user
+invoked, and nothing calls it silently.
+
+- `/speckit-specify` (and `/orchestrate-pbi`, which runs it) requires it to
+  fetch the work item, read-only.
+- `technical-refinement` and the `po-*` skills use it only when the user
+  invokes them, and write to Azure DevOps only after explicit confirmation.
+- `pull-sprint-pbis` queries Azure DevOps with the `az boards` CLI.
+- `/speckit-pull-request` creates PRs with `gh pr create` (GitHub repos) or
+  `az repos pr create` (Mockoon), after explicit confirmation — never
+  through an MCP server.
+
+Beyond these, an Azure DevOps MCP server may be used for ad hoc, manual
+chat queries.
 
 ## 9. API Compatibility and Client Impact
 
@@ -189,11 +230,14 @@ Every implementation belongs to a repo: `MyIsn.Android`, `MyIsn.iOS`, or
 - **One session, one app repo.** A session never edits both
   `MyIsn.Android` and `MyIsn.iOS`; parallel work uses parallel sessions
   (enforced by `.claude/hooks/enforce-one-repo-per-session.sh`).
-- **Repo-scoped commands take exactly one repo per run.** `/speckit.implement`,
-  `/speckit.validate`, and `/speckit.review` refuse to run across several
-  repos at once; a multi-repo change runs the command once per repo.
+- **Repo-scoped skills take exactly one stack repo per run.**
+  `/speckit-implement`, `/speckit-converge`, `/speckit-smoke-tests`,
+  `/speckit-addition`, `/speckit-finish` and `/speckit-pull-request` work on
+  the work item's stack repo only (smoke tests may also make temporary
+  Mockoon environment edits, per [Section 4](#4-repository-boundary)); a
+  multi-repo change runs them once per repo, one work item per stack.
 - **Cross-platform consistency is checked, not assumed** — by
-  `/speckit.review` with the `cross-platform-reviewer` agent.
+  `/speckit-finish` with the `cross-platform-reviewer` agent.
 - **A repo ships ahead of another only when compatibility is addressed**,
   per [Section 9](#9-api-compatibility-and-client-impact).
 
@@ -216,14 +260,16 @@ silent edits made in passing during unrelated work.
   ([Section 6](#6-formal-human-gates)) is the one exception already built
   into the workflow, and even that gets recorded, never silently applied.
 
-[`docs/governance/hub-current-decisions.md`](../docs/governance/hub-current-decisions.md)
+[`constitution/hub/hub-current-decisions.md`](hub-current-decisions.md)
 is the day-to-day ledger this constitution is checked against by
 `/sync-context`; a change here keeps the ledger consistent in the same pass.
 Cross-repo architectural decisions that outlive one PBI are recorded as ADRs
-in [`decisions/adr/`](../decisions/adr/README.md) — never edited after the
+in [`misc/adr/`](../../misc/adr/README.md) — never edited after the
 fact, only superseded.
 
 > **Open Question:** No owner or approval authority is defined yet for
 > amending this constitution or accepting ADRs. Until it is, treat any
 > change to governing documents as requiring explicit sign-off from whoever
 > owns the Empower hub initiative.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30

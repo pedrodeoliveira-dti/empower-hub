@@ -27,7 +27,7 @@ Ported from the `speckit-smoke-tests` skill in `MyIsn.iOS` (manual mode; a local
   - **App code:** every simulation line ends with the profile's marker (`// SMOKE-TEST-SETUP`).
   - **Mockoon JSON**, which can't hold the marker: record each edit in `smoke-tests.md` and keep a copy of the original in the scratchpad.
   - **Reverting:** revert before the next batch, and never commit.
-  - **Why approval is required:** this is an exception to "only `/speckit-implement` writes product code". The constitution amendment is still pending, so each batch's approval is recorded in `smoke-tests.md`.
+  - **Why approval is required:** hub constitution §4 allows these temporary edits only with the user's approval per batch; each approval is recorded in `smoke-tests.md`.
 - **Where edits may go:** only in the work item's stack repo, plus temporary Mockoon environment edits when a state has no lever. Never in the other app (constitution §11).
 - **Never fabricate.** Every test traces to the spec, the quickstart or the diff. Every simulation point is a real file and function read at that range.
 - **Failures are findings, not fixes.** Record them; the fix is `/speckit-addition`.
