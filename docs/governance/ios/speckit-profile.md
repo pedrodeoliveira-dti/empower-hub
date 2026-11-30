@@ -1,7 +1,7 @@
 # Spec Kit profile — MyIsn.iOS
 
 Read by every `speckit-*` skill for work items whose stack is `ios`. Format: [`speckit-specify` → Stack profile](../../../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
-Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27. The repo's own documentation wins on conflict (constitution §4).
+Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27; constitution adopted 2026-11-30. The repo's own documentation wins on conflict (constitution §4).
 
 ## Identity
 
@@ -9,6 +9,7 @@ Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27. The repo's own docu
 |---|---|
 | Repo path | `repos/MyIsn.iOS` (`workspace.config.json`) |
 | Default branch | `master`, never `main` (`AGENTS.md`) |
+| Branch types | `feature`, `bugfix`, `spike` only (iOS constitution); `/speckit-specify` creates `feature/` or `bugfix/` |
 | Hosting / PR tool | GitHub `ISN-Software-Corp/MyIsn.iOS` → `gh pr create --draft` |
 | PR template | `.github/pull_request_template.md`: Work Item, Description, Root Cause (bugs only), Solution (bugs only), Links, Testing Steps, Screenshots and Recordings, Commit Messages |
 | PR title / work-item link | `ADO-<id>: <title>`; body carries `AB#<id>` (required by the repo's "Require Work Item" check; a bare `#<id>` links a GitHub issue) |
@@ -21,7 +22,7 @@ Read in this order before planning, implementing or reviewing:
 1. `CLAUDE.md` — imports `AGENTS.md`; invoke `figma-implement-ios` before writing any view body that has a Figma spec; ask before generating tests after a ViewModel change.
 2. `AGENTS.md` — single source of truth: pre-work protocol, MVVM screen layout, navigation registration, Swift Testing rules, SwiftLint, secrets, commit messages.
 3. `README.md` — build prerequisites (SwiftLint, Mockoon), simulator setup.
-4. `.specify/memory/constitution.md` — **optional, local only** (gitignored). Use it when present; where it disagrees with `AGENTS.md`, `AGENTS.md` wins (see Open questions).
+4. [`constitution.md`](constitution.md) (in the hub, next to this profile) — the iOS team's constitution: principles I–X and the Hard Constraints that the `speckit-*` skills check. Where it disagrees with `AGENTS.md`, `AGENTS.md` wins until the constitution is amended (see Open questions). The repo's own `.specify/memory/constitution.md`, if a machine still has one, is superseded.
 5. UI work only: `StyleKit/` and the hub's [`misc/style-guide.md`](../../../misc/style-guide.md).
 
 ## Quality gates
@@ -38,6 +39,8 @@ Read in this order before planning, implementing or reviewing:
 10. No secrets: `secrets.txt` and `Empower/Keys.swift` never staged.
 11. No SSL/TLS certificate pinning (`AGENTS.md`, security decision MOB-I-01).
 12. Fixtures are guarded by `#if !APPSTORE`.
+13. Network schemas conform to `DTO` (`SendableCodable & Hashable`), not `SendableCodable` alone (constitution III).
+14. Every Hard Constraint in the constitution holds; gates 1–13 summarize most of them.
 
 ## Architecture and layer order
 
@@ -122,7 +125,6 @@ From `AGENTS.md`: `<type>: <description>`; types `feat`, `fix`, `chore`, `docs`,
 
 ## Open questions
 
-- The local constitution (principle VIII) mentions SSL pinning on isnetworld.com; `AGENTS.md` forbids pinning (MOB-I-01). `AGENTS.md` wins.
+- Constitution v2.0.0 principle VIII still requires SSL pinning on isnetworld.com; `AGENTS.md` forbids pinning (MOB-I-01). `AGENTS.md` wins until the iOS lead amends VIII.
 - The repo's `commit-description` skill uses `<type>(<scope>): <subject>` without `perf`/`ci`; `AGENTS.md` uses `<type>: <description>`. `AGENTS.md` wins.
-- The constitution exists only on machines where spec-kit was installed; nothing here may depend on it.
 - The `xcodebuild test` command above comes from the hub's former review command and has not been confirmed by the iOS team.

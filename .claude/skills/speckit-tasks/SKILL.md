@@ -27,6 +27,7 @@ Ported from the `speckit-tasks` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, u
   - `quickstart.md`, including its Evidence Matrix;
   - `checklists/` (report unchecked items; they don't block this step).
 - **From the profile:** `## Architecture and layer order`, `## Build, lint and test`, `## Test policy`, `## Repo skills`, `## Localization`, `## Feature flags`, `## Quality gates`.
+- **The stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): no task may break a principle or Hard Constraint (e.g. on iOS, a file created empty, a hand-written service, a fixture without its `#if !APPSTORE` guard).
 
 ## Step 2 — Existing `tasks.md` guard
 

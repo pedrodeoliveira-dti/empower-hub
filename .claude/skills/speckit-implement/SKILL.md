@@ -42,6 +42,7 @@ If `<refinementDir>/checklists/` exists:
 - **Required:** `tasks.md` and `plan.md`.
 - **When present:** `research.md`, `data-model.md`, `contracts/`, `quickstart.md`.
 - **The whole profile.** Also read its `## Rule sources` that match the files the tasks touch; for UI work that includes the hub's `misc/style-guide.md`.
+- **The stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): code written here never breaks a principle or Hard Constraint. A task that would is reported, not implemented around.
 - **The profile's `## Agent protocol`:** follow it in the repo, e.g. continue or create its `.ai-logs/` entry through shell redirection.
 
 ## Step 4 — Execute, phase by phase
@@ -62,7 +63,7 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
 
 ## Step 5 — Phase-end checkpoint (hard stop after every phase)
 
-1. **Self-review** the phase's diff: naming, duplication, missed edge cases, drift from the profile's quality gates.
+1. **Self-review** the phase's diff: naming, duplication, missed edge cases, drift from the profile's quality gates and the stack constitution's Hard Constraints.
 2. **Lint** the changed files with the profile's command.
 3. **Builds and tests**, as the profile's `## Build, lint and test` says:
    - **The agent runs them:** run the profile's command (narrowed to the affected modules when it allows) and quote the real result.

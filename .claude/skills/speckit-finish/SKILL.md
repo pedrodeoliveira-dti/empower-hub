@@ -42,9 +42,10 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 ## Step 3 — Stage 2: code review
 
 - **Code review:**
-  - Run the `code-review` skill on the diff, with the `code-reviewer` agent's lens. Give it the work item folder and the profile.
+  - Run the `code-review` skill on the diff, with the `code-reviewer` agent's lens. Give it the work item folder, the profile and the stack constitution when there is one.
   - Effort: `medium` by default; `high` when the plan has a third-party contract change or a Cross-Stack Dependency.
 - **Quality gates:** check every item of the profile's `## Quality gates`, as PASS or FAIL with `file:line` evidence.
+- **Stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): check every Hard Constraint the same way. A broken Hard Constraint or NON-NEGOTIABLE principle is a 🔴 Must Fix.
 - **Repo skills:** check that tasks listed in the Skills & Gates block went through their repo skill.
 - **UI changes:** check them against the hub's `misc/style-guide.md`. A value the guide doesn't document is an open question, not a failure.
 - **Sort the findings:** 🔴 Must Fix · 🟡 Should Fix · 🟢 Looks Good.
@@ -130,7 +131,7 @@ Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 
 | iOS `speckit-finish` | Here | Why |
 |---|---|---|
-| Constitution + quality gates of the iOS repo, hard-coded | The profile's quality gates + hub rules | Works for every stack |
+| Constitution + quality gates of the iOS repo, hard-coded | The profile's quality gates + the stack constitution's Hard Constraints when there is one + hub rules | Works for every stack |
 | Asks the user for build/test results | Who runs them comes from the profile: user on iOS, agent on Android and Mockoon | Each repo's own rule |
 | No formal verdict | Verdict = gate 3, written in `finish.md` | Absorbs the former `/speckit.review`; the verdict no longer lives only in chat |
 | Optional `/code-review` | Three stages with the hub's `code-reviewer`, `qa-reviewer` (and `cross-platform-reviewer` for sibling work items) | Reuses the hub's review lenses |

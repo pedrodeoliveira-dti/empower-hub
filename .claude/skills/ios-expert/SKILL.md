@@ -17,6 +17,7 @@ A routing layer for hub sessions. `repos/MyIsn.iOS/` holds the facts; this skill
 
 1. `repos/MyIsn.iOS/CLAUDE.md` - it imports `AGENTS.md` and adds Claude-specific rules (invoke `figma-implement-ios` before writing view code for a Figma spec; ask before generating tests after ViewModel changes).
 2. `repos/MyIsn.iOS/AGENTS.md` - the single source of truth: pre-work protocol (branch hygiene, `.ai-logs/`, default branch `master`), MVVM screen file layout, navigation registration (`AppRoute` + `AppRouteViewBuilder`), Swift Testing rules, SwiftLint, secrets handling.
+   - Alongside it, the hub's [`docs/governance/ios/constitution.md`](../../../docs/governance/ios/constitution.md) - the iOS team's constitution: principles I–X and the Hard Constraints that the `speckit-*` skills check. Where it disagrees with `AGENTS.md`, `AGENTS.md` wins (the profile's `## Open questions`).
 3. `repos/MyIsn.iOS/README.md` - onboarding and build prerequisites. The repo has no `docs/` folder.
 4. Design system, only for UI work: `repos/MyIsn.iOS/StyleKit/` (`StyleKit/Components`, `Resources/Colors.xcassets`, `Resources/Fonts`, `ShadowStyles`, `ButtonStyles`, `StyleKit.docc/StyleKit.md`), plus the hub's `docs/style-guide.md` (mandatory before UI changes).
 5. Graphify: `ls repos/MyIsn.iOS/graphify-out/graph.json`. If present, run `graphify query "<question>"` from inside the repo before grepping. If absent (true at the time of writing), explore normally.

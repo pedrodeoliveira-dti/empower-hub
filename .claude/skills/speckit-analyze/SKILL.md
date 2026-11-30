@@ -22,6 +22,7 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local,
    - **quickstart.md:** its Evidence Matrix, when present.
    - **data-model.md:** entities and constrained fields, when present.
    - **profile:** `## Quality gates`, `## Repo skills`, `## Test policy`.
+   - **stack constitution**, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)): principles and Hard Constraints.
    - **hub rules:** constitution §4, §7, §9, §10.
 
 ## Step 2 — Build internal models
@@ -29,7 +30,7 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local,
 1. **Requirements inventory**, keyed by FR/SC. Include only SCs that need buildable work, not post-launch KPIs.
 2. **Story inventory.**
 3. **Task → requirement map**, by explicit reference or by keyword.
-4. **Rule set:** the profile's quality gates plus the hub rules above.
+4. **Rule set:** the profile's quality gates, the stack constitution's principles and Hard Constraints, and the hub rules above.
 
 ## Step 3 — Detection passes (at most 50 findings; summarize the overflow)
 
@@ -48,7 +49,7 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local,
 
 | Severity | When |
 |---|---|
-| **CRITICAL** | Breaks a profile quality gate or a hub constitution rule; a core artifact is missing; a requirement with zero coverage blocks baseline functionality |
+| **CRITICAL** | Breaks a profile quality gate, a stack-constitution Hard Constraint or NON-NEGOTIABLE principle, or a hub constitution rule; a core artifact is missing; a requirement with zero coverage blocks baseline functionality |
 | **HIGH** | Duplicate or conflicting requirement; ambiguous security or performance attribute; untestable acceptance criterion; high-risk scenario with no evidence; a constrained field with no citation, an unresolved citation, or task text that contradicts `data-model.md` |
 | **MEDIUM** | Terminology drift; missing non-functional task coverage; underspecified edge case |
 | **LOW** | Wording or style; minor redundancy |
@@ -90,7 +91,7 @@ Ported from the `speckit-analyze` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local,
 | iOS `speckit-analyze` | Here | Why |
 |---|---|---|
 | `check-prerequisites.sh` | Folder contract | No `.specify/` in the hub |
-| Constitution alignment against the iOS constitution | Rule alignment against the profile's quality gates + hub rules, including repo-skill use and test policy | Works for every stack |
+| Constitution alignment against the iOS constitution | Rule alignment against the profile's quality gates + the stack constitution when there is one + hub rules, including repo-skill use and test policy | Works for every stack |
 | Six passes | Plus G. Evidence coverage (Evidence Matrix ↔ tasks) | Absorbs the hub's validation planning |
 | — | Plus H. Field constraints (`data-model.md` ↔ task citations) | Adopted from upstream Spec Kit 1.4.5 |
 | Generic inconsistency examples | Also contract changes without a Mockoon dependency | Constitution §9 |

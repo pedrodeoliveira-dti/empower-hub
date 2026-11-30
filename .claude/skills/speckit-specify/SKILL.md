@@ -64,6 +64,8 @@ Spec Kit skills stay stack-agnostic: every stack-specific rule, command, skill n
 | `## Out-of-code checklist` | Changed paths that need an action outside the code |
 | `## Open questions` | Contradictions and unconfirmed facts; never resolve them by guessing |
 
+**Stack constitution.** A stack may also have a versioned constitution next to its profile, `docs/governance/<stack>/constitution.md` (iOS today; Android planned; none for Mockoon), named in the profile's `## Rule sources`. When it exists, every skill that checks rules (plan, tasks, analyze, implement, converge, addition, finish) checks the constitution's principles and Hard Constraints alongside the profile's `## Quality gates`, and cites them as `<stack> constitution <principle | HC n>`. Breaking a Hard Constraint or a NON-NEGOTIABLE principle is as serious as breaking a quality gate. A conflict between the constitution and the repo's own docs is listed in the profile's `## Open questions`; until the constitution is amended (`/speckit-constitution`), the repo's docs win.
+
 The repo's own documentation wins over the profile on conflict (constitution §4). A profile that looks stale is reported, not silently corrected.
 
 ## Step 1 — Preflight the hub (nothing is fetched or created yet)

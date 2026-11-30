@@ -38,6 +38,11 @@ See [`misc/lean-artifact-policy.md`](../misc/lean-artifact-policy.md).
 - Who runs builds and tests follows each repo: the user on iOS, the agent on
   Android and Mockoon. Results are recorded only when they actually ran or the
   user reported them (constitution §5).
+- A stack may have a versioned constitution next to its profile
+  (`docs/governance/<stack>/constitution.md`: iOS today, Android planned). The
+  `speckit-*` skills check its principles and Hard Constraints with the
+  profile's quality gates. On conflict with the repo's own docs, the repo wins
+  until the stack's tech lead amends it through `/speckit-constitution`.
 
 See [`.claude/skills/speckit-specify/SKILL.md`](../.claude/skills/speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills).
 

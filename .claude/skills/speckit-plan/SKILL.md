@@ -35,6 +35,7 @@ Fill the template's Technical Context from the profile (`## Identity`, `## Archi
 1. Read the profile's `## Rule sources` that match the areas the spec touches (e.g. only the `.claude/rules` files for the layers involved).
 2. Build the Rules Check table:
    - one row per relevant item in the profile's `## Quality gates`;
+   - when the stack has a [constitution](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills): one row per principle the spec touches, plus one row for its Hard Constraints;
    - plus the hub rules: observability and the never-log list (§7, `misc/observability.md`), contract compatibility and older app versions (§9), security and privacy (§10, `security-review` skill), the style guide for UI work (`misc/style-guide.md`), and "product code never references the hub" (§4).
 3. Mark each row ✅, ⚠️ justified, or ❌.
    - An unjustified ❌ stops the plan. Report it and ask the user to change the approach or the spec.
@@ -101,7 +102,7 @@ Use [`templates/plan-template.md`](templates/plan-template.md). Keep section ord
 | iOS `speckit-plan` | Here | Why |
 |---|---|---|
 | `setup-plan.sh` + `.specify/feature.json` | Folder contract + `workspace.config.json` | No `.specify/` in the hub |
-| Constitution Check against `.specify/memory/constitution.md` | Rules Check against the stack profile's quality gates + hub constitution rules | Works for Android and Mockoon, which have no constitution; the iOS one is local-only |
+| Constitution Check against `.specify/memory/constitution.md` | Rules Check against the stack profile's quality gates, the stack constitution when there is one (`docs/governance/ios/constitution.md`), and hub constitution rules | Works for Android and Mockoon, which have no constitution yet |
 | Generic "Options" source tree in the template | Real paths only, grouped by module | Empower repos have fixed layouts |
 | Generic research agents | graphify + `current-state-analyzer` + `Explore`, read-only, with `file:line` | Reuse hub agents; ground decisions in code |
 | No approval | `Approval Status` block (gate 1), reset to `Pending` on material change | Constitution §6 |

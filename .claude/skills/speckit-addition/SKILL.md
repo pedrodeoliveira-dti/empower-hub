@@ -21,7 +21,7 @@ Ported from the `speckit-addition` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local
 Keep it light: load only the parts of the artifacts the change touches.
 
 - **Impacted requirements:** which FR, SC or acceptance scenarios the change touches.
-- **Contradictions:** with the spec, a plan decision, the profile's quality gates or a hub rule. A conflict with a quality gate or the constitution is **CRITICAL**: resolve the design first; never implement around it.
+- **Contradictions:** with the spec, a plan decision, the profile's quality gates, the stack constitution's principles and Hard Constraints (when there is one, per the [contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)) or a hub rule. A conflict with a quality gate, the stack constitution or the hub constitution is **CRITICAL**: resolve the design first; never implement around it.
 - **Scope:**
   - Is this a minor change to this work item, or new scope?
   - New scope needs its own Azure DevOps work item. Say so and stop; `/speckit-specify` runs only on a real work item.
@@ -67,7 +67,7 @@ Summarize what changed (files, behavior now) and suggest the next step:
 | iOS `speckit-addition` | Here | Why |
 |---|---|---|
 | `check-prerequisites.sh` + `.specify/feature.json` | Folder contract | No `.specify/` in the hub |
-| Constitution authority = iOS constitution | Profile quality gates + hub constitution | Works for every stack |
+| Constitution authority = iOS constitution | Profile quality gates + the stack constitution when there is one + hub constitution | Works for every stack |
 | New scope → `/speckit-specify <description>` | New scope → a new Azure DevOps work item, then `/speckit-specify #<id>` | `/speckit-specify` runs only on a real work item |
 | Swift skills, SwiftLint, "never run tests" hard-coded | From the profile | Same skill works for Android |
 | No approval record | Note appended to an approved `tasks.md`'s Approval Notes | Decisions live in artifacts (constitution §6) |

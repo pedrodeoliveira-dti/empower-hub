@@ -24,7 +24,7 @@ It sits between `/speckit-implement` and `/speckit-smoke-tests`, and can be run 
    - **plan:** technical decisions, Project Structure and Implementation Sequence (the files and components it names), Third-Party Contract Changes, Observability.
    - **tasks:** every task with its ID, phase, file paths and Skills & Gates block, whatever its checkbox says.
    - **`data-model.md`, `contracts/`**, when present.
-   - **Rules:** the profile's `## Quality gates` and the `## Rule sources` that match the files in scope; hub constitution §4, §7, §9, §10; for UI, `misc/style-guide.md`.
+   - **Rules:** the profile's `## Quality gates` and the `## Rule sources` that match the files in scope; the stack constitution's principles and Hard Constraints, when there is one ([contract](../speckit-specify/SKILL.md#stack-profile-shared-with-the-later-spec-kit-skills)); hub constitution §4, §7, §9, §10; for UI, `misc/style-guide.md`.
 
 ## Step 2 — Build the intent inventory
 
@@ -45,7 +45,7 @@ Read the code in scope and record a finding only where there is a gap:
 
 - **Check every task,** ticked or not, and for a fix applied over an earlier task, check the resulting behavior.
 - **Severity:**
-  - **CRITICAL:** breaks a profile quality gate or a hub constitution rule, or a `missing`/`contradicts` gap that blocks a P1 story.
+  - **CRITICAL:** breaks a profile quality gate, a stack-constitution Hard Constraint or NON-NEGOTIABLE principle, or a hub constitution rule; or a `missing`/`contradicts` gap that blocks a P1 story.
   - **HIGH:** `missing` or `partial` on a core requirement or acceptance scenario.
   - **MEDIUM:** `partial` on a secondary requirement; `unrequested` work with unclear reason.
   - **LOW:** polish; low-risk `unrequested` work.
@@ -104,7 +104,7 @@ Never rewrite, renumber, reorder or delete existing tasks, and never touch the s
 | Upstream 1.4.5 | Here | Why |
 |---|---|---|
 | `check-prerequisites` script, `FEATURE_DIR` | Folder contract | No `.specify/` in the hub |
-| Constitution = `.specify/memory/constitution.md` | The profile's quality gates and rule sources + hub constitution §4, §7, §9, §10 | Hub rules plus each repo's own rules |
+| Constitution = `.specify/memory/constitution.md` | The profile's quality gates and rule sources + the stack constitution when there is one + hub constitution §4, §7, §9, §10 | Hub rules plus each repo's own rules |
 | Appends right after the summary | Asks first, then logs the change in Approval Notes | `tasks.md` has passed gate 2; decisions live in artifacts (constitution §6) |
 | One-line tasks | `/speckit-tasks` format: file path, impact snippet, repo skill, test policy | One task format in the hub |
 | Runs any time after implement | Refuses when nothing is implemented; device-only behavior is left to smoke tests | No device here; avoids a "missing everything" report |

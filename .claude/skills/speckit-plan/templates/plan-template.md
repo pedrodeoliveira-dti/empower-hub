@@ -31,6 +31,7 @@
 | Rule | Source | Status | How this plan complies |
 |---|---|---|---|
 | [Profile quality gate N] | [profile / repo file] | ✅ / ⚠️ justified / ❌ | [...] |
+| [Stack constitution principle touched / Hard Constraints — only when the stack has one] | `docs/governance/[stack]/constitution.md` | | |
 | Observability and never-log list | constitution §7, `misc/observability.md` | | |
 | Contract compatibility and older app versions | constitution §9 | | |
 | Security and privacy | constitution §10 | | |
