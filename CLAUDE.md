@@ -88,7 +88,8 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 | `constitution/hub/` | Hub-wide rules: the hub constitution, engineering principles, decisions ledger (`hub-current-decisions.md`), lean artifact policy, and Architecture Decision Records for cross-repo decisions (`adr/`) |
 | `constitution/<stack>/` | Per-stack rules, one folder per `stack` in `workspace.config.json` (`ios`, `android`, `mockoon`): the Spec Kit profile, and the stack constitution when it has one (iOS) |
 | `docs/product/` | What the product is and does: `README.md` (users, platforms, every feature with its Android/iOS parity) and `features/<feature>.md` |
-| `docs/engineering/` | How it's built and run: architecture, API contracts, observability, style guide, and one generated `<stack>-current-state.md` baseline per repo |
+| `docs/engineering/` | How it's built and run: architecture, API contracts, observability, style guide, cross-platform design-system analyses (`design-system/`), and one generated `<stack>-current-state.md` baseline per repo |
+| `docs/translations/` | Android-vs-iOS string matrix, one `.xlsx` per feature, maintained by `/cross-platform-translation` |
 | `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
 | `docs/po/` | PO drafts before a work item exists (`<feature-slug>/`), created on first use of `/po-functional-documentation` |
 | `CHANGELOG.md` | Hub release notes (see Hub Release Notes above) |

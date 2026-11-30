@@ -32,7 +32,7 @@ One row per feature domain found in the apps (`MyIsn.Android` `app/src/main/java
 
 | Feature | What it is | Android | iOS | Divergence |
 |---|---|---|---|---|
-| [Login & Onboarding](features/login-onboarding.md) | Azure AD B2C sign-in (MSAL), email verification, profile match, biometric unlock | Yes | Yes | Same auth provider both sides |
+| [Login & Onboarding](features/login-onboarding.md) | Azure AD B2C sign-in (MSAL), email verification, profile match, biometric unlock | Yes | Yes | Same auth provider both sides. Android adds a native "Trouble Logging In?" help screen between Get Started and the B2C account-recovery flow (PBI 403668, `ui/troubleloggingin/`); iOS gets the same screen under PBI 403861. Until 403861 ships, the two platforms diverge at this entry point |
 | [Connections](features/connections.md) | Connect to a company via an ISN ID; status, removal, ISN ID recovery | Yes | Yes | — |
 | [Visits (Visitor Management)](features/visits.md) | Visit check-in and check-out, tied to a connection | Yes (`ui/visits`, `v1/visits/*`) | Yes (`v1/visits/*` in `Endpoint.swift`) | — |
 | [ISN ID Wallet](features/isn-id-wallet.md) | Digital ID card added to the device wallet | Google Wallet (`wallets/google-passes/isn-id-cards`) | Apple Wallet / PassKit (`v2/wallets/apple-passes/isn-id-cards`) | Different endpoints, as expected for native wallets. Mockoon mocks only the `apple-passes` route, a gap for Android local dev (see [API contracts](../engineering/api-contracts.md)) |

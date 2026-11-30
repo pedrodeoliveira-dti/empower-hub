@@ -97,6 +97,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 | Draft a Bug for Azure DevOps from pasted context | `/bug-report` |
 | Check logging, analytics, and PII masking | `/observability-review` |
 | Add the same feature flag to Android *and* iOS | `/add-cross-platform-feature-flag` (one app per session) |
+| Translate, add or audit user-facing strings on both apps | `/cross-platform-translation` (writes one app per session) |
 | Amend the hub constitution, principles, ledger, a stack profile or stack constitution | `/speckit-constitution "<the change and why>"` |
 | Seed a starting direction on a PBI's platform tasks | `/technical-refinement` |
 | Turn a PO brief into functional docs + work-item drafts | `/po-functional-documentation` |
@@ -216,6 +217,7 @@ PO path: `po-functional-documentation` → review → `po-work-item-publish` →
 | `qa-review` | Trace each acceptance criterion to real evidence; a passing test isn't a correct test |
 | `security-review` | Manual mobile security lens (tokens/session, biometrics, Jumio/KYC, ISN ID wallet, geolocation, deep links, PII, SDKs). Never runs a scanner |
 | `safe-refactoring` | Behavior-preserving refactors: tests first, small steps, no contract/UI change |
+| `cross-platform-translation` | One meaning, one translation on both apps in all 8 languages: reuses existing strings across platforms, applies shared language rules (pt-BR, protected terms, placeholders, plurals), delegates iOS writes to the repo's `add-translation`, and regenerates the Android-vs-iOS matrix in `docs/translations/`. Audit mode is read-only |
 | `android-expert` / `ios-expert` | Routing layer: what to read in the repo first (its `CLAUDE.md`/`AGENTS.md`, design tokens / StyleKit, graphify graph, own skill catalog) and which repo skill to hand work to |
 | `architecture-diagrams` | Mermaid flow/impact diagrams for specs, plans, and PR evidence |
 | `drawio-diagram-generation` | draw.io (`mxGraphModel`) XML — only when a draw.io file is asked for |
@@ -300,7 +302,8 @@ empower/
 │   └── mockoon/                  mockoon-speckit-profile.md
 ├── docs/
 │   ├── product/                  README.md (product, features, parity) + features/<feature>.md
-│   ├── engineering/              architecture, api-contracts, observability, style-guide, <stack>-current-state.md
+│   ├── engineering/              architecture, api-contracts, observability, style-guide, <stack>-current-state.md, design-system/
+│   ├── translations/             Android-vs-iOS string matrix, one .xlsx per feature (/cross-platform-translation)
 │   ├── pbis/, bugs/              one folder per work item (see below)
 │   └── po/                       PO drafts (<feature-slug>/), created on first use of /po-functional-documentation
 ├── CHANGELOG.md                  hub release notes
@@ -324,6 +327,8 @@ empower/
 | `docs/engineering/api-contracts.md` | The change touches a third-party or mock-backend contract |
 | `docs/engineering/observability.md` | The change adds/alters logs, analytics events, or any PII field |
 | `docs/engineering/style-guide.md` | **Any** UI-visible change in Android or iOS — colors, typography, spacing, components, icons, logos |
+| `docs/engineering/design-system/` | You touch a shared design-system component (accordion, bottom sheet): cross-platform parameter mapping and proposed API |
+| `docs/translations/` | The change adds or alters user-facing strings — what each platform says today, in every language |
 | `constitution/hub/hub-lean-artifact-policy.md` | Before creating or updating more than 2 files here |
 | `constitution/hub/hub-current-decisions.md` | You want the current rules at a glance |
 | `CHANGELOG.md` | You add a new command/agent/skill/capability |

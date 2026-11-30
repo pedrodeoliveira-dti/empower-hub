@@ -8,7 +8,7 @@
 - The table holds full sentences with no bold markup. The Figma bold spans are restored through per-locale `*_bold_part` substrings (OQ-10); the sentences themselves stay identical to the table. Links are kept: "tap here to change." is appended after the tip, and the phone number goes into `%1$s`.
 - `noAccess.call` is not added because Android has no call dialog (OQ-5).
 
-**Sources**: [ADO PBI 403668](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/403668) (description + 4 AC scenarios) · [Figma flow](https://www.figma.com/design/gajiwHvkmAeukXoGx7dCrh/293391--Trouble-Logging-In-Revamp?node-id=4205-1183) · technical refinement `specs/technical-refinement/android/pbi-403668/trouble-logging-in-flow.md`. No `spec.md` exists yet — this plan was built straight from the PBI's acceptance criteria at the user's request; run `/speckit.specify` if a formal spec is needed before `/speckit.tasks`.
+**Sources**: [ADO PBI 403668](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/403668) (description + 4 AC scenarios) · [Figma flow](https://www.figma.com/design/gajiwHvkmAeukXoGx7dCrh/293391--Trouble-Logging-In-Revamp?node-id=4205-1183) · technical refinement [`ADO-403668-trouble-logging-in-flow.md`](../../technical-refinement/ADO-403668-trouble-logging-in-flow.md). No `spec.md` exists yet — this plan was built straight from the PBI's acceptance criteria at the user's request; run `/speckit.specify` if a formal spec is needed before `/speckit.tasks`.
 
 ## Cross-Platform Summary
 

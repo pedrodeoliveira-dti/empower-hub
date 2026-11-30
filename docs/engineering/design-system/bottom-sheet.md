@@ -5,7 +5,7 @@
 | Date | 2026-11-16 |
 | Status | Analysis and proposal. Read-only; no product code changed. |
 | Scope | Every bottom sheet in MyIsn.Android (34 sheet composables; 12 fragment hosts, 10 Compose-nav routes, 1 persistent `BottomSheetScaffold`) and MyIsn.iOS (74 call sites: 44 `customSheet`, ~29 `.sheet`, 1 `uiKitSheet`, 1 fake sheet), both on `master` |
-| Design source | Figma [Design System Panels](https://www.figma.com/design/Do6QDiBp6IRxQXXOMWC0wo/Empower-Design-System?node-id=10478-7169) (`ISNBottomSheet`, `ISNBottomSheetHeader`, `ISNButtonFooter`). It is not published to the library, so the library search used during this analysis missed it. The API below came from the code before the Figma file was found; [spec 425981](../../pbis/shared/425981-isn-bottom-sheet/spec.md) reconciles the two and supersedes §3, §5 and §7. |
+| Design source | Figma [Design System Panels](https://www.figma.com/design/Do6QDiBp6IRxQXXOMWC0wo/Empower-Design-System?node-id=10478-7169) (`ISNBottomSheet`, `ISNBottomSheetHeader`, `ISNButtonFooter`). It is not published to the library, so the library search used during this analysis missed it. The API below came from the code before the Figma file was found; the spec for [ADO-425981](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/425981) (not in the hub yet) reconciles the two and supersedes §3, §5 and §7. |
 | Precedent | [accordion.md](accordion.md) → `ISNAccordion`, now in both design systems |
 
 ## 1. Summary
@@ -171,7 +171,7 @@ Values pending §7.
 
 | Aspect | Proposal |
 |---|---|
-| Corner radius | 16, top corners only: `Radius.medium` on both platforms. iOS realigned its scale to Android's in `1cc8c7f77` (ADO-404159); both now differ from Figma, where Small = 16. [style-guide.md](../../../docs/style-guide.md) Radius is out of date |
+| Corner radius | 16, top corners only: `Radius.medium` on both platforms. iOS realigned its scale to Android's in `1cc8c7f77` (ADO-404159); both now differ from Figma, where Small = 16. [style-guide.md](../style-guide.md) Radius is out of date |
 | Drag indicator | `neutral15`, platform-native size; when off, the header keeps the same top padding (no invisible spacer) |
 | Header | Title `subHeader2`/`subheader2` (Manrope Bold 16), `neutral100`, leading-aligned, marked as a heading. Close X trailing, 48dp/44pt target, localized spoken label ("Close"). One style: replaces `SheetCustomHeader` (blue bar, centered, X on the left) |
 | Body padding | `Spacing.medium` (16) horizontal on both |

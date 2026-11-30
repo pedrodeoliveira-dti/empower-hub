@@ -7,7 +7,7 @@ description: Translate, add, review, or audit user-facing strings for MyIsn.Andr
 
 Both apps ship the same 8 languages but keep strings in different formats, written separately. The result today (see [docs/translations/](../../../docs/translations/README.md)) is the same English translated differently per platform, wrong-language values, and placeholder drift. This skill keeps **one meaning, one translation, both platforms**.
 
-Methodology only. Edits happen in the product repo, one repo per session ([Constitution §11](../../../constitution/EMPOWER-HUB-CONSTITUTION.md)), never with a commit as a side effect.
+Methodology only. Edits happen in the product repo, one repo per session ([Constitution §11](../../../constitution/hub/hub-constitution.md#11-platform-autonomy)), never with a commit as a side effect.
 
 ## Where strings live
 
@@ -74,7 +74,7 @@ Draft every new string in **all 8 languages**. Show one review table before writ
 Add a note under the table for every non-obvious choice (glossary reuse, protected term, copied from the other platform). Write only after explicit approval. When both apps are in scope, the second session reuses this approved table **verbatim** (placeholders converted). It does not re-translate.
 
 ### 4. Write
-- **iOS**: invoke `MyIsn.iOS`'s `add-translation` skill (Mode B for new strings, Mode A for a returned sheet) and pass it the approved table. It owns `.xcstrings` round-trip safety, key ordering, `plutil -lint`, and its PBI report.
+- **iOS**: run `MyIsn.iOS`'s `add-translation` skill (Mode B for new strings, Mode A for a returned sheet) and pass it the approved table. A hub session doesn't register repo skills: read `repos/MyIsn.iOS/.claude/skills/add-translation/SKILL.md` and follow it (use the Skill tool only if it's listed as available). It owns `.xcstrings` round-trip safety, key ordering, `plutil -lint`, and its PBI report.
 - **Android**: follow the rules below.
 
 #### Android write rules
