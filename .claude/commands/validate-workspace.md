@@ -44,7 +44,7 @@ READY / READY WITH WARNINGS / NOT READY
 Verdict rules:
 
 - **NOT READY** — a repo needed for the work is `MISSING` or `NOT A GIT REPO`.
-- **READY WITH WARNINGS** — a repo is `DIRTY`, behind upstream, or on a `PROTECTED` branch (the last matters only before `/speckit.implement`, which refuses to modify a protected branch).
+- **READY WITH WARNINGS** — a repo is `DIRTY`, behind upstream, or on a `PROTECTED` branch (the last matters only before `/speckit-implement`, which refuses to modify a protected branch).
 - **READY** — everything present and clean.
 
 ## Rules

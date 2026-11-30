@@ -9,7 +9,7 @@ A routing layer for hub sessions. `repos/MyIsn.Android/` holds the facts; this s
 
 ## When to use
 
-- `/orchestrate-feature`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement` or `/speckit.review` classify Android as affected.
+- `/orchestrate-feature` or a `speckit-*` skill (`/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-finish`) works on a `android` work item.
 - Any UI work in Compose, or mapping a design to existing tokens.
 - Not for iOS-only or Mockoon-only work; see `ios-expert` for iOS.
 
@@ -24,7 +24,7 @@ A routing layer for hub sessions. `repos/MyIsn.Android/` holds the facts; this s
 
 ## Delegate to the repo skill
 
-Mapping owned by [`speckit.implement.md`](../../commands/speckit.implement.md) Step 4; summary of the Android side, verified against the repo's skill folders:
+Mapping owned by the stack profile, [`docs/governance/android/speckit-profile.md`](../../../docs/governance/android/speckit-profile.md) `## Repo skills`; summary, verified against the repo's skill folders:
 
 | Task | Skill |
 |---|---|
@@ -41,7 +41,7 @@ The repo also ships agents in `repos/MyIsn.Android/.claude/agents/` (for example
 
 ## Commands
 
-Use only commands documented in `repos/MyIsn.Android/CLAUDE.md`. The hub's mechanical gate (ktlint, detekt, tests, build) lives in [`speckit.review.md`](../../commands/speckit.review.md) Stage 1; link to it rather than restating it in plans.
+Use only commands documented in `repos/MyIsn.Android/CLAUDE.md`. The exact commands, and who runs them, live in the profile's `## Build, lint and test`; link to it rather than restating them in plans.
 
 ## Rules for hub artifacts
 

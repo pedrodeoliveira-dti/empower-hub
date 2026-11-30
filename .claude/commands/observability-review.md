@@ -57,4 +57,4 @@ Severity: **High** = secret/token or direct PII in logs or analytics; **Medium**
 - Never edit files, run builds, or write a report file — output stays in chat.
 - Cite real `file:line` evidence only. If nothing is found, say so; do not pad.
 - Never print an actual secret value found in code — name the location and type only.
-- If a finding implies a fix, point to `/quick-fix` (narrow) or `/speckit.specify` (larger); do not apply it.
+- If a finding implies a fix, point to `/quick-fix` (narrow) or `/speckit-specify #<id>` (larger); do not apply it.

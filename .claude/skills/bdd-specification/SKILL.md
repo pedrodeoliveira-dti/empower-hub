@@ -1,6 +1,6 @@
 ---
 name: bdd-specification
-description: Methodology for writing behavior-oriented Given/When/Then acceptance criteria for Empower specs. Use when writing or reviewing the Acceptance Criteria section in /speckit.specify or /speckit.clarify, when converting PBI/PO notes into testable scenarios, or when checking that scenarios are specific, observable, testable, and free of implementation details.
+description: Methodology for writing behavior-oriented Given/When/Then acceptance criteria for Empower specs. Use when writing or reviewing the Acceptance Criteria section in /speckit-specify or /speckit-clarify, when converting PBI/PO notes into testable scenarios, or when checking that scenarios are specific, observable, testable, and free of implementation details.
 ---
 
 # BDD Specification
@@ -54,7 +54,7 @@ Write scenarios platform-neutral. Add a platform tag (`@android`, `@ios`, `@mock
 
 ## 8. Map scenarios to validation
 
-Each scenario ends up as one of: automated test, manual smoke step recorded in `pr-evidence.md`, or Mockoon-backed check. A scenario that cannot be validated by any of those is too vague — rewrite it. `/speckit.plan` and `/speckit.tasks` trace tasks and tests back to scenario names, so give each scenario a unique, descriptive title.
+Each scenario ends up as one of: automated test, manual smoke step recorded in `smoke-tests.md`, or Mockoon-backed check. A scenario that cannot be validated by any of those is too vague — rewrite it. `/speckit-plan` and `/speckit-tasks` trace tasks and tests back to scenario names, so give each scenario a unique, descriptive title.
 
 ## 9. Review checklist
 

@@ -9,13 +9,13 @@ Answers "here's a PBI, refine it." Reads the PBI, finds every platform-specific 
 
 ## Step 0 — Check prerequisites
 
-This skill runs entirely through the Azure DevOps MCP tools (`mcp__Azure_DevOps__*`) — there's no separate login step. If a call fails with an auth/permission error, tell the user to reconnect the Azure DevOps MCP server rather than trying `az login`.
+This skill runs entirely through the hub's Azure DevOps MCP server (`azure-devops` in `.mcp.json`, pinned to `@azure-devops/mcp@2.11.0`): reads with `mcp__azure-devops__wit_work_item`, writes with `mcp__azure-devops__wit_work_item_write`, both selected by an `action` parameter. There's no separate login step. If a call fails with an auth/permission error, tell the user to reconnect the server with `/mcp` rather than trying `az login`.
 
 ## Step 1 — Get the PBI
 
 Ask if not already given (e.g. "PBI 259953" or a work-item URL — extract the ID from the URL).
 
-Call `mcp__Azure_DevOps__wit_get_work_item` with `id: <id>`, `project: "ISN"`, `expand: "all"`. Read title, work item type, tags, description, and acceptance criteria (`Microsoft.VSTS.Common.AcceptanceCriteria`).
+Call `mcp__azure-devops__wit_work_item` with `action: "get"`, `id: <id>`, `project: "ISN"`, `expand: "All"`. Read title, work item type, tags, description, and acceptance criteria (`Microsoft.VSTS.Common.AcceptanceCriteria`).
 
 ## Step 2 — Validate the PBI
 
@@ -38,7 +38,7 @@ This is the "validate" step the user asked for — don't skip straight to templa
 Decide each child's own platform **from the child itself**, not by copying the parent's scope wholesale — but use the Step 2 scope as the expectation to validate what you find against. Mobile and Mockoon use different work item types here: iOS/Android use the dedicated `Mobile Task` type; Mockoon has no dedicated type and rides on the generic `Task` type, so it needs an extra tag/title check to avoid picking up unrelated tasks (QA Review, design, etc. already have their own distinct types and won't match `Task` anyway, but a *generic* `Task` child could exist for something unrelated to Mockoon).
 
 1. From the Step 1 `expand: "all"` response, read the `relations` array for entries with `rel: "System.LinkTypes.Hierarchy-Forward"` (children) and collect their IDs.
-2. Call `mcp__Azure_DevOps__wit_get_work_items_batch_by_ids` with those IDs, `fields: ["System.Title", "System.WorkItemType", "System.Tags", "System.Description"]`.
+2. Call `mcp__azure-devops__wit_work_item` with `action: "get_batch"`, `project: "ISN"`, `ids: [<those IDs>]`, `fields: ["System.Title", "System.WorkItemType", "System.Tags", "System.Description"]`.
 3. Filter to children matching either:
    - `System.WorkItemType == "Mobile Task"` → candidate for iOS or Android.
    - `System.WorkItemType == "Task"` **and** (`System.Tags` contains `Mockoon` or title starts with `[Mockoon]`) → candidate for Mockoon. A generic `Task` with no Mockoon signal is out of scope for this skill — leave it alone.
@@ -50,7 +50,7 @@ Decide each child's own platform **from the child itself**, not by copying the p
 
 This gives a set of **(platform, child task id)** pairs. Each pair is refined independently through the rest of this skill; nothing below assumes there's only one or that all three platforms are present.
 
-- Zero matching children found → tell the user, and ask which platform(s) apply (defaulting to the Step 2 scope) and whether to create the missing child task(s) before continuing — `mcp__Azure_DevOps__wit_add_child_work_items` with `workItemType: "Mobile Task"` for iOS/Android, or `workItemType: "Task"` titled `[Mockoon] ...` for Mockoon. Never create one without asking.
+- Zero matching children found → tell the user, and ask which platform(s) apply (defaulting to the Step 2 scope) and whether to create the missing child task(s) before continuing — `mcp__azure-devops__wit_work_item_write` with `action: "add_child"`, `project: "ISN"`, `parentId: <PBI id>`, `items: [{ title, description }]`, and `workItemType: "Mobile Task"` for iOS/Android, or `workItemType: "Task"` titled `[Mockoon] ...` for Mockoon. Never create one without asking.
 - **PBI scope is general but fewer platforms have a child task than the PBI's own description implies** → tell the user which platform's child task looks to be missing, and ask whether to create it before continuing — don't silently narrow a general PBI's scope just because only some children happen to exist.
 - **PBI scope is platform-specific but a child task for a *different* platform also exists** → flag this to the user as unexpected before deciding whether to include it — don't silently refine a platform the PBI's own title says is out of scope.
 - Two children for the *same* platform → ask the user which ID is the live one, don't pick silently.
@@ -75,10 +75,10 @@ Fill in each heading, only as far as the PBI's description/acceptance criteria p
 
 - **Task Description** — one sentence, derived from what the PBI asks for on this platform. If Step 4 grounding surfaced a genuine hard constraint (a shared file that must not be touched, a build/CI file that's out of scope), append one more sentence naming it and why — e.g. "Do not modify `<file>` — it's shared by `<other consumer>`." Don't add this sentence speculatively; only when grounding actually found the constraint.
 - **Subtasks** — for iOS/Android, under each existing module heading, replace the generic `Create/Update X` bullets with the specific thing that needs to change, naming the real file/class/component found in Step 4 where possible (file/component/function-level, not implementation detail); delete a module subsection entirely if Step 4 found no evidence for it. For **Mockoon**, there's no fixed heading list — create one heading per environment file Step 4 actually found needing a change (e.g. `mockoon-configs/mobile/`), naming the real route method + path.
-- **Mapped Risks / External Dependencies (Libs) / External Tools / Unit Tests / Documentation / Additional Notes** — fill only if the PBI actually mentions something relevant (e.g. a specific third-party SDK named in `docs/api-contracts.md` is touched → name it under External Tools). Otherwise **delete the whole heading and its line** from what you write — an empty section that doesn't apply shouldn't appear in the final task at all. For **Mockoon Unit Tests**, there's no automated suite — note manual validation of the environment JSON instead (see `/speckit.review`'s Mockoon stage) or delete the heading.
+- **Mapped Risks / External Dependencies (Libs) / External Tools / Unit Tests / Documentation / Additional Notes** — fill only if the PBI actually mentions something relevant (e.g. a specific third-party SDK named in `misc/api-contracts.md` is touched → name it under External Tools). Otherwise **delete the whole heading and its line** from what you write — an empty section that doesn't apply shouldn't appear in the final task at all. For **Mockoon Unit Tests**, there's no automated suite — note manual validation of the environment JSON instead (see `/speckit.review`'s Mockoon stage) or delete the heading.
 - **Code Examples for Implementation** — leave empty; it's for whoever picks up the task.
 
-Keep it terse. This is a direction to start the task, not the finished implementation plan — that's what `/speckit.plan` and `/speckit.tasks` are for once real spec work begins.
+Keep it terse. This is a direction to start the task, not the finished implementation plan — that's what `/speckit-plan` and `/speckit-tasks` are for once real spec work begins.
 
 ### Template — iOS
 
@@ -125,7 +125,7 @@ Keep it terse. This is a direction to start the task, not the finished implement
 ---
 
 ## External Tools
-*Name any third-party SDK/tool actually touched, per docs/api-contracts.md (if any).*
+*Name any third-party SDK/tool actually touched, per misc/api-contracts.md (if any).*
 
 ---
 
@@ -190,7 +190,7 @@ Keep it terse. This is a direction to start the task, not the finished implement
 ---
 
 ## External Tools
-*Name any third-party SDK/tool actually touched, per docs/api-contracts.md (if any).*
+*Name any third-party SDK/tool actually touched, per misc/api-contracts.md (if any).*
 
 ---
 
@@ -249,7 +249,7 @@ Keep it terse. This is a direction to start the task, not the finished implement
 ---
 
 ## Documentation
-- [ ] Update `docs/api-contracts.md` in this hub if the route's shape changed.
+- [ ] Update `misc/api-contracts.md` in this hub if the route's shape changed.
 
 ---
 
@@ -268,7 +268,7 @@ Show the user every filled-in draft exactly as it will be written, labeled by pl
 
 ## Step 7 — Write each one to its own child task
 
-For each approved (platform, child task id) pair, call `mcp__Azure_DevOps__wit_update_work_item` with `id: <that child task id>` and `updates: [{ op: "replace", path: "/fields/System.Description", value: "<that platform's filled template>" }]`. Never write one platform's draft onto another platform's child task — double-check the id/platform pairing right before each call.
+For each approved (platform, child task id) pair, call `mcp__azure-devops__wit_work_item_write` with `action: "update"`, `project: "ISN"`, `id: <that child task id>` and `updates: [{ op: "replace", path: "/fields/System.Description", value: "<that platform's filled template>" }]`. Never write one platform's draft onto another platform's child task — double-check the id/platform pairing right before each call.
 
 If a child task already has a non-empty description, ask before overwriting it — don't silently discard existing content.
 
@@ -276,7 +276,7 @@ If a child task already has a non-empty description, ask before overwriting it �
 
 Right after a successful write in Step 7, archive what was found and written — this is what lets a later `/technical-refinement` run (on this or a related PBI) see what's already been done instead of starting cold.
 
-For each (platform, child task id) pair just written, create `specs/technical-refinement/<platform>/<task-folder>-<id>/<slug>.md` (`<platform>` is `ios`, `android`, or `mockoon`; `<task-folder>` is `mobile-task` for iOS/Android, `task` for Mockoon, matching the actual `System.WorkItemType`; `<slug>` is a short kebab-case version of the child task's title). Use this template:
+For each (platform, child task id) pair just written, create `<pbiRoot>/<platform>/technical-refinement/ADO-<id>-<slug>.md` (`<pbiRoot>` from `workspace.config.json`, today `docs/pbis`; `<platform>` is `ios`, `android`, or `mockoon`; `<id>` is the child task's ID; `<slug>` is a short kebab-case version of its title). This folder sits beside the work item folders and doesn't match their `ADO-<id>-*` pattern, so `/speckit-specify` can still create the PBI's own folder later. Use this template:
 
 ```markdown
 # [<child task ID>] <child task title>
@@ -307,4 +307,4 @@ For each (platform, child task id) pair just written, create `specs/technical-re
 - For Mockoon specifically: never reuse a route list from a previous PBI, and never invent a route shape Step 4 didn't actually find in the environment JSON.
 - Don't plan an edit on a file you haven't actually read in full during Step 4 — a grep match is a lead, not evidence.
 - Write the entire child task body in English — this skill never writes Portuguese into a work item, headings included.
-- Don't run `/speckit.specify`/`/speckit.plan`/`/speckit.tasks` from inside this skill — this is a lighter-weight refinement pass, not the full spec pipeline. If the user wants that afterward, point them at `/orchestrate-pbi`.
+- Don't run `/speckit-specify`/`/speckit-plan`/`/speckit-tasks` from inside this skill — this is a lighter-weight refinement pass, not the full spec pipeline. If the user wants that afterward, point them at `/orchestrate-pbi`.

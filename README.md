@@ -15,7 +15,7 @@ empower/                    # you are here (the hub)
 This README is the practical guide: what exists, when to use it, and how. The rules live in [`CLAUDE.md`](CLAUDE.md) and [`constitution/`](constitution/).
 
 **Contents**
-[Quick start](#quick-start) · [Workflow at a glance](#workflow-at-a-glance) · [Which command do I use?](#which-command-do-i-use) · [Commands](#commands) · [Skills](#skills) · [Agents](#agents) · [Hooks](#hooks) · [Governance](#governance) · [Repository layout](#repository-layout) · [docs/](#docs--when-to-read-each-one) · [specs/](#specs--where-work-lives) · [Maintenance](#maintenance) · [FAQ](#frequently-asked-questions)
+[Quick start](#quick-start) · [Workflow at a glance](#workflow-at-a-glance) · [Which command do I use?](#which-command-do-i-use) · [Commands](#commands) · [Skills](#skills) · [Agents](#agents) · [Hooks](#hooks) · [Governance](#governance) · [Repository layout](#repository-layout) · [docs/](#docs--when-to-read-each-one) · [Work items](#docspbis-and-docsbugs--where-work-lives) · [Maintenance](#maintenance) · [FAQ](#frequently-asked-questions)
 
 ---
 
@@ -40,30 +40,33 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
         ↓                                                           │ /orchestrate-pbi <id>
 /speckit-specify #<id>               branches + pbi.md + spec.md    │ runs specify → clarify → plan → tasks,
         ↓                                                           │ pausing at the gates, stopping
-/speckit.clarify                     only if questions remain      ─┘ before implementation
+/speckit-clarify                     only if questions remain      ─┘ before implementation
         ↓
-/speckit.plan                        plan.md, split by repo
+/speckit-plan                        plan.md (+ research, data model, contracts, quickstart)
         ⏸ GATE 1 — human approves plan.md
         ↓
-/speckit.validation-plan             optional — high-risk flows only
+/speckit-checklist                   optional — requirement-quality checklists
         ↓
-/speckit.tasks                       tasks.md, split by repo
+/speckit-tasks                       tasks.md for the stack repo
+        ↓
+/speckit-analyze                     recommended — read-only consistency check
         ⏸ GATE 2 — human approves tasks.md
         ↓
-/speckit.implement <repo>            ONE repo per run, inside the real repo
+/speckit-implement                   in the stack repo, phase by phase; the user commits
         ↓
-/speckit.validate <repo>             organize real evidence into pr-evidence.md
+/speckit-smoke-tests ⇄ /speckit-addition   manual smoke batches; small fixes
         ↓
-/speckit.review                      mechanical → code review → spec checklist
-        ⏸ GATE 3 — human sees a "Ready for PR" verdict
+/speckit-finish                      mechanical → code review → QA → finish.md
+        ⏸ GATE 3 — "Ready for PR" verdict recorded in finish.md
         ↓
-/speckit.pull-request                drafts PR description, asks before creating
+/speckit-pull-request                shows the draft, asks before creating it
 ```
 
 - The three gates are the hub's **only** formal human gates ([constitution §6](constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). Chaining commands never skips them.
-- `/speckit.validation-plan` and `/speckit.validate` are *stages*, not gates.
-- Specs, plans, tasks, and PR evidence live **once, here in the hub** (`specs/…`); code lives in the child repo on a `feature/<task-id>-<slug>` or `fix/<task-id>-<slug>` branch.
-- Multi-repo change? Plan once, then run `implement` / `validate` / `review` **once per repo** ([constitution §11](constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy)).
+- Checklist, analyze, smoke tests and addition are *stages*, not gates.
+- Each work item has one stack; everything stack-specific comes from `docs/governance/<stack>/speckit-profile.md`.
+- Specs, plans, tasks, and PR evidence live **once, here in the hub** (`docs/pbis/<stack>/` and, for bugs, `docs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch.
+- Multi-repo change? One work item per stack, each through its own flow; a plan lists what it needs from other repos under Cross-Stack Dependencies ([constitution §11](constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy)).
 
 ---
 
@@ -76,14 +79,17 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 | Find PBIs in a sprint by keyword/tag | `/pull-sprint-pbis` |
 | Know what a change touches before editing anything | `/orchestrate-feature` |
 | Start a spec from one work item | `/speckit-specify #<id>` |
-| Remove ambiguity from a spec | `/speckit.clarify` |
-| Plan the technical work per repo | `/speckit.plan` |
-| Prove a risky flow works (login, wallet, geolocation…) | `/speckit.validation-plan` |
-| Break the plan into tasks | `/speckit.tasks` |
-| Write the code in one repo | `/speckit.implement <repo>` |
-| Gather test/smoke/screenshot evidence | `/speckit.validate <repo>` |
-| Gate a change before PR | `/speckit.review` |
-| Open the PR | `/speckit.pull-request` |
+| Remove ambiguity from a spec | `/speckit-clarify` (then `/grill-me` for depth) |
+| Plan the technical work (incl. evidence for risky flows) | `/speckit-plan` |
+| Check that the requirements are well written | `/speckit-checklist` |
+| Break the plan into tasks | `/speckit-tasks` |
+| Check spec, plan and tasks agree before coding | `/speckit-analyze` |
+| Write the code in the stack repo | `/speckit-implement` |
+| Plan and run manual smoke tests | `/speckit-smoke-tests` |
+| Apply a small follow-up fix | `/speckit-addition "<change>"` |
+| Gate a change before PR | `/speckit-finish` |
+| Open the PR | `/speckit-pull-request` |
+| Get a commit message for my changes | `/commit-message` |
 | Fix a broken test / tiny bug without the whole flow | `/quick-fix <repo> "<problem>"` |
 | Draft a Bug for Azure DevOps from pasted context | `/bug-report` |
 | Check logging, analytics, and PII masking | `/observability-review` |
@@ -105,20 +111,16 @@ Slash commands live in `.claude/commands/`; skills that are invoked as `/<name>`
 
 #### `/orchestrate-pbi` — work item in, plan out
 
-The main orchestrator for "look at this work item and get it done."
+The fast path for one work item of one stack.
 
 ```
-/orchestrate-pbi
-
-PBI: <id>
+/orchestrate-pbi #<id>
 ```
 
-1. Reads `workspace.config.json` for repo locations.
-2. Confirms access to Azure DevOps (`az`), fetches the full work item.
-3. **Archives** it at `specs/pbis/<android|ios|mockoon|shared>/<id>-<slug>/pbi.md` (always, even if you stop here).
-4. Classifies the affected repos from tags/title (`[Android]`, `[iOS]`, `[Mockoon]`) — asks if ambiguous.
-5. Runs `/speckit.specify` → `/speckit.clarify` (if needed) → `/speckit.plan` → `/speckit.tasks`, pausing at the plan and tasks gates.
-6. **Stops and asks before implementing.** Only after you confirm does it run `/speckit.implement <repo>`, one repo at a time.
+1. Runs `/speckit-specify #<id>`: fetches the work item through the Azure DevOps MCP, classifies type and stack (asks if ambiguous), pauses for your confirmation, creates the branch in the hub and the stack repo, writes `pbi.md` + `spec.md`.
+2. Runs `/speckit-clarify` if questions remain, then `/speckit-plan` — **stops at gate 1**.
+3. After approval: `/speckit-checklist` (optional), `/speckit-tasks`, `/speckit-analyze` — **stops at gate 2**.
+4. **Stops and asks before implementing.** Only after you confirm does it run `/speckit-implement`; smoke tests, finish and the PR stay your call.
 
 #### `/pull-sprint-pbis` — find PBIs in a sprint
 
@@ -129,7 +131,7 @@ Sprint: <sprint name or "current sprint">
 Filter: <keyword or tag>
 ```
 
-Resolves the exact iteration path, queries by iteration + keyword/tag, shows a table (ID, title, type, state, tags), archives every result under `specs/pbis/<platform>/<id>-<slug>/`, and offers to scaffold `spec.md` stubs for the ones you pick. Read-only against Azure DevOps. If nothing matches, it loosens the filter and tells you.
+Resolves the exact iteration path, queries by iteration + keyword/tag, shows a table (ID, title, type, state, tags, detected stack), and archives the pull as one file under `docs/pbis/_sprint-pulls/`. For the items you pick, it points you to `/speckit-specify #<id>`. Read-only against Azure DevOps. If nothing matches, it loosens the filter and tells you.
 
 #### `/orchestrate-feature` — before touching more than one repo
 
@@ -147,15 +149,17 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 
 | Command | Does | Writes |
 |---|---|---|
-| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`fix` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, sourced assumptions, Open Questions) and a quality checklist | `docs/pbis/<stack>/ADO-<id>-<slug>/description/{pbi,spec}.md`, `…/refinement/checklists/requirements.md` |
-| `/speckit.clarify` | Scans for ambiguity, asks a few targeted questions, folds answers back into the spec | the spec |
-| `/speckit.plan` | Per-repo technical plan: cross-platform summary, per-repo plan, contract changes, observability plan, order, risks. Starts `Approval Status: Pending` | `plan.md` next to the spec |
-| `/speckit.validation-plan` | *Optional.* Only for high-risk flows (login/Jumio, ISN ID wallet, geolocation, certificates, worker forms, contract changes): how the change will be proven per repo | `validation-plan.md` next to `plan.md` |
-| `/speckit.tasks` | Refuses unless `plan.md` is `Approved`; produces executable tasks per repo | `tasks.md` |
-| `/speckit.implement <repo>` | Refuses unless `tasks.md` is `Approved`; **one repo per run**; refuses on protected branches (`main`, `master`, `develop`, `dev`); prefers the repo's own skills (e.g. Android `create-feature-screen`, `add-api-call`; iOS `screen`, `service`) over hand-coding; reads `docs/style-guide.md` for UI work | code in the child repo; task status in `tasks.md` |
-| `/speckit.validate <repo>` | Collects **real** evidence (test output, smoke steps, screenshots, Mockoon responses); anything not observed is `Not run` + a manual follow-up. Never fabricates | `pr-evidence.md` |
-| `/speckit.review` | Three stages, stops at the first failure: **1** mechanical (Android `ktlintCheck detekt test assembleInternalDebug`; iOS `swiftlint --strict` + `xcodebuild test`; Mockoon JSON validity), **2** code review (`code-reviewer` lens; style-guide; hub-reference check), **3** spec & process checklist (`qa-reviewer` and, for multi-repo, `cross-platform-reviewer`). Sets the verdict | verdict in `pr-evidence.md` / chat |
-| `/speckit.pull-request` | Requires a `Ready for PR` verdict (warns if missing); builds title and description from spec + evidence + the repo's own PR template; **shows the draft and asks before** calling `az repos pr create` | draft PR per changed repo |
+| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`bugfix` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, sourced assumptions, Open Questions) and a quality checklist | `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`): `description/{pbi,spec}.md`, `refinement/checklists/requirements.md` |
+| `/speckit-clarify` *(skill)* | Works on the current branch's work item. Scans coverage, looks in `pbi.md` / hub docs / the stack code before asking, asks up to 5 questions one at a time, folds each answer into the spec, reports drift against Azure DevOps, then offers a `/grill-me` session | `description/spec.md` (Clarifications + affected sections), the quality checklist |
+| `/speckit-plan` *(skill)* | Refuses while the spec has `[NEEDS CLARIFICATION]`. Rules Check against the stack profile's quality gates + hub rules; research grounded in the real code; data model, contracts and quickstart only when they have content; an **Evidence Matrix** for high-risk flows (login/Jumio, ISN ID wallet, geolocation, certificates, worker forms, contract changes); Cross-Stack Dependencies. Starts `Approval Status: Pending` | `refinement/plan.md` (+ `research.md`, `data-model.md`, `contracts/`, `quickstart.md`) |
+| `/speckit-checklist` *(skill)* | *Optional.* "Unit tests for English": checks the requirements are complete, clear and measurable — not that code works | `refinement/checklists/<domain>.md` |
+| `/speckit-tasks` *(skill)* | Refuses unless `plan.md` is `Approved`. Tasks by user story, in the profile's layer order, each code task with its file path, repo skill and a short before/after snippet; test policy and validation commands from the profile. Starts `Approval Status: Pending` | `refinement/tasks.md` |
+| `/speckit-analyze` *(skill)* | Read-only consistency check across spec, plan and tasks (coverage, ambiguity, rule violations, Evidence Matrix coverage) | nothing — chat report |
+| `/speckit-implement` *(skill)* | Refuses unless `tasks.md` is `Approved`; only the stack repo, never on a protected branch; delegates to the repo's own skills; stops after every phase for review and a commit message from `/commit-message` — **the user commits**. Builds/tests run by the agent (Android, Mockoon) or reported by the user (iOS) | code in the stack repo; `[X]` in `tasks.md` |
+| `/speckit-smoke-tests` *(skill)* | Derives manual tests from the spec and quickstart; batches from least to most invasive (Mockoon levers and dev menus first, then temporary code marked `SMOKE-TEST-SETUP`, always reverted); you run the app, it records results and snapshots | `refinement/smoke-tests.md`, `smoke-tests-screenshots/` |
+| `/speckit-addition` *(skill)* | Small follow-up change: brief spec-impact check, exact spec/tasks edits for approval, focused implementation | `spec.md`, `tasks.md`, code |
+| `/speckit-finish` *(skill)* | Gate 3. Stage 1 mechanical (profile commands; real results only), Stage 2 code review (`code-reviewer`, profile quality gates), Stage 3 QA (`qa-reviewer`, smoke results, Evidence Matrix). Writes the verdict, an out-of-code checklist and the PR description; fixes become `/speckit-addition` prompts | `refinement/finish.md` |
+| `/speckit-pull-request` *(skill)* | Requires the `Ready for PR` verdict in `finish.md` (warns and records an override otherwise); **shows the draft and asks before** creating it with `gh` (iOS, Android) or `az` (Mockoon). Never pushes or marks it ready | the draft PR |
 
 To proceed past a gate without approval, say so explicitly; the override is recorded in the artifact's Approval Notes, never applied silently.
 
@@ -164,8 +168,8 @@ To proceed past a gate without approval, say so explicitly; the override is reco
 | Command | Use |
 |---|---|
 | `/validate-workspace` | Read-only: each repo present? branch (flags protected)? clean/dirty? behind upstream? graphify graph present? Verdict READY / WITH WARNINGS / NOT READY. Never fetches, pulls, or checks out |
-| `/quick-fix <repo> "<problem>"` | Fast lane for a broken test, simple build error, or narrow bug in **one** repo. Refuses (and redirects to `/orchestrate-pbi` or `/speckit.specify`) when it needs acceptance criteria, touches a contract/auth/CI/UI style, or the diff is large. Skips no gate because it uses none; writes no hub files |
-| `/bug-report` | Turns pasted bug context (description, repro, logs, screenshots) into ONE Azure DevOps-ready Bug draft at `specs/bugs/<slug>.md`, status Draft, no invented ID. Does not touch Azure DevOps — publish with `po-work-item-publish` |
+| `/quick-fix <repo> "<problem>"` | Fast lane for a broken test, simple build error, or narrow bug in **one** repo. Refuses (and redirects to `/orchestrate-pbi` or `/speckit-specify #<id>`) when it needs acceptance criteria, touches a contract/auth/CI/UI style, or the diff is large. Skips no gate because it uses none; writes no hub files |
+| `/bug-report` | Turns pasted bug context (description, repro, logs, screenshots) into ONE Azure DevOps-ready Bug draft at `docs/bugs/<stack>/drafts/<slug>.md`, status Draft, no invented ID. Does not touch Azure DevOps — publish with `po-work-item-publish` |
 | `/observability-review <repo\|both> [scope]` | Read-only findings on logging/analytics in a diff or area: secrets/tokens in logs, PII masking, payload logging, build-variant exposure, analytics parity, crash reporting. Baseline is `docs/observability.md` |
 | `/sync-context [focus]` | Drift audit. Compares hub files with each other, the decisions ledger, and `docs/` with the real code. Produces a report and **stops**; applies only findings you approve. Never rewrites the constitution or past release notes |
 
@@ -201,7 +205,7 @@ PO path: `po-functional-documentation` → review → `po-work-item-publish` →
 | `product-context` | Cross-platform checklist (repos, third-party contracts, observability, per-brand scope) |
 | `cross-platform-impact` | Classify impact per repo, additive vs. breaking contract, older-installed-version risk, Mockoon mirroring, sequencing |
 | `bdd-specification` | Write observable Given/When/Then acceptance criteria |
-| `pbi-clarification` | Ask few, focused questions and close the loop by updating the spec |
+| `grill-me` | Relentless interview in rounds (numbered questions + recommended answers) until shared understanding; on a work item branch it writes settled decisions back to the spec. From mattpocock/skills (MIT) |
 | `quality-gates` | What evidence each stage needs; which flows are high-risk. Adds **no** gate |
 | `qa-review` | Trace each acceptance criterion to real evidence; a passing test isn't a correct test |
 | `security-review` | Manual mobile security lens (tokens/session, biometrics, Jumio/KYC, ISN ID wallet, geolocation, deep links, PII, SDKs). Never runs a scanner |
@@ -219,14 +223,14 @@ Catalog: [`.claude/agents/agents.md`](.claude/agents/agents.md). You rarely call
 | Agent | Backs | Role |
 |---|---|---|
 | `product-orchestrator` | `/orchestrate-feature` | Cross-platform impact analysis |
-| `code-reviewer` | `/speckit.review` stage 2 | Diff review against artifacts, repo standards, style guide, observability, contracts |
-| `qa-reviewer` | `/speckit.review` stage 3 | Criteria → evidence; security considerations verified / not verified; spec drift |
-| `cross-platform-reviewer` | `/speckit.review` (multi-repo) | Android vs. iOS vs. Mockoon drift: behavior, flags, contract, analytics |
-| `current-state-analyzer` | `specs/technical-refinement/*/current-state.md` | How a feature is implemented today |
+| `code-reviewer` | `/speckit-finish` stage 2 | Diff review against artifacts, repo standards, style guide, observability, contracts |
+| `qa-reviewer` | `/speckit-finish` stage 3 | Criteria → evidence; security considerations verified / not verified; spec drift |
+| `cross-platform-reviewer` | `/speckit-finish` (sibling work item on another stack) | Android vs. iOS vs. Mockoon drift: behavior, flags, contract, analytics |
+| `current-state-analyzer` | `/speckit-plan` research; `docs/governance/<stack>/current-state.md` | How a feature is implemented today |
 | `documentation-maintainer` | `/sync-context` | Deeper doc drift; proposes minimal fixes |
 | `code-refactor-planner` | `safe-refactoring` | Plans a behavior-preserving refactor |
 
-The review agents report findings only — **only `/speckit.review` sets the verdict.**
+The review agents report findings only — **only `/speckit-finish` sets the verdict.**
 
 ---
 
@@ -244,14 +248,12 @@ Configured in `.claude/settings.json`; scripts in `.claude/hooks/`.
 
 ### Implementing Android and iOS in parallel
 
-`/speckit.implement` touches one repo per run — a reviewability rule, not a requirement to build sequentially. For a PBI that needs both, run **two Claude Code sessions side by side**, each scoped to one platform, both reading the same approved `tasks.md`:
+Each work item has one stack, so a change that needs both apps is two work items (usually the Android and iOS children of the same PBI), each through its own flow. The Spec Kit skills find their work item from the **hub's current branch**, so one hub clone advances one work item at a time:
 
-```
-Session A:  cd repos/MyIsn.Android  →  /speckit.implement MyIsn.Android
-Session B:  cd repos/MyIsn.iOS      →  /speckit.implement MyIsn.iOS
-```
+- **Sequential (default):** finish or pause one work item, then switch the hub (and that stack repo) to the other work item's branch.
+- **Truly parallel:** use a second hub clone with its own `repos/` checkouts, one Claude Code session per clone. Two sessions in the same hub clone would switch each other's branch.
 
-Plan and tasks are written and approved once; each session ticks off its own repo's section. `validate`, `review`, and `pull-request` then run independently per repo. The one-repo hook keeps each session out of the other's repo.
+The one-repo hook still keeps any single session out of the other app's repo.
 
 ---
 
@@ -289,9 +291,9 @@ empower/
 │   ├── governance/               current-hub-decisions.md
 │   ├── features/                 one page per product feature
 │   └── hub-gap-analysis.md       comparison with the Potbelly hub + what was adopted
-├── specs/                        pbis/, features/, bugs/, po/, technical-refinement/
+├── specs/                        legacy layout (po/ drafts); work items now live in docs/pbis/ and docs/bugs/
 ├── .claude/
-│   ├── commands/                 speckit.* + validate-workspace, sync-context, quick-fix, bug-report, observability-review
+│   ├── commands/                 validate-workspace, sync-context, quick-fix, bug-report, observability-review
 │   ├── agents/                   *.agent.md + agents.md catalog
 │   ├── skills/                   <name>/SKILL.md
 │   ├── hooks/                    enforce-one-repo, check-upstream, token-log-*
@@ -318,19 +320,23 @@ empower/
 | `improvements.md` | You have an idea to improve the hub |
 | `hub-gap-analysis.md` | You want to know what was adopted from the Potbelly hub and what was left out |
 
-## specs/ — where work lives
+## docs/pbis and docs/bugs — where work lives
 
 ```
-specs/
-├── pbis/<android|ios|mockoon|shared>/<id>-<slug>/   pbi.md (archive), spec.md, plan.md, validation-plan.md*, tasks.md, pr-evidence.md
-├── features/<id>-<slug>/                            spec.md, plan.md, tasks.md, … (may decompose into PBIs)
-├── bugs/<id>-<slug>.md                              single file (plan appended as ## Plan); /bug-report drafts here as <slug>.md
-├── po/<feature-slug>/                               functional docs and work-item drafts (PO flow)
-└── technical-refinement/<android|ios|mockoon>/      current-state.md baselines
-                                                     (* optional)
+docs/pbis/<android|ios|mockoon>/ADO-<id>-<slug>/     every work item except bugs
+docs/bugs/<android|ios|mockoon>/ADO-<id>-<slug>/     Bug work items
+├── description/   pbi.md (verbatim copy of the work item), spec.md
+└── refinement/    plan.md, research.md*, data-model.md*, contracts/*, quickstart.md*,
+                   checklists/, tasks.md, smoke-tests.md*, smoke-tests-screenshots/*, finish.md
+                   (* only when they have content)
+docs/pbis/<stack>/technical-refinement/              /technical-refinement archives
+docs/pbis/_sprint-pulls/                             /pull-sprint-pbis history
+docs/bugs/<stack>/drafts/                            /bug-report drafts (no ADO id yet)
+docs/governance/<stack>/                             current-state.md baseline, speckit-profile.md
+specs/po/<feature-slug>/                             PO flow drafts (before a work item exists)
 ```
 
-`<id>` is the real Azure DevOps number you give — never invented. `<slug>` is a short kebab-case description of the title.
+`<id>` is the real Azure DevOps number — never invented. `<slug>` is a short kebab-case description of the title. Paths come from `workspace.config.json` (`artifacts`).
 
 ---
 
@@ -338,9 +344,9 @@ specs/
 
 | Task | How |
 |---|---|
-| Docs feel stale, or a repo was just cloned or changed a lot | `/document-projects` — read-only over the child repos; **regenerates** `docs/` and baseline `specs/technical-refinement/` from the real code (not append-only; this hub's docs have no undo beyond git), so review the diff |
+| Docs feel stale, or a repo was just cloned or changed a lot | `/document-projects` — read-only over the child repos; **regenerates** `misc/` and the `docs/governance/<stack>/current-state.md` baselines from the real code (not append-only; this hub's docs have no undo beyond git), so review the diff |
 | Check hub files and docs for drift | `/sync-context` (audit first, then approve fixes) |
-| Added a command, agent, skill, or ADR | Add the `docs/release-notes.md` row; add it to `.claude/agents/agents.md` if an agent; extend `.ai/symbols.yaml` |
+| Added a command, agent, skill, or ADR | Add the `misc/release-notes.md` row; add it to `.claude/agents/agents.md` if an agent; extend `.ai/symbols.yaml` |
 | Changed a governance rule | Edit the **owning** file only, then keep `current-hub-decisions.md` consistent |
 | Code exploration in a child repo | If `<repo>/graphify-out/graph.json` exists, run `graphify query "<question>"` (or `path` / `explain`) from inside that repo before grepping. A hub session doesn't inherit a child repo's own hooks, so the hub `CLAUDE.md` asks for this explicitly |
 | Mock backend | `repos/Mockoon/` has its own README; environments are merged from `mockoon-configs/` (`scripts/merge-configs.js`) |
@@ -355,8 +361,8 @@ specs/
 **Why do specs, plans, and tasks live here instead of in the app repos?**
 A cross-platform PBI has one view even when the implementation happens in two repos.
 
-**Can `/speckit.pull-request` create the PR right away?**
-No. It shows the generated title/description and asks for explicit approval before calling `az repos pr create`.
+**Can `/speckit-pull-request` create the PR right away?**
+No. It shows the generated title, body and exact command, and asks for explicit approval before calling `gh pr create --draft` (iOS, Android) or `az repos pr create` (Mockoon).
 
 **A command refused to run. Why?**
 Refusals are intentional and name what's missing: a required artifact (e.g. no `plan.md`), a missing approval (`Approval Status` not `Approved`), a protected branch, or an attempt to implement two repos in one run. Fix the cause or give an explicit override, which gets recorded.
@@ -365,7 +371,7 @@ Refusals are intentional and name what's missing: a required artifact (e.g. no `
 For a tiny, well-understood fix in one repo use `/quick-fix`. Anything needing acceptance criteria, a contract change, or UI-style change goes through the flow.
 
 **Does the hub write product code?**
-Never. Code is written only in the child repo, via `/speckit.implement` or `/quick-fix`, on a feature/fix branch. Product code must also never reference the hub.
+Never. Code is written only in the child repo, via `/speckit-implement`, `/speckit-addition` or `/quick-fix` (plus temporary, always-reverted setups during `/speckit-smoke-tests`), on a `feature/` or `bugfix/` branch. Product code must also never reference the hub.
 
 **What if `/pull-sprint-pbis` finds nothing?**
 It loosens the filter (e.g. drops a keyword) before reporting zero results, and says it did.

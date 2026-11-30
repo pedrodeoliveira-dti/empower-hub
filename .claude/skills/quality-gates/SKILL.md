@@ -16,11 +16,11 @@ description: Reference for what evidence each workflow stage needs (spec, plan, 
 | Tasks | Each task traces to a plan item and one repo, includes its test, small enough to verify alone |
 | Implement | Changes match tasks, repo's own build/lint/test commands run and their real output kept, no work outside the task list |
 | Validate | Each criterion has a test or recorded manual step; high-risk flows have unhappy-path evidence |
-| Review | Criteria traced to evidence ([`qa-review`](../qa-review/SKILL.md)), diff reviewed, drift and open risks listed in `pr-evidence.md` |
+| Review | Criteria traced to evidence ([`qa-review`](../qa-review/SKILL.md)), diff reviewed, drift and open risks listed in `finish.md` |
 
 ## High-risk flows
 
-When a change touches one of these, plan validation explicitly with [`/speckit.validation-plan`](../../commands/speckit.validation-plan.md) and record results with [`/speckit.validate`](../../commands/speckit.validate.md). Both are optional aids, not gates.
+When a change touches one of these, plan validation explicitly with the Evidence Matrix of [`/speckit-plan`](../speckit-plan/SKILL.md) and record results with [`/speckit-smoke-tests`](../speckit-smoke-tests/SKILL.md). Both are optional aids, not gates.
 
 | Trigger | Why |
 |---|---|
@@ -46,4 +46,4 @@ When a change touches one of these, plan validation explicitly with [`/speckit.v
 ## Rules
 
 - Do not restate gate definitions; link to the constitution.
-- Keep evidence in the existing artifact (`pr-evidence.md`); do not create extra files for it ([`docs/lean-artifact-policy.md`](../../../docs/lean-artifact-policy.md)).
+- Keep evidence in the existing artifacts (`smoke-tests.md`, `finish.md`); do not create extra files for it ([`misc/lean-artifact-policy.md`](../../../misc/lean-artifact-policy.md)).

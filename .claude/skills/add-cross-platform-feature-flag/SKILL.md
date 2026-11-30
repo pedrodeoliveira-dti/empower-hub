@@ -24,7 +24,7 @@ Read `workspace.config.json`, confirm `MyIsn.Android`/`MyIsn.iOS` are present wi
 
 ## Step 3 — Android
 
-1. Check `git -C <MyIsn.Android path> branch --show-current` — same convention as `/speckit.implement` Step 3 (a `feature/<task-id>-<slug>` or `fix/<task-id>-<slug>` branch, or confirm with the user if it doesn't match).
+1. Check `git -C <MyIsn.Android path> branch --show-current` — the hub's convention (`feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>`); confirm with the user if it doesn't match, and refuse on a protected branch.
 2. Invoke the `MyIsn.Android:feature-flag` skill, giving it the flag's purpose and the agreed Remote Config key.
 3. Report what it changed (files touched) before moving to Step 4 — don't start iOS until Android's result has been shown.
 
@@ -47,13 +47,13 @@ Read `workspace.config.json`, confirm `MyIsn.Android`/`MyIsn.iOS` are present wi
 Key matches across both platforms: Yes | No — <reason if intentionally different>
 ```
 
-Recommend next command per repo, same as any implementation: `/speckit.review`.
+Recommend next step per repo, same as any implementation: `/speckit-finish` on that repo's work item.
 
 ## Rules
 
 - Never invent a Remote Config key without asking — see Step 1.
 - Never silently give each platform a different key name for what's meant to be the same flag.
-- Never touch both repos' code without a per-repo branch check first (Steps 3.1/4.1) — this writes product code, same boundary rules as `/speckit.implement`.
+- Never touch both repos' code without a per-repo branch check first (Steps 3.1/4.1) — this writes product code, same boundary rules as `/speckit-implement`.
 - Always do Android and iOS as two separate, reported steps — never invoke both platform skills before showing the first one's result.
 - If only one platform is actually in scope for this flag, don't invoke the other platform's skill at all — tell the user to use that platform's own `feature-flag` skill directly for a single-platform flag; this skill is specifically for the both-platforms case.
-- This skill does not touch `/speckit.plan`/`/speckit.tasks` — if the flag is part of a larger PBI already going through the full Spec Kit pipeline, `/speckit.implement` should call this skill for the flag-adding task rather than hand-writing it (see the mapping table in `.claude/commands/speckit.implement.md`).
+- This skill does not touch `/speckit-plan`/`/speckit-tasks`. Inside the Spec Kit flow each work item has one stack, so `/speckit-implement` uses that stack's own `feature-flag` skill (the `feature-flag` row of the profile's `## Repo skills`); this skill is for adding the same flag to both apps outside a single work item. Editing both apps in one session also needs the hub hook's one-time override (constitution §11).

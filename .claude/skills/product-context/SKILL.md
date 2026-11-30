@@ -27,7 +27,7 @@ For any change, check:
 ## Third-party contract rules
 
 - Prefer additive changes. Don't remove/rename a field either client depends on without confirming both.
-- Document any contract change in the feature's own spec (`specs/.../spec.md`).
+- Document any contract change in the feature's own spec (the work item's `description/spec.md`, and its plan's Third-Party Contract Changes).
 
 ## Observability rules
 
@@ -38,7 +38,7 @@ Never log secrets, tokens, authorization headers, payment data, or PII, on eithe
 For cross-platform changes:
 1. Run `/orchestrate-feature` first if this hasn't happened yet.
 2. Confirm/define the third-party contract before either client starts.
-3. Implement one repo at a time (`/speckit.implement <repo>`).
+3. One work item per stack; implement each with `/speckit-implement`.
 4. Add/adjust observability per platform.
-5. Validate each repo independently (`/speckit.review`).
-6. `/speckit.pull-request` per repo, only after explicit confirmation.
+5. Validate each work item independently (`/speckit-smoke-tests`, then `/speckit-finish`).
+6. `/speckit-pull-request` per work item, only after explicit confirmation.

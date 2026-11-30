@@ -13,7 +13,7 @@ empower/
 **`workspace.config.json`** is the authoritative source for every repo's real path — every command/agent here resolves paths from it instead of hardcoding `../<repo>`. Whether a repo is actually cloned is checked live with `ls <path>` — never invent output for a repo that isn't present on disk.
 
 Read `constitution/EMPOWER-HUB-CONSTITUTION.md` and
-`constitution/ENGINEERING-PRINCIPLES.md` before doing substantive work here — they are the governing rules and the why behind every `speckit.*` command and agent in this repository.
+`constitution/ENGINEERING-PRINCIPLES.md` before doing substantive work here — they are the governing rules and the why behind every `speckit-*` skill and agent in this repository.
 
 **Lean Artifact Policy**: This hub is lean by default. Prefer fewer files, shorter files, less duplication, and proposal-before-bulk-editing. Ask before creating or updating more than 2 files unless the user explicitly requested a broad update. See `docs/lean-artifact-policy.md`.
 
@@ -30,26 +30,31 @@ Read `constitution/EMPOWER-HUB-CONSTITUTION.md` and
 
 ## Feature Workflow
 
-For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names in the hub and in the stack repo: `feature/ADO-<task-id>-<slug>`, `fix/ADO-<task-id>-<slug>` (created by `/speckit-specify`):
+For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names in the hub and in the stack repo: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>` (created by `/speckit-specify`; Android's pre-commit hook rejects any other prefix):
 
 **Fast path:** `/orchestrate-pbi <id>` automates steps 2–5, pausing for the plan- and tasks-approval gates along the way, and stopping before implementation. Use the manual steps below when there's no ID yet, or for more control.
 
 1. `/orchestrate-feature` — cross-platform impact analysis (read-only)
-2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `docs/pbis/<stack>/ADO-<id>-<slug>/`
-3. `/speckit.clarify` — resolve ambiguity
-4. `/speckit.plan` — technical plan per repo
-        ⏸ human gate — approve `plan.md` before `/speckit.tasks`
-5. `/speckit.tasks` — executable tasks per repo
-        ⏸ human gate — approve `tasks.md` before `/speckit.implement`
-6. `/speckit.implement` — implement one repo at a time
-7. `/speckit.review` — lint/build/test + code review + spec checklist
-        ⏸ human gate — a `Ready for PR` verdict before `/speckit.pull-request`
-8. `/speckit.pull-request` — create draft PRs with auto-generated descriptions
+2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`)
+3. `/speckit-clarify` — resolve ambiguity in the spec (offers `/grill-me` for a deeper session)
+4. `/speckit-plan` — research, design artifacts and `plan.md` for the work item's stack
+        ⏸ human gate — approve `plan.md` before `/speckit-tasks`
+   - `/speckit-checklist` (optional) — requirement-quality checklists
+5. `/speckit-tasks` — executable tasks for the stack repo
+   - `/speckit-analyze` (recommended) — read-only spec/plan/tasks consistency check
+        ⏸ human gate — approve `tasks.md` before `/speckit-implement`
+6. `/speckit-implement` — implement in the stack repo, phase by phase (the user commits)
+7. `/speckit-smoke-tests` — plan and drive manual smoke tests; `/speckit-addition` for each fix
+8. `/speckit-finish` — mechanical checks + code review + QA, written to `finish.md`
+        ⏸ human gate — a `Ready for PR` verdict before `/speckit-pull-request`
+9. `/speckit-pull-request` — create the draft PR after confirmation
+
+Everything stack-specific (rules, commands, repo skills, conventions) comes from `docs/governance/<stack>/speckit-profile.md`.
 
 These three gates are the hub's only formal human gates — see
 `constitution/EMPOWER-HUB-CONSTITUTION.md` Section 6.
 
-Specs, plans, tasks, and PR evidence for a feature live **once, in this hub** (`specs/<type>/<task-id>-<slug>/`). Repo-local code changes stay in their own repos and their own branches.
+Specs, plans, tasks, and PR evidence for a work item live **once, in this hub** (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/ADO-<id>-<slug>/`). Repo-local code changes stay in their own repos and their own branches.
 
 ## Sources of Truth
 
@@ -82,10 +87,10 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 |---|---|
 | `constitution/` | Governing rules and principles |
 | `docs/` | Product and cross-platform reference material |
-| `specs/` | One folder per PBI/feature/bug — spec through PR evidence |
+| `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md`; stack profiles in `docs/governance/<stack>/` |
 | `decisions/adr/` | Architecture Decision Records for cross-repo decisions |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |
-| `.claude/commands/` | The `speckit.*` slash commands |
+| `.claude/commands/` | Utility slash commands (`/validate-workspace`, `/sync-context`, `/quick-fix`, `/bug-report`, `/observability-review`) |
 | `.claude/agents/` | Specialized sub-agents |
 | `.claude/skills/` | Orchestration and cross-platform methodology |
 </content>

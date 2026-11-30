@@ -29,7 +29,7 @@ Per item: `verified` (evidence found, name it), `not verified` (looked, evidence
 
 1. Start from the spec's security considerations; add the rows above that the change touches even if the spec omitted them.
 2. Find the code or test that proves each item (`graphify query` first if a graph exists), in the correct repo; one platform never vouches for the other.
-3. Record verdicts in the review output or `pr-evidence.md`; a risk acceptance is written there with who accepted it.
+3. Record verdicts in the review output or `finish.md`; a risk acceptance is written there with who accepted it.
 4. Leaking something sensitive is always at least a Must Fix. Never copy a real secret or PII into a finding; cite file and line.
 
 ## Output
@@ -40,7 +40,7 @@ Security considerations — <repo>
 |---|---|---|
 ```
 
-Feed the table into `/speckit.review` Stage 3; the verdict stays with that command.
+Feed the table into `/speckit-finish` Stage 3; the verdict stays with that skill.
 
 ## Rules
 

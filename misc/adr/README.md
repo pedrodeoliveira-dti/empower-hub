@@ -6,7 +6,7 @@ Durable records of architecturally significant decisions, so future engineers an
 
 A decision that **outlives a single PBI** — it affects more than one repo (`MyIsn.Android`, `MyIsn.iOS`, `Mockoon`) or more than one PBI. A decision scoped to one PBI stays inline in that PBI's `plan.md` (Approval Notes).
 
-Typically produced during `/speckit.plan`, but any stage may produce one. Candidates: how a feature flag is named across platforms, a Mockoon contract convention, a shared analytics scheme.
+Typically produced during `/speckit-plan`, but any stage may produce one. Candidates: how a feature flag is named across platforms, a Mockoon contract convention, a shared analytics scheme.
 
 ## Naming
 

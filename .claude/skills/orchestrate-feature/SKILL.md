@@ -22,7 +22,7 @@ Feature: <describe the feature, bug, or change here>
 If the orchestration plan recommends a hub-level spec, the next step is:
 
 ```
-/speckit.specify
+/speckit-specify
 ```
 
 using the feature description and the orchestration plan's "Write the spec" section as input.

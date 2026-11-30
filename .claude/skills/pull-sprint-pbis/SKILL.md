@@ -1,6 +1,6 @@
 ---
 name: pull-sprint-pbis
-description: Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Automatically archives every result as research history under specs/pbis/<platform>/<id>-<slug>/, and optionally scaffolds full spec stubs for the ones the user selects.
+description: Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Archives each pull as research history under docs/pbis/_sprint-pulls/ and points the selected items to /speckit-specify.
 ---
 
 # pull-sprint-pbis
@@ -62,50 +62,36 @@ If this returns nothing, don't assume the feature doesn't exist — loosen the f
 
 Ask the user which of these (if any) they want turned into a hub spec.
 
-## Step 5 — Automatically archive results as research history
+## Step 5 — Archive the pull as research history
 
-Run it for every result returned in Step 3, right after presenting the table, before asking anything else.
+Run it for every query, right after presenting the table, before asking anything else. One file per pull, not one folder per work item: the work item's own folder and its verbatim `pbi.md` are created later by `/speckit-specify`, and a second per-item archive would drift from it.
 
-1. **Classify each work item by platform:**
-   - `System.Tags` contains `Android`, or the title starts with `[Android]` → `android/`
-   - `System.Tags` contains `iOS`, or the title starts with `[iOS]` → `ios/`
-   - `System.Tags` contains `Mockoon`, or the title starts with `[Mockoon]` → `mockoon/`
-   - Spans more than one repo, or no platform can be determined → `shared/`
-   - Don't force an ambiguous item just to avoid creating a folder.
+1. **Detect each item's stack** (informational only):
+   - title prefix `Android:` / `[Android]`, `iOS:` / `[iOS]`, `Mockoon:` / `[Mockoon]`;
+   - otherwise a matching tag;
+   - otherwise `—`.
 
-2. **Ensure the folders exist**: `specs/pbis/android/`, `.../ios/`, `.../mockoon/` and `.../shared/`
-
-3. **Write or update one folder per work item**: `specs/pbis/<platform>/<id>-<slug>/`, containing a `pbi.md` file (`<slug>` is a short kebab-case version of the title). This is the same folder `/speckit.specify` writes `spec.md` into later — don't create a sibling folder for it. Use this template for `pbi.md`:
+   Area path names a team, not a platform; don't use it.
+2. **Write** `<pbiRoot>/_sprint-pulls/<YYYY-MM-DD>-<filter-slug>.md`, with `<pbiRoot>` from `workspace.config.json` (today `docs/pbis`). The `_sprint-pulls` folder doesn't match any work item folder pattern.
 
    ```markdown
-   # [<ID>] <Title>
+   # Sprint pull: <filter> — <resolved iteration path>
 
-   - **ADO Link:** <url from the query result>
-   - **Type:** <System.WorkItemType>
-   - **Tags:** <System.Tags, or "—" if empty>
-   - **Sprint:** Sprint <N> (`<resolved iteration path>`)
-   - **Platform:** Android | iOS | Mockoon | Shared
+   **Date**: <today> · **Query**: <the WIQL WHERE clause used>
 
-   ## Pull history
-
-   | Date | Filter used | State at time of pull |
-   |---|---|---|
-   | <today's date> | <the keyword/tag filter used this run> | <System.State> |
+   | ID | Title | Type | State | Tags | Stack | Work item folder |
+   |---|---|---|---|---|---|---|
+   | 123456 | ... | Product Backlog Item | Active | Android | android | — or the existing `ADO-<id>-*` folder |
    ```
 
-   - If `pbi.md` **doesn't exist yet**, create it with the header filled in and a one-row
-     history table.
-   - If `pbi.md` **already exists** (this PBI was pulled before), keep the existing header as-is
-     (refresh Tags/Type only if they changed) and **append a new row** to the `Pull history`
-     table — don't overwrite prior rows. This is what makes the folder an actual history rather
-     than a snapshot.
-   - Never invent a "today's date" — use the current date given in your session context.
+   - Fill "Work item folder" by globbing `<pbiRoot>/*/ADO-<id>-*/` and `<bugRoot>/*/ADO-<id>-*/`.
+   - Pulling the same filter twice on one day appends a `## Pull <HH:MM>` section to that day's file; it never overwrites.
+   - Use the current date from your session context.
+3. **Tell the user** where it was saved, briefly. Don't dump the file.
 
-5. **Tell the user** where things were saved, briefly (e.g. "Archived 8 items under `specs/pbis/` — 6 android, 1 ios, 1 shared"). Don't dump the full file contents unless asked.
+## Step 6 — Optional: start the Spec Kit flow
 
-## Step 6 — Optional: scaffold spec stubs
-
-For each PBI the user selects, create `specs/pbis/<platform>/<id>-<slug>/spec.md` (same folder as `pbi.md` from Step 5) with just the header filled in (ID, title, ADO link, empty Scope table) — do **not** write full acceptance criteria from the work item title alone. Then tell the user to run `/speckit.specify <id>` to properly flesh it out.
+For each work item the user selects, tell them to run `/speckit-specify #<id>`, once per work item (one stack each). That skill fetches the full item, creates the branches and writes `pbi.md` + `spec.md`. Don't scaffold stub specs here.
 
 ## Rules
 
@@ -113,4 +99,4 @@ For each PBI the user selects, create `specs/pbis/<platform>/<id>-<slug>/spec.md
 - Don't fabricate iteration names, tag names, or work item results. If the query fails or returns nothing, say so plainly.
 - If `az` isn't authenticated and the user doesn't want to `az login` right now, offer the alternative.
 - Step 5 (archiving) always runs, even if the user doesn't end up selecting anything for Step 6.
-- Never overwrite an existing `Pull history` row — always append. The archive's value is in showing how a work item's state changed across pulls over time.
+- Never overwrite an earlier pull — always append. The archive's value is in showing how items' states changed across pulls over time.

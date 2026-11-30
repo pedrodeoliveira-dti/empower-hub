@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Edit|Write|MultiEdit) — mechanically enforces this hub's
 # "one product repo per session" rule (constitution/EMPOWER-HUB-CONSTITUTION.md
-# Section 4; .claude/commands/speckit.implement.md) instead of relying only on
+# Section 11; .claude/skills/speckit-implement/SKILL.md) instead of relying only on
 # prompt instructions.
 #
 # State is keyed by session_id under .claude/.hook-state/ so two Claude Code
@@ -9,7 +9,7 @@
 # MyIsn.Android, one on MyIsn.iOS, both working off the same approved
 # tasks.md) never see each other's lock — each session gets its own.
 #
-# A hub-level file (docs/, specs/, .claude/, etc.) is never gated — this only
+# A hub-level file (docs/, misc/, .claude/, etc.) is never gated — this only
 # fires once a write targets something inside repos/MyIsn.Android/ or
 # repos/MyIsn.iOS/ (paths per workspace.config.json).
 set -euo pipefail
@@ -52,6 +52,6 @@ if [ -f "$switch_file" ]; then
   exit 0
 fi
 
-reason="Hub rule (constitution/EMPOWER-HUB-CONSTITUTION.md Section 4, .claude/commands/speckit.implement.md): one product repo per session. This session already wrote inside ${locked_repo}; blocking this write inside ${repo}. If the user has explicitly confirmed switching repos for this task, run this exact command, then retry the edit: mkdir -p ${state_dir} && touch ${switch_file}"
+reason="Hub rule (constitution/EMPOWER-HUB-CONSTITUTION.md Section 11, .claude/skills/speckit-implement/SKILL.md): one product repo per session. This session already wrote inside ${locked_repo}; blocking this write inside ${repo}. If the user has explicitly confirmed switching repos for this task, run this exact command, then retry the edit: mkdir -p ${state_dir} && touch ${switch_file}"
 
 jq -n --arg reason "$reason" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'

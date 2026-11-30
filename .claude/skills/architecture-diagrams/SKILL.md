@@ -9,9 +9,9 @@ The hub holds no product code, so a diagram here shows **flow and impact** at th
 
 ## When to use
 
-- `/speckit.plan` needs to show how a change moves across Android, iOS, Mockoon and third-party services.
-- `/speckit.specify` or `/speckit.clarify` needs a user-step sequence or the states of a screen.
-- `/speckit.review` or `/speckit.pull-request` needs to show what actually changed per repo, compared with `plan.md`, inside `pr-evidence.md`.
+- `/speckit-plan` needs to show how a change moves across Android, iOS, Mockoon and third-party services.
+- `/speckit-specify` or `/speckit-clarify` needs a user-step sequence or the states of a screen.
+- `/speckit-finish` or `/speckit-pull-request` needs to show what actually changed in the repo, compared with `plan.md`, inside `finish.md`.
 - A failure, retry or fallback path is clearer as a diagram than as a paragraph.
 
 Do not add a diagram by default. One that restates a short paragraph is clutter; the [lean policy](../../../docs/lean-artifact-policy.md) applies. Embed it in the existing artifact as a fenced `mermaid` block instead of creating a new file.

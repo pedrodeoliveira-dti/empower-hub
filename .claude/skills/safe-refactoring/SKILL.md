@@ -5,7 +5,7 @@ description: Rules for behavior-preserving refactors in the Kotlin/Jetpack Compo
 
 # Safe Refactoring
 
-A refactor changes structure, never behavior. The `code-refactor-planner` agent plans with these rules; `/speckit.implement` and `/speckit.review` hold the change to them. The target repo's own `CLAUDE.md` and conventions win over anything generic here ([`ENGINEERING-PRINCIPLES.md`](../../../constitution/ENGINEERING-PRINCIPLES.md) Principle 6).
+A refactor changes structure, never behavior. The `code-refactor-planner` agent plans with these rules; `/speckit-implement` and `/speckit-finish` hold the change to them. The target repo's own `CLAUDE.md` and conventions win over anything generic here ([`ENGINEERING-PRINCIPLES.md`](../../../constitution/ENGINEERING-PRINCIPLES.md) Principle 6).
 
 ## 1. Pin behavior before touching code
 
@@ -37,4 +37,4 @@ Touch only files the plan names. Reuse existing components over new abstractions
 
 ## 6. Verify and record
 
-Show real build/lint/test output. Where the tests cannot prove equivalence (UI), record a manual before/after smoke step in `pr-evidence.md`. If any behavior did change, stop: it is no longer a refactor and needs a spec.
+Show real build/lint/test output. Where the tests cannot prove equivalence (UI), record a manual before/after smoke step in `smoke-tests.md`. If any behavior did change, stop: it is no longer a refactor and needs a spec.

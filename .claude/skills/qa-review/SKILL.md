@@ -1,6 +1,6 @@
 ---
 name: qa-review
-description: Methodology for verifying an implementation actually satisfies its spec — tracing Given/When/Then acceptance criteria to real tests or evidence, judging whether a test genuinely exercises the claimed behavior, and spotting undocumented spec drift. Use during /speckit.review (Stage 3) and from the qa-reviewer agent.
+description: Methodology for verifying an implementation actually satisfies its spec — tracing Given/When/Then acceptance criteria to real tests or evidence, judging whether a test genuinely exercises the claimed behavior, and spotting undocumented spec drift. Use during /speckit-finish (Stage 3) and from the qa-reviewer agent.
 ---
 
 # QA Review
@@ -26,7 +26,7 @@ Ask: *if the implementation regressed exactly this behavior, would this test fai
 | Change | Acceptable evidence |
 |---|---|
 | Android / iOS logic | Unit or UI test output from the Stage 1 mechanical gate |
-| UI-visible behavior | Explicit manual smoke steps and results in `pr-evidence.md` (screenshots where useful) |
+| UI-visible behavior | Explicit manual smoke steps and results in `smoke-tests.md` (screenshots where useful) |
 | Mockoon route | Valid environment JSON, starts locally, expected response shown |
 | Cross-platform | Evidence per platform — one platform's proof never covers the other |
 
@@ -46,4 +46,4 @@ Say plainly whether a finding rests on static inspection or a confirmed run, so 
 
 ## 7. Report in an actionable form
 
-Per scenario: `covered` / `partially covered` / `gap`, and for gaps exactly what is missing — not "needs more tests". Per security item: the verdict and what was checked. Feed these into `/speckit.review`'s Stage 3 checklist; the verdict itself stays with that command.
+Per scenario: `covered` / `partially covered` / `gap`, and for gaps exactly what is missing — not "needs more tests". Per security item: the verdict and what was checked. Feed these into `/speckit-finish`'s Stage 3 checklist; the verdict itself stays with that command.

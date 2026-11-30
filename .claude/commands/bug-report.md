@@ -1,6 +1,6 @@
 ---
 name: bug-report
-description: Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as specs/bugs/<slug>.md. Does not create anything in Azure DevOps.
+description: Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as docs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps.
 argument-hint: [optional short title or slug]
 allowed-tools: Read, Glob, Grep, Write, Bash(ls:*)
 ---
@@ -11,13 +11,13 @@ Drafts a single Bug from whatever the user pastes (description, repro steps, log
 
 ## Step 1 — Gather context
 
-Use only what is in the conversation. If critical facts are missing, ask at most 3 short questions: platform (Android / iOS / both), app version or build variant, and exact repro steps. Everything else becomes `TBD` rather than a guess.
+Use only what is in the conversation. If critical facts are missing, ask at most 3 short questions: platform (Android / iOS / Mockoon — one per draft; for both apps, draft one bug per stack), app version or build variant, and exact repro steps. Everything else becomes `TBD` rather than a guess.
 
-Optionally ground the report in the product docs (`docs/cross-platform-flows.md`, `docs/api-contracts.md`) to name the affected journey. Do not investigate or fix the code here.
+Optionally ground the report in the product docs (`misc/cross-platform-flows.md`, `misc/api-contracts.md`) to name the affected journey. Do not investigate or fix the code here.
 
 ## Step 2 — Write the draft
 
-Path: `specs/bugs/<slug>.md` (kebab-case slug from the title). If the file exists, ask before overwriting. There is **no real Azure DevOps ID yet** — never invent one; the filename and header carry only the slug.
+Path: `<bugRoot>/<stack>/drafts/<slug>.md` — `artifacts.bugRoot` and the stack from `workspace.config.json` (today `docs/bugs/<stack>/drafts/`), kebab-case slug from the title. Once the bug exists in Azure DevOps, `/speckit-specify #<id>` creates its real folder (`docs/bugs/<stack>/ADO-<id>-<slug>/`); the draft can then be deleted. If the file exists, ask before overwriting. There is **no real Azure DevOps ID yet** — never invent one; the filename and header carry only the slug.
 
 ```markdown
 # Bug: <concise title>
@@ -62,7 +62,7 @@ Only if supported by the pasted evidence; label as a hypothesis.
 
 - Exactly one Bug per run. If the context describes several problems, draft the main one and list the others as suggested follow-up bugs in chat.
 - Never invent repro steps, versions, or log lines. Missing data is `TBD`.
-- Redact secrets and PII from anything pasted (see [`docs/observability.md`](../../docs/observability.md)).
+- Redact secrets and PII from anything pasted (see [`misc/observability.md`](../../misc/observability.md)).
 - Do not create the item in Azure DevOps, do not update an existing one (that is `po-pbi-sync`).
 - Do not commit or push.
 

@@ -9,7 +9,7 @@ A routing layer for hub sessions. `repos/MyIsn.iOS/` holds the facts; this skill
 
 ## When to use
 
-- `/orchestrate-feature`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement` or `/speckit.review` classify iOS as affected.
+- `/orchestrate-feature` or a `speckit-*` skill (`/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-finish`) works on a `ios` work item.
 - Any SwiftUI work, or mapping a design to StyleKit.
 - Not for Android-only or Mockoon-only work; see `android-expert` for Android.
 
@@ -24,7 +24,7 @@ A routing layer for hub sessions. `repos/MyIsn.iOS/` holds the facts; this skill
 
 ## Delegate to the repo skill
 
-Mapping owned by [`speckit.implement.md`](../../commands/speckit.implement.md) Step 4; summary of the iOS side, verified against the repo's skill folders:
+Mapping owned by the stack profile, [`docs/governance/ios/speckit-profile.md`](../../../docs/governance/ios/speckit-profile.md) `## Repo skills`; summary, verified against the repo's skill folders:
 
 | Task | Skill |
 |---|---|
@@ -37,14 +37,14 @@ Mapping owned by [`speckit.implement.md`](../../commands/speckit.implement.md) S
 | Roll a StyleKit component out over legacy call-sites | `ds-migration` |
 | Audit UI pattern implementations | `component-audit` |
 | Localized strings from a spreadsheet | `add-translation` |
-| Stress-test a plan or design | `grill-me` |
+| Stress-test a plan or design | the hub's `grill-me` (newer; the repo's copy asks one question at a time) |
 | PR description | `pr-summary-creator` |
 
 With no matching skill, implement by hand.
 
 ## Commands
 
-Use only commands documented in `repos/MyIsn.iOS/AGENTS.md` and `README.md`. The hub's mechanical gate (SwiftLint, `xcodebuild test`) lives in [`speckit.review.md`](../../commands/speckit.review.md) Stage 1; link to it rather than restating it in plans. Tests depend on the English (US) simulator language, per `AGENTS.md`.
+Use only commands documented in `repos/MyIsn.iOS/AGENTS.md` and `README.md`. The exact commands, and who runs them (the user builds and tests on iOS), live in the profile's `## Build, lint and test`; link to it rather than restating them in plans. Tests depend on the English (US) simulator language, per `AGENTS.md`.
 
 ## Rules for hub artifacts
 

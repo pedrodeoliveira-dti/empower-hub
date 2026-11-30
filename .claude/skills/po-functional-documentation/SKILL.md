@@ -12,8 +12,8 @@ the Empower product (ISN), **before** any formal work item exists for the
 feature.
 
 This is the Hub's PO-facing counterpart to the engineering workflow
-(`/speckit.specify` → `/speckit.plan` → `/speckit.tasks` → `/speckit.implement`
-→ `/speckit.review` → `/speckit.pull-request`). It never implements, never
+(`/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`
+→ `/speckit-finish` → `/speckit-pull-request`). It never implements, never
 analyzes current code, and never creates or updates an Azure DevOps work
 item — see Boundaries.
 
@@ -29,8 +29,8 @@ item — see Boundaries.
 
 **Not for:** current-code analysis (there is no Hub command for that yet —
 answer from the relevant repo's own code instead), a PBI ready for
-`/speckit.plan` (hand approved drafts to `/speckit.specify` instead),
-implementation tasks (`/speckit.tasks`/`/speckit.implement`, well
+`/speckit-plan` (hand approved drafts to `/speckit-specify` instead),
+implementation tasks (`/speckit-tasks`/`/speckit-implement`, well
 downstream), or creating/updating a work item in Azure DevOps — never,
 under any circumstance.
 
@@ -118,10 +118,10 @@ specs/po/<feature-slug>/
 feature name isn't known yet, ask "What is the feature name?" before
 creating the folder — don't guess a slug and rename later.
 
-This sits alongside `specs/pbis/`, `specs/features/`, and `specs/bugs/`
-(see `specs/README.md`) as the pre-PBI stage: once work items are
-approved, they become the source material an existing repo folder or
-`/speckit.specify` promotes into a real spec — see Handoff below.
+This is the pre-work-item stage that comes before `docs/pbis/` and
+`docs/bugs/`: once drafts are approved and published to Azure DevOps,
+each real work item goes through `/speckit-specify #<id>`, which creates
+its own folder and spec — see Handoff below.
 
 ### Source Material log
 
@@ -494,12 +494,12 @@ becomes `[TBD]` plus an Open Question, never a guess.
 Immediately after drafting, ask exactly once:
 
 ```
-Would you like me to also draft a cross-platform Hub spec for these
-approved items via /speckit.specify, or actually create them in Azure
-DevOps via the po-work-item-publish skill? [specify / publish / later]
+Would you like to create these approved items in Azure DevOps via the
+po-work-item-publish skill (after which each one can go through
+/speckit-specify #<id>)? [publish / later]
 ```
 
-Never run `/speckit.specify` or `po-work-item-publish` yourself — both are
+Never run `/speckit-specify` or `po-work-item-publish` yourself — both are
 recommendations only, and `po-work-item-publish` still requires its own
 metadata check and approval phrase before anything is created.
 
@@ -530,7 +530,7 @@ Final Stage 3 output:
 
 - Review drafted work items with the PO
 - Run `po-work-item-publish` to create the approved items in Azure DevOps
-- Run `/speckit.specify` for approved work items (once a real Azure DevOps
+- Run `/speckit-specify` for approved work items (once a real Azure DevOps
   ID exists for them)
 - Provide missing design/vendor information
 - No next command needed
@@ -545,12 +545,12 @@ Stage 3 ends by waiting for PO review — never auto-advances.
     create them in Azure DevOps (this skill never does that itself).
   - `po-pbi-sync`, later, once a drafted item has a real Azure DevOps ID
     and needs to be kept in sync with what happened to it there.
-  - `/speckit.specify`, only after work item drafts are approved and a
-    real Azure DevOps work item ID exists for them — use the drafted
-    `work-items/*.md` as source material, same as `pull-sprint-pbis`'
-    `pbi.md` feeds `/speckit.specify` today.
-- **Blocked:** this skill never runs `/speckit.plan`, `/speckit.tasks`,
-  `/speckit.implement`, and never creates or updates an Azure DevOps work
+  - `/speckit-specify #<id>`, only after a draft has been published and
+    has a real Azure DevOps work item ID. It reads the published item
+    from Azure DevOps (one stack per work item); the drafted
+    `work-items/*.md` stays as PO history.
+- **Blocked:** this skill never runs `/speckit-plan`, `/speckit-tasks`,
+  `/speckit-implement`, and never creates or updates an Azure DevOps work
   item itself, with or without MCP — that's `po-work-item-publish`'s and
   `po-pbi-sync`'s job, respectively.
 

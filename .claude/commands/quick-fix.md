@@ -16,7 +16,7 @@ A fast lane, not a bypass. It skips `spec.md` / `plan.md` / `tasks.md` for tiny,
 
 ## Step 2 — Read the repo's own guidance first
 
-1. The repo's `CLAUDE.md` and any repo-local skills relevant to the problem (invoke instead of hand-writing logic, as in `/speckit.implement` Step 4).
+1. The repo's `CLAUDE.md` and any repo-local skills relevant to the problem (invoke instead of hand-writing logic; the profile's `## Repo skills` in `docs/governance/<stack>/speckit-profile.md` maps them).
 2. Per hub `CLAUDE.md` ("Code Exploration in Product Repos"): if `<repo>/graphify-out/graph.json` exists, run `graphify query "<question>"` from inside the repo before grepping. If absent, explore normally.
 3. Only the source/test files the problem implicates.
 
@@ -36,7 +36,7 @@ Otherwise **refuse** and redirect, naming the reason:
 | Situation | Redirect |
 |---|---|
 | Both platforms or more than one repo | `/orchestrate-feature`, then `/orchestrate-pbi <id>` |
-| New or changed behavior, unclear acceptance criteria | `/speckit.specify` |
+| New or changed behavior, unclear acceptance criteria | `/speckit-specify #<id>` (needs a work item) |
 | Work item exists and needs the full flow | `/orchestrate-pbi <id>` |
 | Cause unknown, needs investigation | `/orchestrate-feature` (read-only analysis) |
 | Only a bug description, no fix yet | `/bug-report` |

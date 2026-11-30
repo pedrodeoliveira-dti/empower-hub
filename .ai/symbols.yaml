@@ -6,7 +6,7 @@ symbols:
   - name: "bug-report"
     kind: command
     path: .claude/commands/bug-report.md
-    description: "Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as specs/bugs/<slug>.md. Does not create anything in Azure DevOps."
+    description: "Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as docs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps."
   - name: "observability-review"
     kind: command
     path: .claude/commands/observability-review.md
@@ -15,38 +15,6 @@ symbols:
     kind: command
     path: .claude/commands/quick-fix.md
     description: "Short path for a broken test, simple build error, or narrow bug in ONE child repo, without the full spec flow. Refuses and redirects anything larger."
-  - name: "speckit.clarify"
-    kind: command
-    path: .claude/commands/speckit.clarify.md
-    description: "Identify ambiguous or underspecified areas in a spec and ask up targeted questions."
-  - name: "speckit.implement"
-    kind: command
-    path: .claude/commands/speckit.implement.md
-    description: "Execute the tasks for ONE named repo and update task status."
-  - name: "speckit.plan"
-    kind: command
-    path: .claude/commands/speckit.plan.md
-    description: "Build a per-repo technical plan from a spec."
-  - name: "speckit.pull-request"
-    kind: command
-    path: .claude/commands/speckit.pull-request.md
-    description: "Create draft Azure DevOps PRs for every changed repo, linked to the ADO work item."
-  - name: "speckit.review"
-    kind: command
-    path: .claude/commands/speckit.review.md
-    description: "Three-stage review gate (mechanical, code review, spec checklist) for implementation, before PR."
-  - name: "speckit.tasks"
-    kind: command
-    path: .claude/commands/speckit.tasks.md
-    description: "Generate executable, per-repo tasks from the plan."
-  - name: "speckit.validate"
-    kind: command
-    path: .claude/commands/speckit.validate.md
-    description: "Organize REAL validation evidence (test output, screenshots, smoke results) into pr-evidence.md after implementation and before review. Never fabricates results"
-  - name: "speckit.validation-plan"
-    kind: command
-    path: .claude/commands/speckit.validation-plan.md
-    description: "Optional stage after plan approval and before tasks — define how a high-risk change will be proven (per-repo evidence types) in validation-plan.md next to plan."
   - name: "sync-context"
     kind: command
     path: .claude/commands/sync-context.md
@@ -101,6 +69,10 @@ symbols:
     kind: skill
     path: .claude/skills/bdd-specification/SKILL.md
     description: "Methodology for writing behavior-oriented Given/When/Then acceptance criteria for Empower specs. Use when writing or reviewing the Acceptance Criteria section i"
+  - name: "commit-message"
+    kind: skill
+    path: .claude/skills/commit-message/SKILL.md
+    description: "Print a ready-to-paste commit title and body for the current changes in one product repo, following that repo's commit convention from its Spec Kit stack profil"
   - name: "cross-platform-impact"
     kind: skill
     path: .claude/skills/cross-platform-impact/SKILL.md
@@ -108,11 +80,15 @@ symbols:
   - name: "document-projects"
     kind: skill
     path: .claude/skills/document-projects/SKILL.md
-    description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate docs/ and specs/ baseline context from the real code."
+    description: "Analyze every repo actually cloned in this hub (today: MyIsn.Android, MyIsn.iOS, Mockoon) and (re)generate the hub's reference docs (misc/) and per-stack baseli"
   - name: "drawio-diagram-generation"
     kind: skill
     path: .claude/skills/drawio-diagram-generation/SKILL.md
     description: "Generate diagrams.net / draw.io compatible mxGraphModel XML for architecture, integration maps, system context and dependency diagrams in Empower discovery or p"
+  - name: "grill-me"
+    kind: skill
+    path: .claude/skills/grill-me/SKILL.md
+    description: "Grill the user relentlessly about a plan, decision, idea or spec until reaching a shared understanding, in rounds of numbered questions with recommended answers"
   - name: "ios-expert"
     kind: skill
     path: .claude/skills/ios-expert/SKILL.md
@@ -124,11 +100,7 @@ symbols:
   - name: "orchestrate-pbi"
     kind: skill
     path: .claude/skills/orchestrate-pbi/SKILL.md
-    description: "End-to-end orchestration for one Azure DevOps work item — fetch it, archive it, plan it, and hand off implementation to the right repo."
-  - name: "pbi-clarification"
-    kind: skill
-    path: .claude/skills/pbi-clarification/SKILL.md
-    description: "Methodology for finding the ambiguities in a spec that are worth asking about, asking a small focused set of questions, and closing the loop by updating the spe"
+    description: "Fast path for one Azure DevOps work item of one stack — runs the Spec Kit skills in order (specify → clarify → plan → tasks → analyze), stopping at every pause "
   - name: "po-functional-documentation"
     kind: skill
     path: .claude/skills/po-functional-documentation/SKILL.md
@@ -148,7 +120,7 @@ symbols:
   - name: "pull-sprint-pbis"
     kind: skill
     path: .claude/skills/pull-sprint-pbis/SKILL.md
-    description: "Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Automatically archives every result as research history under specs/pbis"
+    description: "Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Archives each pull as research history under docs/pbis/_sprint-pulls/ an"
   - name: "qa-review"
     kind: skill
     path: .claude/skills/qa-review/SKILL.md
@@ -165,10 +137,54 @@ symbols:
     kind: skill
     path: .claude/skills/security-review/SKILL.md
     description: "Manual mobile security lens for specs, plans, and reviews in the Empower hub — token and session storage, biometrics, Jumio/KYC and ISN ID wallet data, geolocat"
+  - name: "speckit-addition"
+    kind: skill
+    path: .claude/skills/speckit-addition/SKILL.md
+    description: "Apply a small follow-up change (bug fix, UX tweak, smoke-test failure, review finding) to an already-implemented work item — a brief spec-impact check, the exac"
+  - name: "speckit-analyze"
+    kind: skill
+    path: .claude/skills/speckit-analyze/SKILL.md
+    description: "Read-only consistency check across one work item's spec.md, plan.md and tasks.md before implementation — duplication, ambiguity, underspecification, rule violat"
+  - name: "speckit-checklist"
+    kind: skill
+    path: .claude/skills/speckit-checklist/SKILL.md
+    description: "Write a requirement-quality checklist (\"unit tests for English\") for one work item — checks that the spec and plan are complete, clear, consistent and measura"
+  - name: "speckit-clarify"
+    kind: skill
+    path: .claude/skills/speckit-clarify/SKILL.md
+    description: "Find the ambiguities in one work item's spec that are worth asking about, ask up to 5 targeted questions one at a time, and fold every answer back into descript"
+  - name: "speckit-constitution"
+    kind: skill
+    path: .claude/skills/speckit-constitution/SKILL.md
+    description: "Propose, and only after explicit sign-off apply, an amendment to the hub's governance — the constitution, the engineering principles, the decisions ledger or a "
+  - name: "speckit-finish"
+    kind: skill
+    path: .claude/skills/speckit-finish/SKILL.md
+    description: "Close one work item and set the hub's third gate — mechanical checks from the stack profile, code review, QA traceability against the spec and smoke tests, then"
+  - name: "speckit-implement"
+    kind: skill
+    path: .claude/skills/speckit-implement/SKILL.md
+    description: "Execute one work item's approved tasks.md in its stack repo, phase by phase — delegating to the repo's own skills, applying the stack's test policy, stopping at"
+  - name: "speckit-plan"
+    kind: skill
+    path: .claude/skills/speckit-plan/SKILL.md
+    description: "Turn one work item's clarified spec into a technical plan for its stack — research grounded in the real code, data model, contracts, a quickstart (with an evide"
+  - name: "speckit-pull-request"
+    kind: skill
+    path: .claude/skills/speckit-pull-request/SKILL.md
+    description: "Open the draft pull request for one work item from its finish.md — checks the Ready for PR verdict (gate 3), shows the exact title, body and command, and create"
+  - name: "speckit-smoke-tests"
+    kind: skill
+    path: .claude/skills/speckit-smoke-tests/SKILL.md
+    description: "Plan and drive the manual smoke tests for one work item — derive them from the spec and quickstart, group them into batches from least to most invasive (Mockoon"
   - name: "speckit-specify"
     kind: skill
     path: .claude/skills/speckit-specify/SKILL.md
-    description: "Start the Spec Kit flow for ONE Azure DevOps work item of ONE stack (iOS, Android or Mockoon) — fetch it through the Azure DevOps MCP, create the same branch in t"
+    description: "Start the Spec Kit flow for ONE Azure DevOps work item of ONE stack (iOS, Android or Mockoon) — fetch it through the Azure DevOps MCP, create the same branch in"
+  - name: "speckit-tasks"
+    kind: skill
+    path: .claude/skills/speckit-tasks/SKILL.md
+    description: "Turn one work item's approved plan into an executable, dependency-ordered tasks.md for its stack repo — organized by user story, each code task with its file pa"
   - name: "technical-refinement"
     kind: skill
     path: .claude/skills/technical-refinement/SKILL.md
@@ -182,7 +198,10 @@ symbols:
     path: constitution/ENGINEERING-PRINCIPLES.md
   - name: "current-hub-decisions"
     kind: ledger
-    path: docs/governance/current-hub-decisions.md
+    path: constitution/current-hub-decisions.md
   - name: "adr"
     kind: adr-folder
-    path: decisions/adr/README.md
+    path: misc/adr/README.md
+  - name: "speckit-profiles"
+    kind: governance
+    path: docs/governance/<stack>/speckit-profile.md
