@@ -5,7 +5,7 @@
 **Approved At**: N/A
 **Approval Notes**:
 
-**Plan**: [plan.md](plan.md) (Approved [DATE]) · **Stack**: [stack] · **Repo**: [repo path] · **Branch**: `[feature|bugfix]/ADO-[ID]-[slug]`
+**Plan**: [plan.md](plan.md) (Approved [DATE]) · **Stack**: [stack] · **Repo**: [repo path] · **Branch**: `[feature|bugfix|spike]/ADO-[ID]-[slug]`
 
 ## Skills & Gates
 

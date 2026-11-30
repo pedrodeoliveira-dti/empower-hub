@@ -9,7 +9,7 @@ Facts read from `repos/MyIsn.iOS` at `master` on 2026-11-27; constitution adopte
 |---|---|
 | Repo path | `repos/MyIsn.iOS` (`workspace.config.json`) |
 | Default branch | `master`, never `main` (`AGENTS.md`) |
-| Branch types | `feature`, `bugfix`, `spike` only (iOS constitution); `/speckit-specify` creates `feature/` or `bugfix/` |
+| Branch types | `feature`, `bugfix`, `spike` only (iOS constitution); `/speckit-specify` creates `spike/` for a `Spike` work item, `bugfix/` for a `Bug`, `feature/` otherwise |
 | Hosting / PR tool | GitHub `ISN-Software-Corp/MyIsn.iOS` → `gh pr create --draft` |
 | PR template | `.github/pull_request_template.md`: Work Item, Description, Root Cause (bugs only), Solution (bugs only), Links, Testing Steps, Screenshots and Recordings, Commit Messages |
 | PR title / work-item link | `ADO-<id>: <title>`; body carries `AB#<id>` (required by the repo's "Require Work Item" check; a bare `#<id>` links a GitHub issue) |

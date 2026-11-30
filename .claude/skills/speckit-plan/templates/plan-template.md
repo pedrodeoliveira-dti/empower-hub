@@ -5,7 +5,7 @@
 **Approved At**: N/A
 **Approval Notes**:
 
-**Work Item**: [ADO-[ID]](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/[ID]) · **Stack**: [ios | android | mockoon] · **Branch**: `[feature|bugfix]/ADO-[ID]-[slug]`
+**Work Item**: [ADO-[ID]](https://dev.azure.com/isnsoftware/ISN/_workitems/edit/[ID]) · **Stack**: [ios | android | mockoon] · **Branch**: `[feature|bugfix|spike]/ADO-[ID]-[slug]`
 **Spec**: [../description/spec.md](../description/spec.md) · **Profile**: [`docs/governance/[stack]/speckit-profile.md`] · **Date**: [DATE]
 
 ## Summary

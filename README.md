@@ -67,7 +67,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 - The three gates are the hub's **only** formal human gates ([constitution §6](constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates)). Chaining commands never skips them.
 - Checklist, analyze, converge, smoke tests and addition are *stages*, not gates.
 - Each work item has one stack; everything stack-specific comes from `docs/governance/<stack>/speckit-profile.md`.
-- Specs, plans, tasks, and PR evidence live **once, here in the hub** (`docs/pbis/<stack>/` and, for bugs, `docs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch.
+- Specs, plans, tasks, and PR evidence live **once, here in the hub** (`docs/pbis/<stack>/` and, for bugs, `docs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch (`spike/ADO-<task-id>-<slug>` for an iOS Spike).
 - Multi-repo change? One work item per stack, each through its own flow; a plan lists what it needs from other repos under Cross-Stack Dependencies ([constitution §11](constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy)).
 
 ---

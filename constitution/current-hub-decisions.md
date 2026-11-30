@@ -61,7 +61,7 @@ See [`constitution/EMPOWER-HUB-CONSTITUTION.md#6-formal-human-gates`](../../cons
 - One session edits only one of `MyIsn.Android` / `MyIsn.iOS`
   (enforced by a `PreToolUse` hook); parallel platforms use parallel
   sessions.
-- Branches: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>` (Android's convention, accepted by every repo), created with the same name in the hub and the stack repo by `/speckit-specify` (never pushed).
+- Branches: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>` (Android's convention, accepted by every repo), plus `spike/ADO-<task-id>-<slug>` for a Spike on a stack whose profile allows it (iOS), created with the same name in the hub and the stack repo by `/speckit-specify` (never pushed).
 
 See [`.claude/hooks/enforce-one-repo-per-session.sh`](../../.claude/hooks/enforce-one-repo-per-session.sh)
 and [`README.md`](../../README.md#implementing-android-and-ios-in-parallel).

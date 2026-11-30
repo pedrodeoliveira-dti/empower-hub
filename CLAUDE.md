@@ -30,7 +30,7 @@ Read `constitution/EMPOWER-HUB-CONSTITUTION.md` and
 
 ## Feature Workflow
 
-For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names in the hub and in the stack repo: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>` (created by `/speckit-specify`; Android's pre-commit hook rejects any other prefix):
+For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same convention for branch names in the hub and in the stack repo: `feature/ADO-<task-id>-<slug>`, `bugfix/ADO-<task-id>-<slug>`, and `spike/ADO-<task-id>-<slug>` for an iOS Spike (created by `/speckit-specify`; Android's pre-commit hook rejects any other prefix, so Android spikes use `feature/`):
 
 **Fast path:** `/orchestrate-pbi <id>` automates steps 2–5, pausing for the plan- and tasks-approval gates along the way, and stopping before implementation. Use the manual steps below when there's no ID yet, or for more control.
 
