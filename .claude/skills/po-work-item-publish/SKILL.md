@@ -1,6 +1,6 @@
 ---
 name: po-work-item-publish
-description: Use this skill when a Product Owner wants to actually create in Azure DevOps (isnsoftware org, ISN project) a work item that was already drafted and approved — under docs/po/<feature-slug>/work-items/ by the po-functional-documentation skill, or a Bug draft under docs/bugs/<stack>/drafts/ by /bug-report — and does not have a real Azure DevOps ID yet. Create-only — never updates, deletes, or links an existing work item; see po-pbi-sync for that.
+description: Use this skill when a Product Owner wants to actually create in Azure DevOps (isnsoftware org, ISN project) a work item that was already drafted and approved — under docs/po/<feature-slug>/work-items/ by the po-functional-documentation skill, or a Bug draft under specs/bugs/<stack>/drafts/ by /bug-report — and does not have a real Azure DevOps ID yet. Create-only — never updates, deletes, or links an existing work item; see po-pbi-sync for that.
 ---
 
 # PO Work Item Publish
@@ -13,7 +13,7 @@ draft sources:
 | Source | Path | Produced by |
 |---|---|---|
 | PO work item | `docs/po/<feature-slug>/work-items/NNN-<slug>.md` | `po-functional-documentation` |
-| Bug draft | `docs/bugs/<stack>/drafts/<slug>.md` (`artifacts.bugRoot` in `workspace.config.json`) | `/bug-report` |
+| Bug draft | `specs/bugs/<stack>/drafts/<slug>.md` (`artifacts.bugRoot` in `workspace.config.json`) | `/bug-report` |
 
 Both end with the same `## Azure DevOps Fields` table, so the stages below
 apply to both; the differences are noted where they matter.
@@ -26,7 +26,7 @@ creates a work item that doesn't exist yet.
 
 - A PO has one or more approved drafts in `docs/po/<feature-slug>/work-items/`
   and wants them actually created in Azure DevOps, not just pasted manually.
-- A `/bug-report` draft in `docs/bugs/<stack>/drafts/` is complete enough to
+- A `/bug-report` draft in `specs/bugs/<stack>/drafts/` is complete enough to
   file as a Bug.
 - The draft's `## Azure DevOps Fields` table still has `TBD`/`[TBD]` values
   that need to be resolved with the PO before it's publish-ready.

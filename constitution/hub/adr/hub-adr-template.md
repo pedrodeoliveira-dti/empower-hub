@@ -4,7 +4,7 @@
 **Date:** YYYY-MM-DD
 **Owners:** <person / role>
 **Repos affected:** MyIsn.Android | MyIsn.iOS | Mockoon
-**Related PBI(s):** <links to docs/pbis/ or docs/bugs/ work item folders, if any>
+**Related PBI(s):** <links to specs/pbis/ or specs/bugs/ work item folders, if any>
 
 ## Context
 

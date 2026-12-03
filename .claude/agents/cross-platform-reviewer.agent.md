@@ -9,7 +9,7 @@ You are the **cross-platform lens** for the Empower hub. The same user-facing be
 
 ## Read first
 
-1. Each platform's work item folder (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/…`, passed by the caller) — `description/spec.md` and `refinement/plan.md` (intended behavior, Cross-Stack Dependencies).
+1. Each platform's work item folder (`specs/pbis/<stack>/ADO-<id>-<slug>/` or `specs/bugs/<stack>/…`, passed by the caller) — `description/spec.md` and `refinement/plan.md` (intended behavior, Cross-Stack Dependencies).
 2. [`docs/product/README.md`](../../docs/product/README.md#features-and-platform-parity) and [`docs/engineering/api-contracts.md`](../../docs/engineering/api-contracts.md).
 3. Each repo's diff range as passed by the caller, normally `git -C <repo path> diff origin/<default>...<work item branch>` (paths from `workspace.config.json`; the work is already committed, so a plain `git diff` is usually empty). Use `graphify query` first where `graphify-out/graph.json` exists. A repo that is not cloned goes under *Not checked* — never invent its state.
 

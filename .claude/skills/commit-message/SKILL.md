@@ -32,7 +32,7 @@ Generalized from the `commit-description` skill in `MyIsn.iOS`. It only prints a
 - **Title:** the convention's format, types, length limits and casing. Infer the type from the change (new behavior → `feat`, fix → `fix`, tests only → `test`, a move or rename → `refactor`…); `--type` overrides it.
 - **Body:** what changed and why, wrapped as the convention says. Leave it out for trivial changes.
 - **Footer:** product repo only: the work-item reference, in the form the convention uses (e.g. `Closes #ADO-<id>`), and only if the convention has one. Take the ID from the branch name.
-- **Product repo: never mention the hub** in the message: no `.claude`, `docs/pbis`, task IDs or skill names. Product history must stand on its own (constitution §4).
+- **Product repo: never mention the hub** in the message: no `.claude`, `specs/pbis`, task IDs or skill names. Product history must stand on its own (constitution §4).
 - **Hub:** hub paths, file and skill names are the subject matter; name them when they help the reader. Never include secrets or product source code.
 
 ## Step 4 — Output

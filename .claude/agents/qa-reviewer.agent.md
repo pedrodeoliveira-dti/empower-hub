@@ -11,7 +11,7 @@ You are the **QA lens** for the Empower hub. You check whether the implementatio
 
 1. [`.claude/skills/qa-review/SKILL.md`](../skills/qa-review/SKILL.md) — the method (trace, don't sample; passing ≠ correct; drift is a finding).
 2. [`.claude/skills/bdd-specification/SKILL.md`](../skills/bdd-specification/SKILL.md) — what a good scenario looks like, so weak criteria are flagged rather than traced blindly.
-3. the work item folder (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/…`, passed by the caller) — `description/spec.md` (acceptance scenarios), `refinement/plan.md`, `refinement/quickstart.md` (Evidence Matrix), `refinement/tasks.md`, `refinement/smoke-tests.md` (manual evidence).
+3. the work item folder (`specs/pbis/<stack>/ADO-<id>-<slug>/` or `specs/bugs/<stack>/…`, passed by the caller) — `description/spec.md` (acceptance scenarios), `refinement/plan.md`, `refinement/quickstart.md` (Evidence Matrix), `refinement/tasks.md`, `refinement/smoke-tests.md` (manual evidence).
 4. The repo's tests in the diff range the caller passes, normally `git -C <repo path> diff origin/<default>...HEAD` (paths from `workspace.config.json`). The work is already committed, so a plain `git diff` is usually empty.
 5. The spec's Security & Privacy Considerations, checked with [`.claude/skills/security-review/SKILL.md`](../skills/security-review/SKILL.md).
 

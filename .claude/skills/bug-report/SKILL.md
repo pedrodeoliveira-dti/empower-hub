@@ -1,6 +1,6 @@
 ---
 name: bug-report
-description: Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as docs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps.
+description: Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as specs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps.
 argument-hint: "[optional short title or slug]"
 allowed-tools: Read, Glob, Grep, Write, Bash(ls:*)
 ---
@@ -17,7 +17,7 @@ Optionally ground the report in the product docs (`docs/product/README.md`, `doc
 
 ## Step 2 — Write the draft
 
-Path: `<bugRoot>/<stack>/drafts/<slug>.md` — `artifacts.bugRoot` and the stack from `workspace.config.json` (today `docs/bugs/<stack>/drafts/`), kebab-case slug from the title. Once the bug exists in Azure DevOps, `/speckit-specify #<id>` creates its real folder (`docs/bugs/<stack>/ADO-<id>-<slug>/`); the draft can then be deleted. If the file exists, ask before overwriting. There is **no real Azure DevOps ID yet** — never invent one; the filename and header carry only the slug.
+Path: `<bugRoot>/<stack>/drafts/<slug>.md` — `artifacts.bugRoot` and the stack from `workspace.config.json` (today `specs/bugs/<stack>/drafts/`), kebab-case slug from the title. Once the bug exists in Azure DevOps, `/speckit-specify #<id>` creates its real folder (`specs/bugs/<stack>/ADO-<id>-<slug>/`); the draft can then be deleted. If the file exists, ask before overwriting. There is **no real Azure DevOps ID yet** — never invent one; the filename and header carry only the slug.
 
 ```markdown
 # Bug: <concise title>

@@ -35,7 +35,7 @@ For any feature or bug tied to a work item (PBI, Feature, or Bug), use the same 
 **Fast path:** `/orchestrate-pbi #<id>` automates steps 2–5, pausing for the plan- and tasks-approval gates along the way, and asks for explicit confirmation before handing off to implementation. Use the manual steps below for more control. With no work item yet, draft one with `/po-functional-documentation` and create it with `po-work-item-publish` first.
 
 1. `/orchestrate-feature` — cross-platform impact analysis (read-only)
-2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`)
+2. `/speckit-specify #<id>` — fetch the work item, create the branches, write `pbi.md` + `spec.md` under `specs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `specs/bugs/<stack>/…`)
 3. `/speckit-clarify` — resolve ambiguity in the spec (offers `/grill-me` for a deeper session)
 4. `/speckit-plan` — research (for a bug, the root cause verified in code), design artifacts and `plan.md` for the work item's stack
    - `/speckit-checklist` (optional) — requirement-quality checklists, run before approving the plan
@@ -55,7 +55,7 @@ Everything stack-specific (rules, commands, repo skills, conventions) comes from
 These three gates are the hub's only formal human gates — see
 `constitution/hub/hub-constitution.md` Section 6.
 
-Specs, plans, tasks, and PR evidence for a work item live **once, in this hub** (`docs/pbis/<stack>/ADO-<id>-<slug>/` or `docs/bugs/<stack>/ADO-<id>-<slug>/`). Repo-local code changes stay in their own repos and their own branches.
+Specs, plans, tasks, and PR evidence for a work item live **once, in this hub** (`specs/pbis/<stack>/ADO-<id>-<slug>/` or `specs/bugs/<stack>/ADO-<id>-<slug>/`). Repo-local code changes stay in their own repos and their own branches.
 
 ## Sources of Truth
 
@@ -90,7 +90,7 @@ See `.claude/agents/agents.md` for the full catalog. The one to know about at th
 | `docs/product/` | What the product is and does: `README.md` (users, platforms, every feature with its Android/iOS parity) and `features/<feature>.md` |
 | `docs/engineering/` | How it's built and run: architecture, API contracts, observability, style guide, cross-platform design-system analyses (`design-system/`), and one generated `<stack>-current-state.md` baseline per repo |
 | `docs/translations/` | Android-vs-iOS string matrix, one `.xlsx` per feature, maintained by `/cross-platform-translation` |
-| `docs/pbis/`, `docs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
+| `specs/pbis/`, `specs/bugs/` | One folder per work item (`<stack>/ADO-<id>-<slug>/`) — spec through `finish.md` |
 | `docs/po/` | PO drafts before a work item exists (`<feature-slug>/`), created on first use of `/po-functional-documentation` |
 | `CHANGELOG.md` | Hub release notes (see Hub Release Notes above) |
 | `.ai/` | LLM navigation index (`repo.yaml`, `symbols.yaml`). When a command, agent, skill, or ADR is added, regenerate/extend `.ai/symbols.yaml` in the same change (skip for typo fixes) |

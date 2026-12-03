@@ -1,6 +1,13 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version: 1.1.0 → 1.1.1 (PATCH — paths only)
+  Approved by: Wagner Duarte, in chat, 2026-12-03
+  Modified: work item folders moved from docs/pbis/ to specs/pbis/
+-->
+<!--
+  SYNC IMPACT REPORT (1.1.0)
+  ==================
   Version: 1.0.1 → 1.1.0 (MINOR — guidance expanded; no principle added,
     removed or redefined)
   Approved by: Wagner Duarte, in chat, 2026-11-30
@@ -161,7 +168,7 @@ be lost.
 `/orchestrate-pbi`.
 
 **Artifact application:** `spec.md`, `plan.md`'s Approval Notes,
-`finish.md`, `docs/pbis/<stack>/ADO-<id>-<slug>/description/pbi.md` archives.
+`finish.md`, `specs/pbis/<stack>/ADO-<id>-<slug>/description/pbi.md` archives.
 
 **How to apply:** a scope cut or ambiguity resolution goes in `spec.md`'s
 Open Questions or the spec itself; a plan- or task-level decision goes in
@@ -197,4 +204,4 @@ before touching more than 5.
 | 7. Decisions and context must be persisted | every `speckit-*` skill | `spec.md`, `plan.md`, `finish.md` |
 | 8. Prefer reviewable artifacts over exhaustive artifacts | every `speckit-*` skill | `constitution/hub/hub-lean-artifact-policy.md` |
 
-**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30
+**Version**: 1.1.1 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-12-03

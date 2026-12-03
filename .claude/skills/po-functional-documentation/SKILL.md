@@ -120,8 +120,8 @@ feature name isn't known yet, ask "What is the feature name?" before
 creating the folder — don't guess a slug and rename later. Create
 `docs/po/` itself on first use.
 
-This is the pre-work-item stage that comes before `docs/pbis/` and
-`docs/bugs/`: once drafts are approved and published to Azure DevOps,
+This is the pre-work-item stage that comes before `specs/pbis/` and
+`specs/bugs/`: once drafts are approved and published to Azure DevOps,
 each real work item goes through `/speckit-specify #<id>`, which creates
 its own folder and spec — see Handoff below.
 
@@ -592,6 +592,6 @@ Stage 3 ends by waiting for PO review — never auto-advances.
   port adds on top of the original potbelly-hub model).
 - `docs/product/README.md` — platform/third-party model this skill's
   Platforms Covered section relies on.
-- `docs/po/` sits beside `docs/pbis/` and `docs/bugs/`: PO drafts before
+- `docs/po/` sits beside `specs/pbis/` and `specs/bugs/`: PO drafts before
   a work item exists, then one work item folder per published item (see
-  the README's "docs/pbis and docs/bugs" section).
+  the README's "specs/pbis and specs/bugs" section).

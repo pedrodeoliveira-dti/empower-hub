@@ -19,8 +19,8 @@ Read `workspace.config.json` at the hub root:
 
 | Key | Meaning |
 |---|---|
-| `artifacts.pbiRoot` | Root for every work item folder except bugs (e.g. `docs/pbis`) |
-| `artifacts.bugRoot` | Root for `Bug` work item folders (e.g. `docs/bugs`) |
+| `artifacts.pbiRoot` | Root for every work item folder except bugs (e.g. `specs/pbis`) |
+| `artifacts.bugRoot` | Root for `Bug` work item folders (e.g. `specs/bugs`) |
 | `artifacts.descriptionDir` | Subfolder for `pbi.md` + `spec.md` |
 | `artifacts.refinementDir` | Subfolder for every other Spec Kit artifact |
 | `repos.<name>.path` | Repo path; confirm presence with `ls` |

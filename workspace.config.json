@@ -22,8 +22,8 @@
   },
   "artifacts": {
     "_comment": "Work item folders: <pbiRoot or bugRoot>/<stack>/ADO-<id>-<slug>/ with <descriptionDir>/ (pbi.md, spec.md) and <refinementDir>/ (every other Spec Kit artifact). Bugs go under bugRoot, everything else under pbiRoot. Read by /speckit-specify and the Spec Kit skills that follow it.",
-    "pbiRoot": "docs/pbis",
-    "bugRoot": "docs/bugs",
+    "pbiRoot": "specs/pbis",
+    "bugRoot": "specs/bugs",
     "descriptionDir": "description",
     "refinementDir": "refinement"
   }

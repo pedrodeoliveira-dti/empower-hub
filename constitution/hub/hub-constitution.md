@@ -1,6 +1,19 @@
 <!--
   SYNC IMPACT REPORT
   ==================
+  Version: 1.1.0 → 1.1.1 (PATCH — paths only)
+  Approved by: Wagner Duarte, in chat, 2026-12-03
+  Modified: §3 work item folders moved from docs/pbis|bugs/ to
+    specs/pbis|bugs/; §4 hub boundary also names specs/
+  Dependent files:
+    ✅ constitution/hub/hub-engineering-principles.md — 1.1.1
+    ✅ constitution/hub/hub-current-decisions.md, adr/hub-adr-template.md
+    ✅ workspace.config.json (artifacts.pbiRoot / bugRoot), skills, agents,
+       CLAUDE.md, README.md, .ai/symbols.yaml
+-->
+<!--
+  SYNC IMPACT REPORT (1.1.0)
+  ==================
   Version: 1.0.2 → 1.1.0 (MINOR — rules added; none removed)
   Approved by: Wagner Duarte, in chat, 2026-11-30
   Modified:
@@ -101,7 +114,7 @@ never write speculative analysis about a repo that isn't present.
 ## 3. What the Hub Owns
 
 - workflow orchestration (`.claude/skills/`, which holds every slash command)
-- durable artifacts (`docs/pbis/`, `docs/bugs/`: one folder per work item;
+- durable artifacts (`specs/pbis/`, `specs/bugs/`: one folder per work item;
   `docs/po/`: PO drafts before a work item exists)
 - product and engineering documentation (`docs/product/`, `docs/engineering/`)
 - governance: this constitution, `hub-engineering-principles.md`, the
@@ -147,7 +160,7 @@ tasks; it does not replace a repository's own review conventions.
   short contextual excerpt needed to explain a finding — never whole files.
 - **Product code never references the hub.** No comment, string, test name,
   or doc file in `MyIsn.Android`, `MyIsn.iOS`, or `Mockoon` may cite the hub,
-  `.claude`, `docs/` or `constitution/` of this hub, or a hub
+  `.claude`, `docs/`, `specs/` or `constitution/` of this hub, or a hub
   plan/spec/task/review artifact. Product code must stand on its own; hub
   artifacts may reference product repositories, never the reverse.
   `/speckit-implement` and `/speckit-finish` check this.
@@ -340,4 +353,4 @@ fact, only superseded.
 > change to governing documents as requiring explicit sign-off from whoever
 > owns the Empower hub initiative.
 
-**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-11-30
+**Version**: 1.1.1 | **Ratified**: TODO(RATIFICATION_DATE) | **Last amended**: 2026-12-03

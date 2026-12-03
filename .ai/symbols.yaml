@@ -24,7 +24,7 @@ symbols:
   - name: "bug-report"
     kind: skill
     path: .claude/skills/bug-report/SKILL.md
-    description: "Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as docs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps."
+    description: "Turn bug context pasted in chat into ONE Azure DevOps-ready Bug draft saved as specs/bugs/<stack>/drafts/<slug>.md. Does not create anything in Azure DevOps."
   - name: "commit-message"
     kind: skill
     path: .claude/skills/commit-message/SKILL.md
@@ -78,7 +78,7 @@ symbols:
   - name: "po-work-item-publish"
     kind: skill
     path: .claude/skills/po-work-item-publish/SKILL.md
-    description: "Use this skill when a Product Owner wants to actually create in Azure DevOps (isnsoftware org, ISN project) a work item that was already drafted and approved — under docs/po/<feature-slug>/work-items/ by the po-functional-documentation skill, or a Bug draft under docs/bugs/<stack>/drafts/ by /bug-report — and does not have a real Azure DevOps ID yet. Create-only — never updates, deletes, or links an existing work item; see po-pbi-sync for that."
+    description: "Use this skill when a Product Owner wants to actually create in Azure DevOps (isnsoftware org, ISN project) a work item that was already drafted and approved — under docs/po/<feature-slug>/work-items/ by the po-functional-documentation skill, or a Bug draft under specs/bugs/<stack>/drafts/ by /bug-report — and does not have a real Azure DevOps ID yet. Create-only — never updates, deletes, or links an existing work item; see po-pbi-sync for that."
   - name: "product-context"
     kind: skill
     path: .claude/skills/product-context/SKILL.md
@@ -86,7 +86,7 @@ symbols:
   - name: "pull-sprint-pbis"
     kind: skill
     path: .claude/skills/pull-sprint-pbis/SKILL.md
-    description: "Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Archives each pull as research history under docs/pbis/_sprint-pulls/ and points the selected items to /speckit-specify."
+    description: "Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Archives each pull as research history under specs/pbis/_sprint-pulls/ and points the selected items to /speckit-specify."
   - name: "qa-review"
     kind: skill
     path: .claude/skills/qa-review/SKILL.md
@@ -142,7 +142,7 @@ symbols:
     kind: skill
     path: .claude/skills/speckit-finish/SKILL.md
     user_invoked_only: true
-    description: "Close one work item and set the hub's third gate — mechanical checks from the stack profile, code review, QA traceability against the spec and smoke tests, then write refinement/finish.md with the Ready for PR / Not Ready verdict, an out-of-code changes checklist and the PR description. Fixes are recommended as /speckit-addition prompts, never applied here. User-invoked; run on the work item's branch after /speckit-smoke-tests."
+    description: "Close one work item and set the hub's third gate — work item alignment (the live Azure DevOps work item vs pbi.md and spec.md), mechanical checks from the stack profile, code review, QA traceability against the spec and smoke tests, then write refinement/finish.md with the Ready for PR / Not Ready verdict, an out-of-code changes checklist and the PR description. Fixes are recommended as /speckit-addition prompts, never applied here. User-invoked; run on the work item's branch after /speckit-smoke-tests."
   - name: "speckit-implement"
     kind: skill
     path: .claude/skills/speckit-implement/SKILL.md

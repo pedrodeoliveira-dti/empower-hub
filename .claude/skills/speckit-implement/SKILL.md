@@ -57,7 +57,7 @@ Work in the order of `tasks.md`: Setup, Foundational, each story, Polish.
   - No gate: write the tests where the tasks put them, with the profile's test skill.
 - **Figma:** when the profile's `figma-ui` skill is mandatory for a view with a Figma spec, run it before writing that view; ask for the URL if it isn't in the artifacts. It needs Figma tools (the claude.ai Figma connector, per the profile's `figma-ui` row); if none are available, stop and tell the user instead of hand-writing the layout.
 - **Strings:** user-facing text follows the profile's `## Localization`; never hardcode it.
-- **No hub references:** product code never references the hub — no comment, string, test name or doc pointing at `.claude`, `docs/pbis`, specs or tasks (constitution §4).
+- **No hub references:** product code never references the hub — no comment, string, test name or doc pointing at `.claude`, `specs/pbis`, specs or tasks (constitution §4).
 - **`[HUB]` tasks** (the `## Hub updates` section) run with the Polish phase: edit only the hub doc the task names (`docs/engineering/api-contracts.md`, or the parity table in `docs/product/README.md`), from the plan's contract or flow change. They are not part of the product repo's commit message; they're committed with the hub's work item files (`/speckit-pull-request` hand-off).
 - **Progress:** mark each finished task `[X]` in the hub's `tasks.md`.
 - **Failures:** if a non-parallel task fails, stop and report. If a `[P]` task fails, continue with the others and report it.

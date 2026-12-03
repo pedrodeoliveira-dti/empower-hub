@@ -58,7 +58,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
         ↓
 /speckit-smoke-tests ⇄ /speckit-addition   manual smoke batches; small fixes
         ↓
-/speckit-finish                      mechanical → code review → QA → finish.md
+/speckit-finish                      ADO alignment → mechanical → code review → QA → finish.md
         ⏸ GATE 3 — "Ready for PR" verdict recorded in finish.md
         ↓
 /speckit-pull-request                shows the draft, asks before creating it; hub-files commit hand-off
@@ -67,7 +67,7 @@ First time with empty `docs/` or after cloning a repo? Run `/document-projects` 
 - The three gates are the hub's **only** formal human gates ([constitution §6](constitution/hub/hub-constitution.md#6-formal-human-gates)). Chaining commands never skips them.
 - Checklist, analyze, converge, smoke tests and addition are *stages*, not gates.
 - Each work item has one stack; everything stack-specific comes from `constitution/<stack>/<stack>-speckit-profile.md`.
-- Specs, plans, tasks, and PR evidence live **once, here in the hub** (`docs/pbis/<stack>/` and, for bugs, `docs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch (`spike/ADO-<task-id>-<slug>` for an iOS Spike).
+- Specs, plans, tasks, and PR evidence live **once, here in the hub** (`specs/pbis/<stack>/` and, for bugs, `specs/bugs/<stack>/`); code lives in the child repo on a `feature/ADO-<task-id>-<slug>` or `bugfix/ADO-<task-id>-<slug>` branch (`spike/ADO-<task-id>-<slug>` for an iOS Spike).
 - Multi-repo change? One work item per stack, each through its own flow; a plan lists what it needs from other repos under Cross-Stack Dependencies ([constitution §11](constitution/hub/hub-constitution.md#11-platform-autonomy)).
 
 ---
@@ -136,7 +136,7 @@ Sprint: <sprint name or "current sprint">
 Filter: <keyword or tag>
 ```
 
-Resolves the exact iteration path, queries by iteration + keyword/tag, shows a table (ID, title, type, state, tags, detected stack), and archives the pull as one file under `docs/pbis/_sprint-pulls/`. For the items you pick, it points you to `/speckit-specify #<id>`. Read-only against Azure DevOps. If nothing matches, it loosens the filter and tells you.
+Resolves the exact iteration path, queries by iteration + keyword/tag, shows a table (ID, title, type, state, tags, detected stack), and archives the pull as one file under `specs/pbis/_sprint-pulls/`. For the items you pick, it points you to `/speckit-specify #<id>`. Read-only against Azure DevOps. If nothing matches, it loosens the filter and tells you.
 
 #### `/orchestrate-feature` — before touching more than one repo
 
@@ -154,7 +154,7 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 
 | Command | Does | Writes |
 |---|---|---|
-| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`bugfix`/`spike` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, Bug Details for bugs, sourced assumptions, Open Questions) and a quality checklist. Refuses while another work item's folder is uncommitted | `docs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `docs/bugs/<stack>/…`): `description/{pbi,spec}.md`, `refinement/checklists/requirements.md` |
+| `/speckit-specify #<id>` *(skill)* | One work item, one stack. Fetches it via the Azure DevOps MCP, classifies `feature`/`bugfix`/`spike` and the stack, creates `<type>/ADO-<id>-<slug>` in the hub **and** the stack repo, archives a verbatim copy, writes the spec (prioritized user stories, `FR-`/`SC-`, Bug Details for bugs, sourced assumptions, Open Questions) and a quality checklist. Refuses while another work item's folder is uncommitted | `specs/pbis/<stack>/ADO-<id>-<slug>/` (bugs: `specs/bugs/<stack>/…`): `description/{pbi,spec}.md`, `refinement/checklists/requirements.md` |
 | `/speckit-clarify` *(skill)* | Works on the current branch's work item. Scans coverage, looks in `pbi.md` / hub docs / the stack code before asking, asks up to 5 questions one at a time, folds each answer into the spec, reports drift against Azure DevOps, and offers a `/grill-me` session when something high-impact is left | `description/spec.md` (Clarifications + affected sections), the quality checklist |
 | `/speckit-plan` *(skill)* | Refuses while the spec has `[NEEDS CLARIFICATION]`. Rules Check against the stack profile's quality gates + hub rules; research grounded in the real code (for a bug, the root cause first); data model, contracts and quickstart only when they have content; an **Evidence Matrix** for high-risk flows (login/Jumio, ISN ID wallet, geolocation, certificates, worker forms, contract changes); Cross-Stack Dependencies. Starts `Approval Status: Pending` | `refinement/plan.md` (+ `research.md`, `data-model.md`, `contracts/`, `quickstart.md`) |
 | `/speckit-checklist` *(skill)* | *Optional.* "Unit tests for English": checks the requirements are complete, clear and measurable — not that code works | `refinement/checklists/<domain>.md` |
@@ -164,7 +164,7 @@ Returns: affected repos and why, third-party contract impact, state/observabilit
 | `/speckit-converge` *(skill)* | *Recommended* after implement. Reads the stack repo's code against the spec, plan, tasks and rules (a ticked task is not evidence); grades gaps as missing / partial / contradicts / unrequested; after you confirm, appends them as a `Phase N: Convergence` for `/speckit-implement`. Never edits code | a Convergence phase in `tasks.md` (+ Approval Notes line) |
 | `/speckit-smoke-tests` *(skill)* | Derives manual tests from the spec and quickstart; batches from least to most invasive (Mockoon levers and dev menus first, then temporary code marked `SMOKE-TEST-SETUP`, always reverted); you run the app, it records results and snapshots | `refinement/smoke-tests.md`, `smoke-tests-screenshots/` |
 | `/speckit-addition` *(skill)* | Small follow-up change: brief spec-impact check, exact spec/tasks edits for approval, focused implementation | `spec.md`, `tasks.md`, code |
-| `/speckit-finish` *(skill)* | Gate 3. Stage 1 mechanical (profile commands; real results only), Stage 2 code review (`code-reviewer`, profile quality gates), Stage 3 QA (`qa-reviewer`, smoke results, Evidence Matrix). Writes the verdict, an out-of-code checklist and the PR description; fixes become `/speckit-addition` prompts | `refinement/finish.md` |
+| `/speckit-finish` *(skill)* | Gate 3. Stage 0 work item alignment (live Azure DevOps work item vs `pbi.md` and `spec.md`; gaps become `/speckit-addition` prompts), Stage 1 mechanical (profile commands; real results only), Stage 2 code review (`code-reviewer`, profile quality gates), Stage 3 QA (`qa-reviewer`, smoke results, Evidence Matrix). Writes the verdict, an out-of-code checklist and the PR description; fixes become `/speckit-addition` prompts | `refinement/finish.md` |
 | `/speckit-pull-request` *(skill)* | Requires the `Ready for PR` verdict in `finish.md` (warns and records an override otherwise); **shows the draft and asks before** creating it with `gh` (iOS, Android) or `az` (Mockoon). Never pushes or marks it ready. Ends with a ready-to-paste commit for the hub's work item files | the draft PR |
 | `/speckit-constitution` *(skill)* | Not a flow stage: proposes an amendment to the hub's governance (constitution, principles, ledger, a stack profile or stack constitution) with a semver bump and a Sync Impact Report, and applies it only after sign-off from a named approver | the governance file(s) and their dependents |
 
@@ -176,7 +176,7 @@ To proceed past a gate without approval, say so explicitly; the override is reco
 |---|---|
 | `/validate-workspace` | Read-only: each repo present? branch (flags protected)? clean/dirty? behind upstream? graphify graph present? Verdict READY / WITH WARNINGS / NOT READY. Never fetches, pulls, or checks out |
 | `/quick-fix <repo> "<problem>"` | Fast lane for a broken test, simple build error, or narrow bug in **one** repo. Refuses (and redirects to `/orchestrate-pbi` or `/speckit-specify #<id>`) when it needs acceptance criteria, touches a contract/auth/CI/UI style, or the diff is large. Skips no gate because it uses none; writes no hub files |
-| `/bug-report` | Turns pasted bug context (description, repro, logs, screenshots) into ONE Azure DevOps-ready Bug draft at `docs/bugs/<stack>/drafts/<slug>.md`, status Draft, no invented ID. Does not touch Azure DevOps — publish with `po-work-item-publish` |
+| `/bug-report` | Turns pasted bug context (description, repro, logs, screenshots) into ONE Azure DevOps-ready Bug draft at `specs/bugs/<stack>/drafts/<slug>.md`, status Draft, no invented ID. Does not touch Azure DevOps — publish with `po-work-item-publish` |
 | `/observability-review <repo\|both> [scope]` | Read-only findings on logging/analytics in a diff or area: secrets/tokens in logs, PII masking, payload logging, build-variant exposure, analytics parity, crash reporting. Baseline is `docs/engineering/observability.md` |
 | `/sync-context [focus]` | Drift audit. Compares hub files with each other, the decisions ledger, and `docs/` with the real code. Produces a report and **stops**; applies only findings you approve. Never rewrites the constitution or past release notes |
 
@@ -200,7 +200,7 @@ Skills are either invoked as `/<name>` or loaded automatically when relevant. Th
 | Skill | Use |
 |---|---|
 | `po-functional-documentation` | Interactive, approval-driven: turns a feature brief, PO notes, Figma context, or existing docs into functional documentation and Azure DevOps-ready work-item drafts under `docs/po/<feature-slug>/`. Never implements, never touches Azure DevOps |
-| `po-work-item-publish` | **Create-only** publish of approved drafts from `docs/po/<feature-slug>/work-items/`, or a `/bug-report` draft from `docs/bugs/<stack>/drafts/`, into Azure DevOps (org `isnsoftware`, project `ISN`). Per-item approval; never updates, deletes, or links |
+| `po-work-item-publish` | **Create-only** publish of approved drafts from `docs/po/<feature-slug>/work-items/`, or a `/bug-report` draft from `specs/bugs/<stack>/drafts/`, into Azure DevOps (org `isnsoftware`, project `ISN`). Per-item approval; never updates, deletes, or links |
 | `po-pbi-sync` | For work items that **already exist**: reads their real history, reconciles `docs/po/<feature-slug>/`, and writes back only if you explicitly ask |
 
 PO path: `po-functional-documentation` → review → `po-work-item-publish` → (later changes) `po-pbi-sync`. Bugs found along the way: `/bug-report` → `po-work-item-publish`.
@@ -304,8 +304,9 @@ empower/
 │   ├── product/                  README.md (product, features, parity) + features/<feature>.md
 │   ├── engineering/              architecture, api-contracts, observability, style-guide, <stack>-current-state.md, design-system/
 │   ├── translations/             Android-vs-iOS string matrix, one .xlsx per feature (/cross-platform-translation)
-│   ├── pbis/, bugs/              one folder per work item (see below)
 │   └── po/                       PO drafts (<feature-slug>/), created on first use of /po-functional-documentation
+├── specs/
+│   └── pbis/, bugs/              one folder per work item (see below)
 ├── CHANGELOG.md                  hub release notes
 ├── .claude/
 │   ├── agents/                   *.agent.md + agents.md catalog
@@ -333,18 +334,18 @@ empower/
 | `constitution/hub/hub-current-decisions.md` | You want the current rules at a glance |
 | `CHANGELOG.md` | You add a new command/agent/skill/capability |
 
-## docs/pbis and docs/bugs — where work lives
+## specs/pbis and specs/bugs — where work lives
 
 ```
-docs/pbis/<android|ios|mockoon>/ADO-<id>-<slug>/     every work item except bugs
-docs/bugs/<android|ios|mockoon>/ADO-<id>-<slug>/     Bug work items
+specs/pbis/<android|ios|mockoon>/ADO-<id>-<slug>/     every work item except bugs
+specs/bugs/<android|ios|mockoon>/ADO-<id>-<slug>/     Bug work items
 ├── description/   pbi.md (verbatim copy of the work item), spec.md
 └── refinement/    plan.md, research.md*, data-model.md*, contracts/*, quickstart.md*,
                    checklists/, tasks.md, smoke-tests.md*, smoke-tests-screenshots/*, finish.md
                    (* only when they have content)
-docs/pbis/<stack>/technical-refinement/              /technical-refinement archives
-docs/pbis/_sprint-pulls/                             /pull-sprint-pbis history
-docs/bugs/<stack>/drafts/                            /bug-report drafts (no ADO id yet)
+specs/pbis/<stack>/technical-refinement/              /technical-refinement archives
+specs/pbis/_sprint-pulls/                             /pull-sprint-pbis history
+specs/bugs/<stack>/drafts/                            /bug-report drafts (no ADO id yet)
 docs/po/<feature-slug>/                              PO flow drafts (before a work item exists)
 ```
 

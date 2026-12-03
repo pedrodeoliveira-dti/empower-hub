@@ -50,7 +50,7 @@ Per impacted repo: what needs unit tests, what needs manual smoke.
 
 ### 7. Spec organization
 
-Recommend one work item per affected stack (each goes through `/speckit-specify #<id>`, which files it under `docs/pbis/<stack>/` or, for bugs, `docs/bugs/<stack>/`), and say which ones already exist in Azure DevOps.
+Recommend one work item per affected stack (each goes through `/speckit-specify #<id>`, which files it under `specs/pbis/<stack>/` or, for bugs, `specs/bugs/<stack>/`), and say which ones already exist in Azure DevOps.
 
 ### 8. Implementation order
 

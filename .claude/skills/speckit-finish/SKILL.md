@@ -1,6 +1,6 @@
 ---
 name: speckit-finish
-description: Close one work item and set the hub's third gate — mechanical checks from the stack profile, code review, QA traceability against the spec and smoke tests, then write refinement/finish.md with the Ready for PR / Not Ready verdict, an out-of-code changes checklist and the PR description. Fixes are recommended as /speckit-addition prompts, never applied here. User-invoked; run on the work item's branch after /speckit-smoke-tests.
+description: Close one work item and set the hub's third gate — work item alignment (the live Azure DevOps work item vs pbi.md and spec.md), mechanical checks from the stack profile, code review, QA traceability against the spec and smoke tests, then write refinement/finish.md with the Ready for PR / Not Ready verdict, an out-of-code changes checklist and the PR description. Fixes are recommended as /speckit-addition prompts, never applied here. User-invoked; run on the work item's branch after /speckit-smoke-tests.
 argument-hint: "[optional: narrow the scope, e.g. 'skip code review']"
 disable-model-invocation: true
 ---
@@ -26,12 +26,29 @@ Ported from the `speckit-finish` skill in `MyIsn.iOS` (spec-kit 0.5.0; a local, 
    - `git -C <repo> diff origin/<default>...HEAD --stat`, `git -C <repo> log origin/<default>..HEAD --oneline`, and `git -C <repo> rev-parse HEAD`.
 
    Everything below is grounded in this diff. Never report a change that isn't there.
-5. **Hub boundary:** any comment, string, test name or doc in the diff that cites the hub (`.claude`, `docs/pbis`, `docs/bugs`, specs, tasks) is a 🔴 Must Fix (constitution §4).
+5. **Hub boundary:** any comment, string, test name or doc in the diff that cites the hub (`.claude`, `specs/pbis`, `specs/bugs`, specs, tasks) is a 🔴 Must Fix (constitution §4).
 6. **Convergence:** find the last `converge:` line in `tasks.md`'s Approval Notes. Record it in the header. If there is none, or code was committed after the sha it names, recommend `/speckit-converge`. This is a 🟡 Should Fix, not a blocker.
 
 The user's argument may narrow the scope, e.g. "skip the code review". Honor it, and record the reduced scope in the verdict.
 
-## Step 2 — Stage 1: mechanical checks
+## Step 2 — Stage 0: work item alignment (Azure DevOps MCP, read-only)
+
+Checks that nothing in the work item was left behind between Azure DevOps, `pbi.md` and `spec.md`. It runs first because a gap found here changes what the later stages review.
+
+1. **Fetch the live work item** with the `wit_work_item` tool of the hub's `azure-devops` MCP server, using the same calls as [`/speckit-specify` Step 2](../speckit-specify/SKILL.md#step-2--fetch-the-work-item-azure-devops-mcp-read-only): `get` (`expand: "All"`), `list_comments`, and `list_revisions`. Only revisions after the `fetched <ISO timestamp>` line in `pbi.md` matter.
+   - If the server isn't connected, ask the user to enable it with `/mcp` and wait. If they decline, record Stage 0 as `Not run` and treat it as a blocking finding unless the user explicitly accepts the risk. Never fall back to `pbi.md` alone and call it a pass.
+   - Never write to Azure DevOps or edit `pbi.md`.
+2. **Snapshot drift:** compare the live Title, Description, Acceptance Criteria, Repro Steps / System Info (bugs) and comments with `pbi.md`. Any requirement-bearing change after the snapshot, such as a new or reworded acceptance criterion or a comment that settles behavior, is a finding. Name the revision or comment, with its date.
+3. **Coverage:** split the live Description, Acceptance Criteria, Repro Steps and requirement-bearing comments into individual requirements, keeping the source wording. Map each one to `spec.md`:
+   - `covered`: an FR, SC or acceptance scenario says it. Cite the ID.
+   - `excluded`: Out of Scope, Assumptions or the Clarifications log records it on purpose. Cite the line.
+   - `missing`: nothing in `spec.md` covers it, or the spec says something different.
+
+   Match on meaning, not wording: `pbi.md` keeps the source language and `spec.md` is in English.
+4. **Grading:** a `missing` requirement or a requirement-bearing drift is a 🔴 Must Fix. A drift that changes no requirement (e.g. a typo fix or a state change) is 🟢.
+5. **If there is any 🔴:** list the gaps, each with a ready-to-paste `/speckit-addition "<add or amend FR/scenario X in spec.md from ADO <source>, then implement it in <area>>"` prompt. Say plainly when a gap looks like new scope: `/speckit-addition` will stop and ask for its own work item. When the drift came from Azure DevOps, suggest refreshing `pbi.md` with `po-pbi-sync` too. Then ask with `AskUserQuestion`: **Stop here and fix (Recommended)** or **Continue the remaining stages**. If the user stops, write `finish.md` with Stage 0 filled in, the later stages marked `Not run`, and the verdict **Not Ready for PR**.
+
+## Step 3 — Stage 1: mechanical checks
 
 Use the profile's `## Build, lint and test`:
 
@@ -40,7 +57,7 @@ Use the profile's `## Build, lint and test`:
 
 Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen (constitution §5). A Stage 1 failure makes the verdict **Not Ready for PR**. Still finish the file so the findings are recorded.
 
-## Step 3 — Stage 2: code review
+## Step 4 — Stage 2: code review
 
 - **Code review**, two passes on the same diff range (`origin/<default>...HEAD` from Step 1.4), findings merged and deduplicated:
   - **`code-reviewer` agent** (the hub's lens: artifacts, repo standards, style guide, observability, contracts, hub boundary). Give it the work item folder, the repo path, the diff range, the profile and the stack constitution when there is one.
@@ -51,7 +68,7 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 - **UI changes:** check them against the hub's `docs/engineering/style-guide.md`. A value the guide doesn't document is an open question, not a failure.
 - **Sort the findings:** 🔴 Must Fix · 🟡 Should Fix · 🟢 Looks Good.
 
-## Step 4 — Stage 3: QA and spec
+## Step 5 — Stage 3: QA and spec
 
 - **`qa-reviewer` agent:** give it the work item folder, the repo path and the diff range.
   - Trace every acceptance scenario and buildable SC to real evidence: automated tests (Stage 1) or smoke results (`smoke-tests.md`).
@@ -61,9 +78,10 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 - **Security & Privacy Considerations** in the spec: each item verified with the `security-review` lens, as part of the `qa-reviewer` output.
 - **Coverage gaps:** a scenario with no evidence is a gap. It blocks unless the user explicitly accepts the risk; record the acceptance.
 
-## Step 5 — Verdict
+## Step 6 — Verdict
 
 **Ready for PR** only when all of these hold:
+- Stage 0 ran against the live work item and every requirement is `covered` or `excluded`, or the user accepted each gap on record;
 - Stage 1 passed, with real results;
 - no 🔴 Must Fix;
 - every acceptance scenario has evidence or a recorded risk acceptance;
@@ -73,7 +91,7 @@ Results are `Passed`, `Failed` or `Not run`; never claim one that didn't happen 
 
 Otherwise the verdict is **Not Ready for PR — <reasons>**.
 
-## Step 6 — Write `<refinementDir>/finish.md`
+## Step 7 — Write `<refinementDir>/finish.md`
 
 Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 
@@ -86,6 +104,9 @@ Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 **Converge**: <date — converged | Phase N added> at <sha> | not run
 **Previous verdicts**: <date — verdict>, …
 
+## Stage 0 — Work item alignment
+**ADO Rev**: <live rev> · **pbi.md snapshot**: <fetched timestamp> · **Drift**: none | <revs/comments>
+| Work item requirement (source wording) | Source | spec.md | Status |
 ## Stage 1 — Mechanical
 | Check | Command | Run by | Result |
 ### Key output
@@ -118,16 +139,16 @@ Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 - **Repo checklist items** (e.g. coverage, scans): tick them only when the evidence above shows they're done.
 - **No template** (Mockoon): Description, Testing Steps and Work Item only.
 
-## Step 7 — Fixes and wrap-up
+## Step 8 — Fixes and wrap-up
 
-- For each 🔴 and 🟡 finding, give a ready-to-paste `/speckit-addition "<what to change and where>"` prompt. Recommend only; don't invoke it.
+- For each 🔴 and 🟡 finding (Stage 0 gaps first), give a ready-to-paste `/speckit-addition "<what to change and where>"` prompt. Recommend only; don't invoke it.
 - **Ready for PR:** say exactly "All stages passed. You can now run `/speckit-pull-request`."
 - **Not Ready:** list the blockers and stop. Re-run `/speckit-finish` after the fixes.
 - Remind the user to work through section A.
 
 ## Rules
 
-- Writes only `<refinementDir>/finish.md`. Never edits code, never commits or pushes, never opens the PR.
+- Writes only `<refinementDir>/finish.md`. Never edits code, `pbi.md` or `spec.md`, never writes to Azure DevOps, never commits or pushes, never opens the PR.
 - Never fabricates a result, an ID, a link or a commit. One repo per run.
 
 ## Differences from the iOS skill
@@ -139,4 +160,5 @@ Rewrite the file on every run, keeping a one-line history of earlier verdicts.
 | No formal verdict | Verdict = gate 3, written in `finish.md` | Absorbs the former `/speckit.review`; the verdict no longer lives only in chat |
 | Optional `/code-review` | Three stages with the hub's `code-reviewer`, `qa-reviewer` (and `cross-platform-reviewer` for sibling work items) | Reuses the hub's review lenses |
 | Out-of-code categories for iOS only | The profile's `## Out-of-code checklist` + Cross-Stack Dependencies | Android and Mockoon have their own |
+| No check against the source work item | Stage 0 re-reads the live Azure DevOps work item and checks that `pbi.md` and `spec.md` cover all of it | Catches requirements dropped by the spec or added in Azure DevOps after `/speckit-specify` |
 | Writes the study guide | Not yet (optional later phase) | Deferred by decision |

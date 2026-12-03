@@ -1,6 +1,6 @@
 ---
 name: pull-sprint-pbis
-description: Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Archives each pull as research history under docs/pbis/_sprint-pulls/ and points the selected items to /speckit-specify.
+description: Query Azure DevOps for PBIs/Bugs/Tasks matching a keyword or tag within a given sprint. Archives each pull as research history under specs/pbis/_sprint-pulls/ and points the selected items to /speckit-specify.
 ---
 
 # pull-sprint-pbis
@@ -70,7 +70,7 @@ Run it for every query, right after presenting the table, before asking anything
    - otherwise `—`.
 
    Area path names a team, not a platform; don't use it.
-2. **Write** `<pbiRoot>/_sprint-pulls/<YYYY-MM-DD>-<filter-slug>.md`, with `<pbiRoot>` from `workspace.config.json` (today `docs/pbis`). The `_sprint-pulls` folder doesn't match any work item folder pattern.
+2. **Write** `<pbiRoot>/_sprint-pulls/<YYYY-MM-DD>-<filter-slug>.md`, with `<pbiRoot>` from `workspace.config.json` (today `specs/pbis`). The `_sprint-pulls` folder doesn't match any work item folder pattern.
 
    ```markdown
    # Sprint pull: <filter> — <resolved iteration path>

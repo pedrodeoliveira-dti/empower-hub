@@ -13,7 +13,7 @@ concise.
   with `ls`, never assumed.
 - Hub artifacts are written in English.
 - Specs, plans, tasks, and PR evidence live once, in this hub
-  (`docs/pbis/<stack>/ADO-<id>-<slug>/`; bugs under `docs/bugs/<stack>/`).
+  (`specs/pbis/<stack>/ADO-<id>-<slug>/`; bugs under `specs/bugs/<stack>/`).
   PO drafts made before a work item exists live in `docs/po/<feature-slug>/`.
 - Governance lives in `constitution/`: hub-wide in `constitution/hub/`,
   per stack in `constitution/<stack>/`, files named `<scope>-<name>.md`.
