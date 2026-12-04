@@ -1,11 +1,11 @@
 ---
 name: po-pbi-sync
-description: Use this skill when the user asks to update/sync a specific PBI that's already created in Azure DevOps (isnsoftware org, ISN project) and relates to the po-functional-documentation flow — reads the work item's real history from Azure DevOps, reconciles specs/po/<feature-slug>/ against it, and only then, if explicitly asked, writes further changes back to that same work item.
+description: Use this skill when the user asks to update/sync a specific PBI that's already created in Azure DevOps (isnsoftware org, ISN project) and relates to the po-functional-documentation flow — reads the work item's real history from Azure DevOps, reconciles docs/po/<feature-slug>/ against it, and only then, if explicitly asked, writes further changes back to that same work item.
 ---
 
 # PO PBI Sync
 
-Keeps `specs/po/<feature-slug>/` in sync with an **existing** Azure DevOps
+Keeps `docs/po/<feature-slug>/` in sync with an **existing** Azure DevOps
 work item (org `isnsoftware`, project `ISN`) — read its real history
 first, reconcile the local hub artifacts against it, and only then, if the
 user explicitly asks for a further change, write that change back to the
@@ -19,7 +19,7 @@ item that already has a real ID.
 
 - The user names a specific Azure DevOps work item ID and asks to update
   it, sync it, or check what's changed on it, and that item is (or should
-  be) tracked under `specs/po/<feature-slug>/`.
+  be) tracked under `docs/po/<feature-slug>/`.
 - The local draft/functional documentation may be stale relative to what's
   actually happened on the work item since it was drafted or published
   (comments, field edits, state changes).
@@ -56,10 +56,10 @@ or any bulk/batch operation across many PBIs at once.
 Confirm the Azure DevOps work item ID from the user's request — never
 infer it from context alone. Then find the matching local feature:
 
-1. Search `specs/po/*/ado-sync.md` and `specs/po/*/work-items/*.md` for
+1. Search `docs/po/*/ado-sync.md` and `docs/po/*/work-items/*.md` for
    that ID (in an `Azure DevOps ID:` header field).
 2. If found, that feature folder is the target for Stage 3.
-3. If not found, ask the user which `specs/po/<feature-slug>/` this PBI
+3. If not found, ask the user which `docs/po/<feature-slug>/` this PBI
    belongs to, or whether to treat it as a first-time import (skip Stage 3
    local reconciliation of an existing draft, and instead offer to run
    `po-functional-documentation` against this PBI's current content as a

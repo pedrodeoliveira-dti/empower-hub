@@ -5,14 +5,14 @@ description: Generate diagrams.net / draw.io compatible mxGraphModel XML for arc
 
 # Draw.io Diagram Generation
 
-Generates draw.io XML for hub documentation. Default to Mermaid (see `architecture-diagrams`) when the diagram lives inside a spec, plan or `pr-evidence.md`; use draw.io when the user asks for a `.drawio` file or the map is too large for Mermaid. Flow and integration only: no product code structure.
+Generates draw.io XML for hub documentation. Default to Mermaid (see `architecture-diagrams`) when the diagram lives inside a spec, plan or `finish.md`; use draw.io when the user asks for a `.drawio` file or the map is too large for Mermaid. Flow and integration only: no product code structure.
 
 ## Before generating
 
 - Do not generate a diagram when text is enough.
 - Name the question the diagram answers and its scope: which of `MyIsn.Android`, `MyIsn.iOS`, `Mockoon` and which third-party services.
-- Ground nodes in `docs/architecture.md`, `docs/cross-platform-flows.md` and `docs/api-contracts.md`. Anything unconfirmed is shown as `Unknown` or left out, never invented.
-- Lean policy: one file, and only if requested. Ask first when it would be the third file in the change. See [`docs/lean-artifact-policy.md`](../../../docs/lean-artifact-policy.md).
+- Ground nodes in `docs/engineering/architecture.md`, `docs/product/README.md` and `docs/engineering/api-contracts.md`. Anything unconfirmed is shown as `Unknown` or left out, never invented.
+- Lean policy: one file, and only if requested. Ask first when it would be the third file in the change. See [`constitution/hub/hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md).
 
 ## Output contract
 

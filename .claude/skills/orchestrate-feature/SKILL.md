@@ -19,13 +19,15 @@ Feature: <describe the feature, bug, or change here>
 
 ## After this command
 
-If the orchestration plan recommends a hub-level spec, the next step is:
+Every spec starts from one real Azure DevOps work item per affected stack (`/speckit-specify` refuses free text). The next step depends on what exists:
 
-```
-/speckit.specify
-```
+| Situation | Next step |
+|---|---|
+| A work item exists for an affected stack | `/orchestrate-pbi #<id>` (or `/speckit-specify #<id>`), once per stack's work item |
+| No work item yet | `/po-functional-documentation` to draft them, `po-work-item-publish` to create them, then `/orchestrate-pbi #<id>` |
+| A narrow fix in one repo, no acceptance criteria needed | `/quick-fix` |
 
-using the feature description and the orchestration plan's "Write the spec" section as input.
+Carry the orchestration plan's impact matrix and risks into each work item's spec and plan.
 
 ## Method
 
@@ -33,4 +35,4 @@ The reusable method for classifying impact per repo (additive vs. breaking, olde
 
 ## Related command
 
-If the change is already a specific Azure DevOps work item (not just a free-text feature description), consider `/orchestrate-pbi <id>` instead — it fetches the work item, archives it, and drives the rest of this same pipeline (specify → plan → tasks → implement) from that ID directly.
+If the change is already a specific Azure DevOps work item (not just a free-text feature description), consider `/orchestrate-pbi #<id>` instead — it fetches the work item, archives it, and drives the Spec Kit flow (specify → clarify → plan → tasks → analyze, then implement after confirmation) from that ID directly.

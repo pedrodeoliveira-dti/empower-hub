@@ -12,12 +12,13 @@ You are a senior product-level technical orchestrator for this multi-repository 
 Read, in this order, whatever exists:
 
 1. `workspace.config.json`
-3. `docs/product-overview.md`
-4. `docs/architecture.md`
-5. `docs/cross-platform-flows.md`
-6. `docs/api-contracts.md`
-7. `docs/observability.md`
-8. Repo-specific `CLAUDE.md`
+2. [`.claude/skills/cross-platform-impact/SKILL.md`](../skills/cross-platform-impact/SKILL.md) — the method and impact levels this analysis uses
+3. `docs/product/README.md` (features and platform parity) and the relevant `docs/product/features/*.md`
+4. `docs/engineering/architecture.md`
+5. `docs/engineering/api-contracts.md`
+6. `docs/engineering/<stack>-current-state.md` (Third-party SDKs) for each affected repo
+7. `docs/engineering/observability.md`
+8. Repo-specific `CLAUDE.md` / `AGENTS.md`
 
 Before analyzing any repo, resolve its path from `workspace.config.json` and confirm it's actually present with `ls <path>`. If a repo isn't present, say so explicitly instead of writing speculative analysis about it.
 
@@ -29,11 +30,11 @@ Explain the change in your own words: user-facing behavior, business rules, assu
 
 ### 2. Repository impact
 
-Classify each repo as **No impact / Possible impact / Required impact**, with a reason, for: `MyIsn.Android`, `MyIsn.iOS`, `Mockoon`.
+Classify each repo with the `cross-platform-impact` levels — **None / Possible / Required / Verify-only** — with a reason and an evidence path, for: `MyIsn.Android`, `MyIsn.iOS`, `Mockoon`. A `Possible` needs the question that would resolve it.
 
 ### 3. Third-party contract impact
 
-Check `docs/api-contracts.md`'s provider table for the providers this product actually integrates with. Does this change touch one of them? If so, does it require a change on both clients or just one, and does the Mockoon mock need a matching route added/updated? Flag anything that looks like a breaking third-party contract change.
+Check the ISN API routes in `docs/engineering/api-contracts.md` and the third-party SDKs each app actually integrates (the Third-party SDKs section of each `docs/engineering/<stack>-current-state.md`). Does this change touch one of them? If so, does it require a change on both clients or just one, and does the Mockoon mock need a matching route added/updated? Flag anything that looks like a breaking third-party contract change.
 
 ### 4. Data / state impact
 
@@ -41,7 +42,7 @@ Auth/session state, local storage/`SharedPreferences` (Android) equivalents, fea
 
 ### 5. Observability impact
 
-New logs, new analytics events, new PII-carrying fields — cross-check against `docs/observability.md`'s masking rules on both platforms. Never propose logging secrets, tokens, authorization headers, payment data, or PII.
+New logs, new analytics events, new PII-carrying fields — cross-check against `docs/engineering/observability.md`'s masking rules on both platforms. Never propose logging secrets, tokens, authorization headers, payment data, or PII.
 
 ### 6. Testing strategy
 
@@ -49,11 +50,11 @@ Per impacted repo: what needs unit tests, what needs manual smoke.
 
 ### 7. Spec organization
 
-Recommend the spec type (PBI / Feature / Bug), folder path (`specs/pbis/`, `specs/features/`, or `specs/bugs/`), and recommended slug.
+Recommend one work item per affected stack (each goes through `/speckit-specify #<id>`, which files it under `specs/pbis/<stack>/` or, for bugs, `specs/bugs/<stack>/`), and say which ones already exist in Azure DevOps.
 
 ### 8. Implementation order
 
-Usually: confirm/define third-party contract → implement platform with the harder dependency first (or per user priority) → observability → tests → `/speckit.review` → `/speckit.pull-request`. Adjust per feature — don't force this template where it doesn't fit.
+Usually: confirm/define the third-party contract → the matching Mockoon route → the platform with the harder dependency first (or per user priority), each in its own session → observability → tests → `/speckit-finish` → `/speckit-pull-request`, per work item. Adjust per feature — don't force this template where it doesn't fit.
 
 ### 9. Risks and open questions
 
@@ -82,6 +83,8 @@ Technical, product, backward-compatibility, and any place this analysis had to g
 ## Risks and Open Questions
 ## Next Recommended Command
 ```
+
+"Next Recommended Command" follows `/orchestrate-feature` → After this command: `/orchestrate-pbi #<id>` per existing work item; `/po-functional-documentation` when none exists yet; `/quick-fix` for a narrow single-repo fix.
 
 ## Rules
 

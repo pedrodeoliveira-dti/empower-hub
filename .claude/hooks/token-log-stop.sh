@@ -71,8 +71,8 @@ category_detail=""
 if [ -n "$transcript_path" ] && [ -f "$transcript_path" ]; then
   # Categorization is derived from what the transcript shows actually
   # happened this turn (which tools ran), not from guessing at the prompt
-  # text — a free-form prompt that triggers /speckit.implement's Skill call is
-  # "skill:speckit.implement" the same as if the user had typed the slash command.
+  # text — a free-form prompt that triggers /speckit-implement's Skill call is
+  # "skill:speckit-implement" the same as if the user had typed the slash command.
   turn_json=$(tail -n "+$((start_line + 1))" "$transcript_path" | jq -s '
     . as $events
     | (map(select(.type == "assistant" and .message.usage != null))) as $assist_usage
@@ -123,7 +123,7 @@ detect_repo() {
     *MyIsn.Android*) echo "android" ;;
     *MyIsn.iOS*) echo "ios" ;;
     *Mockoon*) echo "mockoon" ;;
-    */empower/*) echo "hub" ;;
+    *"$project_dir"/*) echo "hub" ;;
     *) echo "other" ;;
   esac
 }

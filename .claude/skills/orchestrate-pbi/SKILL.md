@@ -1,90 +1,66 @@
 ---
 name: orchestrate-pbi
-description: End-to-end orchestration for one Azure DevOps work item — fetch it, archive it, plan it, and hand off implementation to the right repo.
+description: Fast path for one Azure DevOps work item of one stack — runs the Spec Kit skills in order (specify → clarify → plan → tasks → analyze), stopping at every pause and formal gate, then hands off implementation only after explicit confirmation.
+argument-hint: "#<work-item-id>"
+disable-model-invocation: true
 ---
 
 # orchestrate-pbi
 
-Single entry point for "look at this PBI in Azure DevOps and get it done." Chains together steps that otherwise require running several commands by hand: fetch → archive → classify → specify → plan → tasks → (confirm) → implement, one repo at a time.
+Single entry point for "take this work item and get it ready to implement." It chains the `speckit-*` skills so the user doesn't have to type each one.
 
-## Step 0 — Resolve the workspace
+**Chaining never skips a pause or a gate.** Each skill's own confirmations still apply, and the two formal gates below stop the chain ([constitution §6](../../../constitution/hub/hub-constitution.md#6-formal-human-gates)).
 
-Read `workspace.config.json` at this hub's root and use each repo's `path` field for every `git -C` / build / file
-command in this workflow. If `ls <path>` shows a repo doesn't exist, treat it as unavailable and say so rather than fabricating anything about it.
+**How each step runs.** The `speckit-*` skills are user-invoked only, so for each step read `.claude/skills/<skill>/SKILL.md` and follow it exactly, as if the user had typed the command. Before each step, tell the user which skill you're running.
 
-## Step 1 — Get the work item ID
+## Step 1 — Work item
 
-Ask if not already given (e.g. "PBI 259682" or a work-item URL — extract the ID from the URL if that's what's given).
+Take the ID from the argument (`#<id>`, a bare number, or a work-item URL). Ask if it's missing. Exactly one work item: for a change that needs both apps, run this once per stack's work item, one hub clone at a time (see README → Implementing Android and iOS in parallel).
 
-## Step 2 — Check prerequisites
+## Step 2 — Specify
 
-```bash
-az account show
-```
+Follow [`speckit-specify`](../speckit-specify/SKILL.md) with `#<id>`. It:
 
-If this fails, tell the user to run `az login` first.
+- fetches the work item through the Azure DevOps MCP;
+- classifies the type and the stack (asking when unsure);
+- pauses for **Continue / Review / Cancel**;
+- creates the branch in the hub and the stack repo, then writes `pbi.md`, `spec.md` and the quality checklist.
 
-## Step 3 — Fetch the work item
+Stop if the user cancels or the skill refuses.
 
-```bash
-az boards work-item show --id <id> --org <azure_devops.org from workspace.config.json>
-```
+## Step 3 — Clarify (always)
 
-Read title, work item type, state, tags, iteration path, description, repro steps, and acceptance criteria if present. If the description is empty, say so, don't pad it with assumptions.
+Follow [`speckit-clarify`](../speckit-clarify/SKILL.md) on every work item. `speckit-specify` already asked about its own `[NEEDS CLARIFICATION]` markers; clarify's scan covers the risk areas it doesn't (offline and error states, parity, flags, contracts, sensitive flows). When nothing is worth asking, it ends in a few lines. A `/grill-me` session, when offered, is the user's choice.
 
-## Step 4 — Archive it
+## Step 4 — Plan, optional checklist → **Gate 1**
 
-This always runs, whether or not the user proceeds to implementation — it's the permanent research
-record.
+1. Follow [`speckit-plan`](../speckit-plan/SKILL.md).
+2. Offer [`speckit-checklist`](../speckit-checklist/SKILL.md) (optional) **now, before approval**, so the plan is approved with it in hand; run it only if the user wants it.
 
-1. Classify the item as `android/`, `ios/`, `mockoon/`, or `shared/` (cross-platform/ambiguous) using the same rule as `/pull-sprint-pbis`.
-2. Write or update `specs/pbis/<platform>/<id>-<slug>/pbi.md` using the exact template defined in `/pull-sprint-pbis` Step 5 (header + Pull History table), append a row if the file already exists, never overwrite prior rows. This is the same folder Step 6 below writes `spec.md`/`plan.md`/`tasks.md` into.
+**Stop.** `plan.md` is `Pending`. Ask the user to approve it or request changes. Continue only once it's `Approved`, or after an explicit override, which `speckit-tasks` records.
 
-## Step 5 — Confirm scope with the user
+## Step 5 — Tasks and analysis → **Gate 2**
 
-**Ask** (if not already given) which repo(s) to proceed with — don't guess silently on a cross-platform item.
+1. Follow [`speckit-tasks`](../speckit-tasks/SKILL.md).
+2. Follow [`speckit-analyze`](../speckit-analyze/SKILL.md) (read-only). If it reports CRITICAL findings, show them and let the user decide which skill fixes them.
 
-## Step 6 — Run the Spec Kit planning pipeline
+**Stop.** `tasks.md` is `Pending`. Ask the user to approve it.
 
-These are steps against the archived work item — no product code is touched yet, so run them in sequence, but **do not skip the two formal approval gates below** (`constitution/EMPOWER-HUB-CONSTITUTION.md` Section 6) — chaining commands here never bypasses a gate:
+## Step 6 — Hand-off to implementation
 
-```
-/speckit.specify   → specs/pbis/<platform>/<id>-<slug>/spec.md use the full fetched work item as input
-/speckit.clarify   → only if the spec has Open Questions
-/speckit.plan      → specs/pbis/<platform>/<id>-<slug>/plan.md, split per repo in scope
-```
+Ask for explicit confirmation before implementing. This is the first step that touches product code; don't skip the pause even if the original request sounded like "do it end to end".
 
-**Stop here — Gate 1.** `plan.md` is written with `Approval Status: Pending`. Ask the user to approve it (or ask for changes) before continuing.
+On "yes", follow [`speckit-implement`](../speckit-implement/SKILL.md). It stops after every phase and the user commits. Afterwards the next steps are the user's, one at a time:
 
-```
-/speckit.tasks     → specs/pbis/<platform>/<id>-<slug>/tasks.md, split per repo in scope
-```
-
-**Stop here — Gate 2.** `tasks.md` is written with `Approval Status: Pending`. Ask the user to approve it (or ask for changes) before continuing to Step 7.
-
-## Step 7 — Hand off implementation, one repo at a time
-
-**Stop here and get explicit confirmation before implementing anything.** This is the first step in this whole chain that touches actual product code. Do not skip that pause even if the user's original request sounded like "just do it end to end."
-
-For the repo the user confirms first:
-
-```
-/speckit.implement <repo>
-```
-
-If scope includes a second repo, tell the user to run `/speckit.implement <other-repo>` after this one has been through `/speckit.review` — never both repos in the same invocation.
+- `/speckit-converge` (recommended), then `/speckit-implement` on any Convergence phase it adds;
+- `/speckit-smoke-tests`;
+- `/speckit-addition` for fixes;
+- `/speckit-finish` (gate 3);
+- `/speckit-pull-request`, which ends with the hand-off for committing the hub's work item files.
 
 ## Rules
 
-- Never commit, push, deploy, or create a PR from this command.
-- Never fabricate a work item field, iteration name, platform folder, or repo path. If `az boards work-item show` fails, or `ls <path>` shows a repo isn't present, say so and stop rather than guessing.
-
-## Example
-
-```
-/orchestrate-pbi
-
-PBI: 259682
-```
-
-Resolves to android (per tags), archives it to `specs/pbis/android/259682-migrate-order-details-confirmation-screen/pbi.md`, writes `specs/pbis/android/259682-migrate-order-details-confirmation-screen/{spec,plan,tasks}.md`, then stops and asks: "Ready to implement in MyIsn.Android — confirm to proceed?"
+- Never commit, push, deploy or create a PR from this skill.
+- Never skip a skill's own refusal, pause or gate; a refusal stops the chain and is reported as-is.
+- Never fabricate a work item field, stack or repo path.
+- One work item, one stack per run.

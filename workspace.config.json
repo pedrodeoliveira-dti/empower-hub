@@ -1,17 +1,30 @@
 {
-  "_comment": "Repo paths relative to this hub's root. Edit `path` for a repo if it ever moves on disk. Whether a repo is actually present is checked live with `ls <path>` — not tracked here, since a static flag can drift out of sync with the disk.",
+  "_comment": "Repo paths relative to this hub's root. Edit `path` for a repo if it ever moves on disk. Whether a repo is actually present is checked live with `ls <path>` — not tracked here, since a static flag can drift out of sync with the disk. `stack` is the folder name under `artifacts.pbiRoot` and `artifacts.bugRoot`; `profile` is the stack's Spec Kit profile.",
   "repos": {
     "MyIsn.Android": {
-      "path": "MyIsn.Android",
-      "platform": "android"
+      "path": "repos/MyIsn.Android",
+      "platform": "android",
+      "stack": "android",
+      "profile": "constitution/android/android-speckit-profile.md"
     },
     "MyIsn.iOS": {
-      "path": "MyIsn.iOS",
-      "platform": "ios"
+      "path": "repos/MyIsn.iOS",
+      "platform": "ios",
+      "stack": "ios",
+      "profile": "constitution/ios/ios-speckit-profile.md"
     },
     "Mockoon": {
-      "path": "Mockoon",
-      "platform": "mock-backend"
+      "path": "repos/Mockoon",
+      "platform": "mock-backend",
+      "stack": "mockoon",
+      "profile": "constitution/mockoon/mockoon-speckit-profile.md"
     }
+  },
+  "artifacts": {
+    "_comment": "Work item folders: <pbiRoot or bugRoot>/<stack>/ADO-<id>-<slug>/ with <descriptionDir>/ (pbi.md, spec.md) and <refinementDir>/ (every other Spec Kit artifact). Bugs go under bugRoot, everything else under pbiRoot. Read by /speckit-specify and the Spec Kit skills that follow it.",
+    "pbiRoot": "specs/pbis",
+    "bugRoot": "specs/bugs",
+    "descriptionDir": "description",
+    "refinementDir": "refinement"
   }
 }

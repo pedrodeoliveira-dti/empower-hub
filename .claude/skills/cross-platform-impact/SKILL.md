@@ -5,11 +5,11 @@ description: Reusable method for assessing how a change affects MyIsn.Android, M
 
 # Cross-Platform Impact
 
-The method for the impact question; [`orchestrate-feature`](../orchestrate-feature/SKILL.md) and the `product-orchestrator` agent decide *when* to ask it, [`product-context`](../product-context/SKILL.md) holds the short checklist. Rules on contracts and clients live in [Constitution §9](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#9-api-compatibility-and-client-impact) and [§11](../../../constitution/EMPOWER-HUB-CONSTITUTION.md#11-platform-autonomy); do not restate them, apply them.
+The method for the impact question; [`orchestrate-feature`](../orchestrate-feature/SKILL.md) and the `product-orchestrator` agent decide *when* to ask it, [`product-context`](../product-context/SKILL.md) holds the short checklist. Rules on contracts and clients live in [Constitution §9](../../../constitution/hub/hub-constitution.md#9-api-compatibility-and-client-impact) and [§11](../../../constitution/hub/hub-constitution.md#11-platform-autonomy); do not restate them, apply them.
 
 ## 1. Ground it
 
-Resolve repo paths from `workspace.config.json` and confirm each is cloned (`ls`); a missing repo is `not cloned`, not analyzed. Check the journey in [`docs/cross-platform-flows.md`](../../../docs/cross-platform-flows.md) and [`docs/api-contracts.md`](../../../docs/api-contracts.md). Read each repo's own `CLAUDE.md` first; use `graphify query` when a graph exists.
+Resolve repo paths from `workspace.config.json` and confirm each is cloned (`ls`); a missing repo is `not cloned`, not analyzed. Check the journey in [`docs/product/README.md`](../../../docs/product/README.md#features-and-platform-parity) and [`docs/engineering/api-contracts.md`](../../../docs/engineering/api-contracts.md). Read each repo's own `CLAUDE.md` first; use `graphify query` when a graph exists.
 
 ## 2. Classify impact per repo
 
@@ -45,4 +45,10 @@ Order by dependency: confirm the contract, then Mockoon, then clients; a client 
 
 ## 7. Record
 
-Output a per-repo table (impact level, reason, evidence, additive/breaking, older-version risk, Mockoon change, order) plus Risks and Open Questions into the spec or `plan.md`'s Cross-Platform Summary section. No separate file ([`docs/lean-artifact-policy.md`](../../../docs/lean-artifact-policy.md)).
+Output a per-repo table (impact level, reason, evidence, additive/breaking, older-version risk, Mockoon change, order) plus Risks and Open Questions. Where it lands:
+
+- `/orchestrate-feature`: the orchestration report's Impact Matrix (chat only).
+- `spec.md`: Third-Party Contract Impact, and unresolved `Possible` rows as Open Questions.
+- `plan.md`: Third-Party Contract Changes, Cross-Stack Dependencies (work another repo needs, each with its own work item) and Risks.
+
+No separate file ([`constitution/hub/hub-lean-artifact-policy.md`](../../../constitution/hub/hub-lean-artifact-policy.md)).
