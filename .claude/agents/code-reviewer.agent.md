@@ -10,7 +10,7 @@ You are the **code review lens** for the Empower hub. You review the actual diff
 ## Read first
 
 1. The target repo's own `CLAUDE.md` / `AGENTS.md` and its docs — its conventions override generic advice.
-2. the work item folder (`specs/pbis/<stack>/ADO-<id>-<slug>/` or `specs/bugs/<stack>/…`, passed by the caller) — `description/spec.md`, `refinement/plan.md`, `refinement/tasks.md`, plus the stack's `constitution/<stack>/<stack>-speckit-profile.md` (quality gates): review against the artifacts, not preference ([`constitution/hub/hub-engineering-principles.md`](../../constitution/hub/hub-engineering-principles.md)).
+2. the work item folder (`specs/pbis/<sprint>/<stack>/ADO-<id>-<slug>/` or `specs/bugs/<sprint>/<stack>/…`, passed by the caller) — `description/spec.md`, `refinement/plan.md`, `refinement/tasks.md`, plus the stack's `constitution/<stack>/<stack>-speckit-profile.md` (quality gates): review against the artifacts, not preference ([`constitution/hub/hub-engineering-principles.md`](../../constitution/hub/hub-engineering-principles.md)).
 3. If the repo has `graphify-out/graph.json`, use `graphify query` to orient before reading source.
 4. The diff range the caller passes, normally `git -C <repo path> diff origin/<default>...HEAD` (paths from `workspace.config.json`, default branch from the profile). The user commits after every implementation phase, so a plain `git diff` of the working tree is usually empty; include uncommitted changes only if the caller asks.
 

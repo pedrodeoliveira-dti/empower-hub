@@ -218,4 +218,4 @@ Each question has a proposed default, which applies only if nobody answers befor
 | OQ-10 | Which reference courses and environment/accounts will QA use? Needed: a Captivate course with "Resume Presentation?", a popup course, a course with a fullscreen video, and a course that supports resizing. This feeds Create Test Plan task 406675. | QA / PO | **Blocking for validation** |
 | OQ-11 | Does the connection-lost dialog need its own design (Design Review task 406676), or can it reuse the app's standard dialog? | Design | Reuse the standard app dialog (`docs/style-guide.md`) |
 | OQ-13 | Should renderer crashes, connection-lost events, or retries be reported (non-fatal crash report or analytics)? | PO / Tech lead | No new reporting |
-| OQ-14 | Should the connection-lost flag (S11a) default to on or off at release? | PO / Tech lead | On, with remote off as the rollback |
+| OQ-14 | Should the connection-lost flag (S11a) default to on or off at release? | PO / Tech lead | On, with remote off as the rollback | opa teste

@@ -276,7 +276,7 @@ If a child task already has a non-empty description, ask before overwriting it â
 
 Right after a successful write in Step 7, archive what was found and written â€” this is what lets a later `/technical-refinement` run (on this or a related PBI) see what's already been done instead of starting cold.
 
-For each (platform, child task id) pair just written, create `<pbiRoot>/<platform>/technical-refinement/ADO-<id>-<slug>.md` (`<pbiRoot>` from `workspace.config.json`, today `specs/pbis`; `<platform>` is `ios`, `android`, or `mockoon`; `<id>` is the child task's ID; `<slug>` is a short kebab-case version of its title). This folder sits beside the work item folders and doesn't match their `ADO-<id>-*` pattern, so `/speckit-specify` can still create the PBI's own folder later. Use this template:
+For each (platform, child task id) pair just written, create `<pbiRoot>/<sprint>/<platform>/technical-refinement/ADO-<id>-<slug>.md` (`<pbiRoot>` from `workspace.config.json`, today `specs/pbis`; `<sprint>` comes from the PBI's `System.IterationPath` in the Step 1 response, derived as in the [`speckit-specify` folder contract](../speckit-specify/SKILL.md#folder-contract-shared-with-the-later-spec-kit-skills), e.g. `pi16-s5`; `<platform>` is `ios`, `android`, or `mockoon`; `<id>` is the child task's ID; `<slug>` is a short kebab-case version of its title). This folder sits beside the work item folders of the same sprint and doesn't match their `ADO-<id>-*` pattern, so `/speckit-specify` can still create the PBI's own folder later. Use this template:
 
 ```markdown
 # [<child task ID>] <child task title>

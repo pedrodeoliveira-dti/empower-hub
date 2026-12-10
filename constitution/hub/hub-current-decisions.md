@@ -13,7 +13,9 @@ concise.
   with `ls`, never assumed.
 - Hub artifacts are written in English.
 - Specs, plans, tasks, and PR evidence live once, in this hub
-  (`specs/pbis/<stack>/ADO-<id>-<slug>/`; bugs under `specs/bugs/<stack>/`).
+  (`specs/pbis/<sprint>/<stack>/ADO-<id>-<slug>/`; bugs under
+  `specs/bugs/<sprint>/<stack>/`), grouped by Azure DevOps sprint (e.g.
+  `pi16-s5`, or `_backlog` without one).
   PO drafts made before a work item exists live in `docs/po/<feature-slug>/`.
 - Governance lives in `constitution/`: hub-wide in `constitution/hub/`,
   per stack in `constitution/<stack>/`, files named `<scope>-<name>.md`.

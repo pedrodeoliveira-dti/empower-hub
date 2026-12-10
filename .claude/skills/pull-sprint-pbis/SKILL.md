@@ -70,7 +70,7 @@ Run it for every query, right after presenting the table, before asking anything
    - otherwise `—`.
 
    Area path names a team, not a platform; don't use it.
-2. **Write** `<pbiRoot>/_sprint-pulls/<YYYY-MM-DD>-<filter-slug>.md`, with `<pbiRoot>` from `workspace.config.json` (today `specs/pbis`). The `_sprint-pulls` folder doesn't match any work item folder pattern.
+2. **Write** `<pbiRoot>/_sprint-pulls/<YYYY-MM-DD>-<filter-slug>.md`, with `<pbiRoot>` from `workspace.config.json` (today `specs/pbis`). The `_sprint-pulls` folder sits beside the sprint folders and doesn't match any work item folder pattern.
 
    ```markdown
    # Sprint pull: <filter> — <resolved iteration path>
@@ -82,7 +82,7 @@ Run it for every query, right after presenting the table, before asking anything
    | 123456 | ... | Product Backlog Item | Active | Android | android | — or the existing `ADO-<id>-*` folder |
    ```
 
-   - Fill "Work item folder" by globbing `<pbiRoot>/*/ADO-<id>-*/` and `<bugRoot>/*/ADO-<id>-*/`.
+   - Fill "Work item folder" by globbing `<pbiRoot>/*/*/ADO-<id>-*/` and `<bugRoot>/*/*/ADO-<id>-*/` (`<root>/<sprint>/<stack>/`, any sprint).
    - Pulling the same filter twice on one day appends a `## Pull <HH:MM>` section to that day's file; it never overwrites.
    - Use the current date from your session context.
 3. **Tell the user** where it was saved, briefly. Don't dump the file.

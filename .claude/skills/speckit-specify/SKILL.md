@@ -24,7 +24,7 @@ Read `workspace.config.json` at the hub root:
 | `artifacts.descriptionDir` | Subfolder for `pbi.md` + `spec.md` |
 | `artifacts.refinementDir` | Subfolder for every other Spec Kit artifact |
 | `repos.<name>.path` | Repo path; confirm presence with `ls` |
-| `repos.<name>.stack` | Stack id, which is also the folder name under each root |
+| `repos.<name>.stack` | Stack id, which is also the folder name under each sprint folder |
 | `repos.<name>.profile` | The stack's Spec Kit profile: rule sources, commands, repo skills, conventions |
 
 Below, `<pbiRoot>`, `<bugRoot>`, `<descriptionDir>`, `<refinementDir>` and `<stack>` mean these resolved values. `<root>` is `<bugRoot>` for a `Bug` and `<pbiRoot>` for everything else.
@@ -32,18 +32,20 @@ Below, `<pbiRoot>`, `<bugRoot>`, `<descriptionDir>`, `<refinementDir>` and `<sta
 ### Folder contract (shared with the later Spec Kit skills)
 
 ```
-<root>/<stack>/ADO-<id>-<slug>/
+<root>/<sprint>/<stack>/ADO-<id>-<slug>/
 ├── <descriptionDir>/pbi.md      verbatim copy of the work item
 ├── <descriptionDir>/spec.md     the specification
 └── <refinementDir>/             every other Spec Kit artifact for this work item only
     └── checklists/requirements.md
 ```
 
+**`<sprint>`** is the work item's sprint as a folder name, from `System.IterationPath`: drop the first two segments (project and team, e.g. `ISN\Ninja Storm`), join the rest with `-`, drop any parenthesized date range, then lowercase and turn every run of non-alphanumerics into `-`. `ISN\Ninja Storm\PI16 S5 (Nov 17 - Dec 2)` → `pi16-s5`. If nothing is left (the item sits on the project or team root, i.e. the backlog), use `_backlog`. The sprint is read once, when the folder is created. If the work item later moves to another sprint in Azure DevOps, the folder stays where it is; moving it with `git mv` is optional and breaks nothing, because every skill finds the folder by its ID across all sprints. Other `_`-prefixed folders at the sprint level (`_sprint-pulls`, `_drafts`) are not sprints and never hold work item folders.
+
 The hub branch is `<prefix>/ADO-<id>-<slug>`. There is no "active feature" state file. Every later Spec Kit skill locates its work item the same way:
 
 1. Read `<id>` from the current hub branch. If the branch doesn't match `<prefix>/ADO-<id>-<slug>`, refuse and point to `/speckit-specify #<id>`.
-2. Glob `<pbiRoot>/*/ADO-<id>-*/` and `<bugRoot>/*/ADO-<id>-*/`. Exactly one folder must match across both roots; otherwise refuse and list what was found.
-3. The folder's parent name is `<stack>`. The repo is the one whose `stack` matches; read its `profile` before doing anything stack-specific.
+2. Glob `<pbiRoot>/*/*/ADO-<id>-*/` and `<bugRoot>/*/*/ADO-<id>-*/`. Exactly one folder must match across both roots; otherwise refuse and list what was found.
+3. The folder's parent name is `<stack>` (its grandparent is the sprint). The repo is the one whose `stack` matches; read its `profile` before doing anything stack-specific.
 
 ### Stack profile (shared with the later Spec Kit skills)
 
@@ -74,7 +76,7 @@ The repo's own documentation wins over the profile on conflict (constitution §4
 
 1. Resolve the hub's default branch: `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`). Today that is `main`.
 2. The current branch must be that default branch, and `git status --porcelain --untracked-files=no` must be empty. Otherwise stop and tell the user.
-3. **Untracked files:** an untracked work item folder (`<pbiRoot>/*/ADO-*/` or `<bugRoot>/*/ADO-*/`) belongs to another work item and would follow the user onto the new branch. Stop and ask the user to commit it on its own branch first (the hand-off at the end of `/speckit-pull-request`). Any other untracked file is a warning only.
+3. **Untracked files:** an untracked work item folder (`<pbiRoot>/*/*/ADO-*/` or `<bugRoot>/*/*/ADO-*/`) belongs to another work item and would follow the user onto the new branch. Stop and ask the user to commit it on its own branch first (the hand-off at the end of `/speckit-pull-request`). Any other untracked file is a warning only.
 
 ## Step 2 — Fetch the work item (Azure DevOps MCP, read-only)
 
@@ -121,8 +123,9 @@ Map the stack to the repo whose `stack` value matches in `workspace.config.json`
 3. **Slug**: build it from the title with the platform prefix removed. Lowercase it, transliterate accents, and turn every run of non-alphanumerics into `-`. Drop `a`, `an`, `the`, `of`, `for`, `to`, `in`, `on`, `and`, `with`. Keep at most 40 characters, cutting at a word boundary. The slug must stay descriptive: `course-closing-on-connection-loss`, not `bug`.
 4. **Names**:
    - Branch: `<prefix>/ADO-<id>-<slug>`, identical in both repos. It must match `^(feature|bugfix|spike)/ADO-[0-9]+-[a-z0-9-]+$`, with `spike` only on a stack whose profile allows it.
-   - Folder: `<root>/<stack>/ADO-<id>-<slug>/`.
-5. **Collisions**: stop and ask if the branch exists locally (`git rev-parse --verify --quiet refs/heads/<branch>`) or remotely (`refs/remotes/origin/<branch>`) in either repo. Do the same if any folder `<pbiRoot>/*/ADO-<id>-*/` or `<bugRoot>/*/ADO-<id>-*/` already exists.
+   - Sprint: `<sprint>` from the work item's `System.IterationPath`, as in the [folder contract](#folder-contract-shared-with-the-later-spec-kit-skills).
+   - Folder: `<root>/<sprint>/<stack>/ADO-<id>-<slug>/`.
+5. **Collisions**: stop and ask if the branch exists locally (`git rev-parse --verify --quiet refs/heads/<branch>`) or remotely (`refs/remotes/origin/<branch>`) in either repo. Do the same if any folder `<pbiRoot>/*/*/ADO-<id>-*/` or `<bugRoot>/*/*/ADO-<id>-*/` already exists, in any sprint.
 
 ## Step 5 — Pause point (mandatory)
 
@@ -132,9 +135,10 @@ Show this summary before creating anything:
 ## ADO-<id> fetched
 Title: <title>                     Type: <type> → <prefix>/
 State: <state>                     Stack: <stack> (from <title prefix | tags | child tasks | user>)
+Sprint: <sprint> (from <System.IterationPath>)
 Comments: <n>   Revisions: <n>   Related items: <n>
 Branch (hub + <repo>): <branch>
-Folder: <root>/<stack>/ADO-<id>-<slug>/
+Folder: <root>/<sprint>/<stack>/ADO-<id>-<slug>/
 ```
 
 Offer three options: **Continue**, **Review data** (show every fetched field, then ask again), **Cancel** (nothing has been created). A different slug from the user counts as Continue with that slug; re-run the collision check first.
@@ -252,7 +256,7 @@ Write the checklist below, then check the spec against each item:
 |---|---|---|
 | Free text or a PBI reference | Exactly one `#<id>` | Every run is tied to a work item |
 | `.specify/scripts/bash/create-new-feature.sh`, `common.sh`, `.specify/feature.json` | No scripts and no state file; paths come from `workspace.config.json`; the folder is found from the branch's `ADO-<id>` | The hub has no `.specify/`, and the old scripts hardcoded `.specs/` |
-| `.specs/<short-name>/` (gitignored, no ID) | `<pbiRoot or bugRoot>/<stack>/ADO-<id>-<slug>/`, with `description/` and `refinement/` split | Versioned; spec next to its source; bugs kept apart |
+| `.specs/<short-name>/` (gitignored, no ID) | `<pbiRoot or bugRoot>/<sprint>/<stack>/ADO-<id>-<slug>/`, with `description/` and `refinement/` split | Versioned; spec next to its source; bugs kept apart; grouped by sprint |
 | Never creates branches (`AGENTS.md` does) | Creates `feature/`, `bugfix/` (or, for an iOS Spike, `spike/`) `ADO-<id>-<slug>` in the hub and the stack repo | Requested workflow; Android's pre-commit hook rejects other prefixes; the iOS constitution allows `spike` |
 | MCP `ado_with_filtered_domains` from the iOS `.mcp.json`; get + comments | Hub `azure-devops` MCP, pinned; get + comments + revisions + related items | Hub needs its own server; history required |
 | Fetched data only cited in the spec | Archived verbatim in `pbi.md` | Requested workflow |

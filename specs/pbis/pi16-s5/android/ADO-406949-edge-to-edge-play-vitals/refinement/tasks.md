@@ -16,7 +16,7 @@ Paths are relative to `MyIsn.Android/`. 🔒 = ask the user before running (Grad
 - [ ] **T2** **Baseline proof (the test-first step for criterion 1).**
   - On `master`, debug build, API 35 and API 36 emulators: set method breakpoints on `android.view.Window#setStatusBarColor`, `#setNavigationBarColor` and `#getNavigationBarColor`.
   - Open the TakePhoto, SelectFolder and TrainingConsent bottom sheets.
-  - Record the hits and the Material caller in `specs/pbis/android/406949-edge-to-edge-play-vitals/pr-evidence.md` (hub).
+  - Record the hits and the Material caller in `specs/pbis/pi16-s5/android/ADO-406949-edge-to-edge-play-vitals/pr-evidence.md` (hub).
 - [ ] **T3** **Baseline screenshots** (same devices, plus API 30 and 34; 3-button and gesture navigation):
   - each bottom sheet in the smoke list
   - the main shell in both `HazardAssistantFlag` variants
