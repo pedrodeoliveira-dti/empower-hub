@@ -89,7 +89,7 @@ Each file:
 ## Known gaps
 ```
 
-If the file already exists from a prior run, replace its content — it's a snapshot, not a history log. Then make sure the work item roots exist for every stack (create with `.gitkeep` if missing, never touch existing content): `<pbiRoot>/<stack>/` and `<bugRoot>/<stack>/` from `workspace.config.json`. If a baseline contradicts the stack's `<stack>-speckit-profile.md`, list the contradiction in the report; the profile is updated only through `/speckit-constitution`.
+If the file already exists from a prior run, replace its content — it's a snapshot, not a history log. Then make sure the work item roots exist (create with `.gitkeep` if missing, never touch existing content): `<pbiRoot>/` and `<bugRoot>/` from `workspace.config.json`. Sprint and stack folders below them are created on demand by `/speckit-specify` (`<root>/<sprint>/<stack>/`). If a baseline contradicts the stack's `<stack>-speckit-profile.md`, list the contradiction in the report; the profile is updated only through `/speckit-constitution`.
 
 ## Step 5 — Report back
 
