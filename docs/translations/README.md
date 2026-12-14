@@ -2,7 +2,7 @@
 
 One spreadsheet per feature comparing every user-facing string of `MyIsn.Android` and `MyIsn.iOS` across the 8 supported languages: English (source), Portuguese (pt-BR), Spanish, French, Dutch, German, Italian, and Norwegian (Bokmål).
 
-Generated on 2026-11-13 from the local working trees: `MyIsn.Android` on `feature/422279-redesign-pre-login` (including its uncommitted string changes) and `MyIsn.iOS` on `master` by [`build_translation_matrix.py`](../../.claude/skills/cross-platform-translation/scripts/build_translation_matrix.py). Don't edit the `.xlsx` files by hand; regenerate them. Rules and workflow: [`cross-platform-translation` skill](../../.claude/skills/cross-platform-translation/SKILL.md).
+Generated on 2026-12-14 from the local working trees: `MyIsn.Android` on `feature/428508-replace-isn-id-error-dialogs-with-bottom-sheet-alert` (not yet merged into `master`) and `MyIsn.iOS` on `master` by [`build_translation_matrix.py`](../../.claude/skills/cross-platform-translation/scripts/build_translation_matrix.py). Don't edit the `.xlsx` files by hand; regenerate them. Rules and workflow: [`cross-platform-translation` skill](../../.claude/skills/cross-platform-translation/SKILL.md).
 
 ## How to read a sheet
 
@@ -20,13 +20,13 @@ Strings are paired by normalized English, so a string reworded on one platform s
 
 | File | Feature | Same | Differs | Android only | iOS only | Issues |
 |---|---|---|---|---|---|---|
-| [01-login-onboarding.xlsx](01-login-onboarding.xlsx) | Login & Onboarding | 23 | 52 | 22 | 16 | 11 |
+| [01-login-onboarding.xlsx](01-login-onboarding.xlsx) | Login & Onboarding | 26 | 48 | 46 | 16 | 11 |
 | [02-trouble-logging-in.xlsx](02-trouble-logging-in.xlsx) | Trouble Logging In | 15 | 0 | 12 | 7 | 0 |
 | [03-home.xlsx](03-home.xlsx) | Home | 29 | 43 | 34 | 7 | 13 |
-| [04-connections-companies.xlsx](04-connections-companies.xlsx) | Connections & Companies | 28 | 45 | 32 | 15 | 2 |
+| [04-connections-companies.xlsx](04-connections-companies.xlsx) | Connections & Companies | 34 | 45 | 25 | 15 | 2 |
 | [05-isn-id-wallet.xlsx](05-isn-id-wallet.xlsx) | ISN ID & Wallet | 3 | 9 | 8 | 10 | 4 |
 | [06-documents.xlsx](06-documents.xlsx) | Documents | 49 | 75 | 68 | 24 | 11 |
-| [07-quick-check.xlsx](07-quick-check.xlsx) | QuickCheck | 38 | 93 | 40 | 17 | 13 |
+| [07-quick-check.xlsx](07-quick-check.xlsx) | QuickCheck | 38 | 93 | 38 | 17 | 13 |
 | [08-training.xlsx](08-training.xlsx) | Training & LMS | 55 | 96 | 60 | 23 | 2 |
 | [09-worker-forms.xlsx](09-worker-forms.xlsx) | Worker Forms | 36 | 30 | 11 | 21 | 16 |
 | [10-hazard-assistant.xlsx](10-hazard-assistant.xlsx) | Hazard Assistant | 25 | 26 | 4 | 13 | 14 |
@@ -36,8 +36,8 @@ Strings are paired by normalized English, so a string reworded on one platform s
 | [14-visitor-management.xlsx](14-visitor-management.xlsx) | Visitor Management (VMS) | 40 | 24 | 25 | 3 | 1 |
 | [15-profile-account.xlsx](15-profile-account.xlsx) | Profile & Account | 33 | 75 | 38 | 27 | 1 |
 | [16-settings-security-permissions.xlsx](16-settings-security-permissions.xlsx) | Settings, Security & Permissions | 9 | 22 | 21 | 28 | 9 |
-| [17-notifications.xlsx](17-notifications.xlsx) | Notifications | 5 | 24 | 17 | 11 | 2 |
-| [18-common.xlsx](18-common.xlsx) | Common, Dialogs & Errors | 27 | 25 | 105 | 43 | 0 |
+| [17-notifications.xlsx](17-notifications.xlsx) | Notifications | 12 | 19 | 15 | 11 | 2 |
+| [18-common.xlsx](18-common.xlsx) | Common, Dialogs & Errors | 27 | 25 | 105 | 46 | 0 |
 | [19-developer-options.xlsx](19-developer-options.xlsx) | Developer Options (Android debug menu, mostly not translatable) | 0 | 0 | 124 | 0 | 0 |
 
 ## Main findings (2026-11-13)
